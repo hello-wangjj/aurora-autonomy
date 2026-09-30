@@ -10,8 +10,10 @@
 flowchart TB
   subgraph in [情报站 · 自动进料]
     A1[arXiv API]
-    A2[HN / RSS]
-    A3[人工补录]
+    A2[papers.cool Atom]
+    A3[HF Daily Papers]
+    A4[HN / RSS]
+    A5[人工补录]
   end
   subgraph store [数据底座]
     S[(data/records.jsonl)]
@@ -25,6 +27,8 @@ flowchart TB
   A1 --> S
   A2 --> S
   A3 --> S
+  A4 --> S
+  A5 --> S
   S --> O1
   S --> O2
   S --> O3
@@ -35,9 +39,22 @@ flowchart TB
 
 | 产品面 | 是什么 | 从哪来 | 长什么样 |
 |--------|--------|--------|----------|
-| **情报站** | 定时抓取 + 去重归档的原始情报 | arXiv / HN / RSS 全自动 | `data/records.jsonl`，一条一行，带主题标签与 frontier 分数 |
+| **情报站** | 定时抓取 + 去重归档的原始情报 | arXiv / papers.cool / HF Daily / HN / RSS 全自动 | `data/records.jsonl`，一条一行，带主题标签与 frontier 分数 |
 | **知识库** | 可沉淀、可精读的主题知识 | 情报站数据「生成目录」+ 人工/子智能体「写深内容」 | `content/topics/` 主题导读、`content/papers/` 精读笔记 |
 | **论文看板** | 可筛选排序的论文追踪页 | 纯从 `data/` 渲染，不手写 | `site/papers/`：主题筛选、时间排序、热度条 |
+
+### 采集源与速率红线
+
+| 源 | 通道 | GitHub | 角色 | 速率 |
+|----|------|--------|------|------|
+| arXiv | 官方 API | — | 主论文源（按时间捞新） | ≥6s/请求 |
+| [papers.cool](https://papers.cool/) | **search feed** ` /arxiv/search/feed?query=... ` | [bojone/papers.cool](https://github.com/bojone/papers.cool) | 主题词定向检索（主通道）；分类 feed 仅可选补充 | ≥5s/请求；只打 feed，不爬列表 HTML |
+| [paper-insight](https://paper-insight.herobase.tech/) | 公开 JSON：`/search/papers`（参数 **`search`**） | [Weihong-Liu/paper_insight](https://github.com/Weihong-Liu/paper_insight) | 会议 + 全站检索；含 `llm_response` / `code_status`，适合初筛元数据 | ≥4s/请求 |
+| [alphaXiv](https://www.alphaxiv.org/) | `/search/v2/paper/fast?q=`、`/v1/search/paper?q=`、`/papers/v3/feed` | [alphaXiv](https://github.com/alphaXiv)（产品闭源；公开 [feedback](https://github.com/alphaXiv/feedback) / [OpenResearch](https://github.com/alphaXiv/OpenResearch) / [alphaxiv-py](https://github.com/petroslamb/alphaxiv-py)） | 检索 + feed 热度；公开接口免 key | ≥4s/请求 |
+| HF Daily Papers | `huggingface.co/api/daily_papers` | — | 社区热点信号 | ≥3s/请求 |
+| HN / RSS | 公开搜索 / feed | [algolia/hn-search](https://github.com/algolia/hn-search) | 行业动态 | ≥2–3s/请求 |
+
+统一节流在 `src/collectors/http_util.py`（按 host 最小间隔），开关与间隔见 `config/sources.json` → `rate_limit`。各源 `github` 字段在 `config/sources.json` 中一一对应。
 
 关键取舍：
 
@@ -49,14 +66,14 @@ flowchart TB
 
 ```text
 Record {
-  id            "arxiv:2405.12345" | "hn:xxx" | "rss:xxx"
+  id            "arxiv:2405.12345" | "paperscool:xxx" | "pi:xxx" | "hfdaily:xxx" | "hn:xxx" | "rss:xxx"
   type          paper | news | dataset
   title / authors / abstract / url / pdf_url
-  source        arxiv | hn | rss | manual
+  source        arxiv | papers_cool | paper_insight | hf_daily | hn | rss | manual
   topics[]      e2e-vla | perception-fusion | industry | datasets-sim
   published_at / collected_at
   frontier_score  0–100（时效 × 关键词 × 来源权重）
-  meta          来源特有字段
+  meta          来源特有字段（如 paper-insight 的 llm_response / code_status）
 }
 ```
 
@@ -94,12 +111,17 @@ scripts/         薄封装入口（可选）
 - [ ] `README.md` 使用说明
 - [ ] 本计划与 `DESIGN.md` 对齐
 
-### P1 · 情报站（先只做 arXiv）
-- 实现 `collectors/arxiv.py`，按 `config` 查询拉论文
-- `python -m src.pipeline collect` 可写入 `data/records.jsonl`
+### P1 · 情报站（先只做论文源，严守限速）
+- 实现 `collectors/arxiv.py`：官方 API 按查询拉论文
+- 实现 `collectors/papers_cool.py`：主通道 **search feed**（`/arxiv/search/feed?query=...`），按主题词定向；结果含旧文，入库前按日期过滤；可选分类 feed 补当日在架
+- 实现 `collectors/paper_insight.py`：`/search/papers?search=...` 按主题关键词分页拉取，保留 `llm_response`/`code_status` 到 meta；可选会议页
+- 实现 `collectors/alphaxiv.py`：`/search/v2/paper/fast?q=` 轻检索 + `/v1/search/paper?q=` 富元数据（摘要/metrics），免 API key
+- 实现 `collectors/hf_daily.py`：HF Daily Papers 热点
+- `python -m src.pipeline collect` 写入 `data/records.jsonl`，经统一节流
 - 重复执行不产生重复 id
-- 验收：跑一次后 `data/` 有记录，抽样看标题/主题是否合理
+- 验收：跑一次后 `data/` 有记录，抽样看标题/主题合理；连跑两次请求数与间隔符合 `rate_limit`
 - 再补 HN、RSS（行业信号，允许失败降级）
+- **不做**：papers.cool 列表页 HTML 爬取；paper-insight 登录/注册接口调用
 
 ### P2 · 论文看板（最小可看）
 - 实现 `generate/site.py` 中 papers 页：列表 + 主题筛选 + 按分数/时间排序

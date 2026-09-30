@@ -2,6 +2,8 @@
   "arxiv": {
     "enabled": true,
     "base_url": "https://export.arxiv.org/api/query",
+    "docs_url": "https://info.arxiv.org/help/api/user-manual.html",
+    "github": null,
     "categories": ["cs.RO", "cs.CV", "cs.AI", "cs.LG", "eess.SP", "eess.IV"],
     "queries": [
       "all:\"autonomous driving\"",
@@ -21,12 +23,15 @@
   "hn": {
     "enabled": true,
     "base_url": "https://hn.algolia.com/api/v1/search_by_date",
+    "docs_url": "https://hn.algolia.com/api",
+    "github": "https://github.com/algolia/hn-search",
     "queries": ["autonomous driving", "Waymo", "Tesla FSD", "robotaxi", "self-driving"],
     "hits_per_page": 20,
     "days_lookback": 14
   },
   "rss": {
     "enabled": true,
+    "github": null,
     "feeds": [
       {
         "name": "Waymo Blog",
@@ -46,10 +51,89 @@
     ],
     "days_lookback": 14
   },
+  "papers_cool": {
+    "enabled": true,
+    "site_url": "https://papers.cool",
+    "github": "https://github.com/bojone/papers.cool",
+    "search_feed_url": "https://papers.cool/arxiv/search/feed",
+    "category_feed_url": "https://papers.cool/arxiv/{category}/feed",
+    "mode": "search",
+    "queries": [
+      "autonomous driving",
+      "end-to-end driving",
+      "vision-language-action driving",
+      "world model driving",
+      "occupancy autonomous",
+      "4d radar autonomous",
+      "sensor fusion driving",
+      "robotaxi",
+      "nuscenes OR waymo open",
+      "CARLA autonomous"
+    ],
+    "categories_optional": ["cs.RO", "cs.CV", "cs.AI", "cs.LG", "eess.IV", "eess.SP"],
+    "days_lookback": 14,
+    "max_entries_per_query": 1000,
+    "note": "主通道是 search feed（/arxiv/search/feed?query=...），按主题词定向检索；sort 参数对 feed 无效，结果按相关度返回且可能含旧文，入库前必须按 updated/published 做 days_lookback 过滤。分类 feed 仅作可选补充。只打 feed，不爬列表 HTML。"
+  },
+  "paper_insight": {
+    "enabled": true,
+    "site_url": "https://paper-insight.herobase.tech",
+    "github": "https://github.com/Weihong-Liu/paper_insight",
+    "base_url": "https://paper-insight.herobase.tech",
+    "search_path": "/search/papers",
+    "conference_path": "/conference/{venue}/papers",
+    "venues": ["neurips_2025", "iclr_2026", "icml_2025"],
+    "hf_daily_path": "/hf-daily-papers",
+    "days_lookback": 30,
+    "page_size": 20,
+    "note": "公开 JSON 接口；检索参数名是 search（不是 q）。可按题名/摘要/关键词过滤。返回含 llm_response、code_status、keywords，适合做初筛元数据。"
+  },
+  "alphaxiv": {
+    "enabled": true,
+    "site_url": "https://www.alphaxiv.org",
+    "github": "https://github.com/alphaXiv",
+    "github_notes": "产品本体闭源（health 头指向 alphaXiv/alphaxiv.org，仓库私有）。公开：https://github.com/alphaXiv/feedback（issue 追踪）、https://github.com/alphaXiv/OpenResearch、第三方 SDK https://github.com/petroslamb/alphaxiv-py",
+    "api_base": "https://api.alphaxiv.org",
+    "search_fast_path": "/search/v2/paper/fast",
+    "search_rich_path": "/v1/search/paper",
+    "feed_path": "/papers/v3/feed",
+    "paper_path": "/papers/v3/{arxiv_id}",
+    "topic_path": "/v1/search/closest-topic",
+    "auth": "optional",
+    "days_lookback": 14,
+    "note": "公开检索无需 API key（参数名 q）：search/v2/paper/fast 返回 paperId/title/snippet；v1/search/paper 含 abstract/paper_summary/metrics。feed 支持 sort=Hot|Likes|GitHub|Twitter。assistant/写操作才需要 key。"
+  },
+  "hf_daily": {
+    "enabled": true,
+    "base_url": "https://huggingface.co/api/daily_papers",
+    "site_url": "https://huggingface.co/daily_papers",
+    "github": null,
+    "days_lookback": 14,
+    "note": "社区热点信号；与 paper-insight 的 HF Daily 同源，作补充。"
+  },
+  "rate_limit": {
+    "enabled": true,
+    "min_interval_sec": {
+      "arxiv": 6.0,
+      "papers_cool": 5.0,
+      "paper_insight": 4.0,
+      "alphaxiv": 4.0,
+      "hf_daily": 3.0,
+      "hn": 2.0,
+      "rss": 3.0
+    },
+    "global_min_interval_sec": 1.0,
+    "max_retries": 2,
+    "backoff_sec": 10.0
+  },
   "scoring": {
     "recency_half_life_days": 10,
     "source_weights": {
       "arxiv": 1.0,
+      "papers_cool": 0.95,
+      "paper_insight": 0.92,
+      "alphaxiv": 0.92,
+      "hf_daily": 0.9,
       "rss": 0.85,
       "hn": 0.7
     },

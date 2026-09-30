@@ -1,0 +1,62 @@
+{
+  "arxiv": {
+    "enabled": true,
+    "base_url": "https://export.arxiv.org/api/query",
+    "categories": ["cs.RO", "cs.CV", "cs.AI", "cs.LG", "eess.SP", "eess.IV"],
+    "queries": [
+      "all:\"autonomous driving\"",
+      "all:\"end-to-end driving\"",
+      "all:\"vision-language-action\" AND (all:driving OR all:autonomous)",
+      "all:\"3d object detection\" AND (all:driving OR all:autonomous OR all:vehicle)",
+      "all:\"sensor fusion\" AND (all:driving OR all:autonomous OR all:vehicle)",
+      "all:\"world model\" AND (all:driving OR all:autonomous)",
+      "all:robotaxi OR all:\"waymo open\" OR all:nuscenes",
+      "all:occupancy AND (all:driving OR all:autonomous)",
+      "all:\"4d radar\" OR all:\"radar-camera\"",
+      "all:CARLA AND (all:driving OR all:autonomous)"
+    ],
+    "max_results_per_query": 25,
+    "days_lookback": 14
+  },
+  "hn": {
+    "enabled": true,
+    "base_url": "https://hn.algolia.com/api/v1/search_by_date",
+    "queries": ["autonomous driving", "Waymo", "Tesla FSD", "robotaxi", "self-driving"],
+    "hits_per_page": 20,
+    "days_lookback": 14
+  },
+  "rss": {
+    "enabled": true,
+    "feeds": [
+      {
+        "name": "Waymo Blog",
+        "url": "https://waymo.com/blog/feed/",
+        "topic_hint": "industry"
+      },
+      {
+        "name": "TechCrunch Transportation",
+        "url": "https://techcrunch.com/category/transportation/feed/",
+        "topic_hint": "industry"
+      },
+      {
+        "name": "The Robot Report",
+        "url": "https://www.therobotreport.com/feed/",
+        "topic_hint": "industry"
+      }
+    ],
+    "days_lookback": 14
+  },
+  "scoring": {
+    "recency_half_life_days": 10,
+    "source_weights": {
+      "arxiv": 1.0,
+      "rss": 0.85,
+      "hn": 0.7
+    },
+    "type_weights": {
+      "paper": 1.0,
+      "news": 0.8,
+      "dataset": 0.95
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# 本地生成物与缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.tmp/
+.cache/
+
+# 运行日志
+*.log
+logs/

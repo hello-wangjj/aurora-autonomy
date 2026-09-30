@@ -1,0 +1,149 @@
+# Aurora Autonomy — 实施计划
+
+> 状态：框架就绪，未做完整采集/生成实现。按 P0→P4 分层推进，每层先跑通再加码。
+
+## 0. 三个东西怎么拼
+
+一句话：**情报站管「进」，知识库管「懂」，论文看板管「看」**。
+
+```mermaid
+flowchart TB
+  subgraph in [情报站 · 自动进料]
+    A1[arXiv API]
+    A2[HN / RSS]
+    A3[人工补录]
+  end
+  subgraph store [数据底座]
+    S[(data/records.jsonl)]
+  end
+  subgraph out [产出面]
+    O1[知识库 content/]
+    O2[论文看板 site/papers]
+    O3[周报 digests]
+    O4[整站 site/]
+  end
+  A1 --> S
+  A2 --> S
+  A3 --> S
+  S --> O1
+  S --> O2
+  S --> O3
+  O1 --> O4
+  O2 --> O4
+  O3 --> O4
+```
+
+| 产品面 | 是什么 | 从哪来 | 长什么样 |
+|--------|--------|--------|----------|
+| **情报站** | 定时抓取 + 去重归档的原始情报 | arXiv / HN / RSS 全自动 | `data/records.jsonl`，一条一行，带主题标签与 frontier 分数 |
+| **知识库** | 可沉淀、可精读的主题知识 | 情报站数据「生成目录」+ 人工/子智能体「写深内容」 | `content/topics/` 主题导读、`content/papers/` 精读笔记 |
+| **论文看板** | 可筛选排序的论文追踪页 | 纯从 `data/` 渲染，不手写 | `site/papers/`：主题筛选、时间排序、热度条 |
+
+关键取舍：
+
+- **单一数据底座**（`records.jsonl`）——看板、周报、知识库索引都读它，避免三套逻辑三套真相。
+- **知识库不自动灌水**——自动生成的是「索引卡片 + 主题导读骨架」；综述、精读、批评由人或子智能体补，保证有观点。
+- **看板是纯投影**——删掉 `site/` 全部生成物可重建；`content/` 里的人工笔记永不被生成器覆盖。
+
+## 1. 数据模型（已定，见 `src/models.py`）
+
+```text
+Record {
+  id            "arxiv:2405.12345" | "hn:xxx" | "rss:xxx"
+  type          paper | news | dataset
+  title / authors / abstract / url / pdf_url
+  source        arxiv | hn | rss | manual
+  topics[]      e2e-vla | perception-fusion | industry | datasets-sim
+  published_at / collected_at
+  frontier_score  0–100（时效 × 关键词 × 来源权重）
+  meta          来源特有字段
+}
+```
+
+主题与关键词：`config/topics.json`；采集源与评分参数：`config/sources.json`。
+
+## 2. 目录职责
+
+```text
+config/          主题分类、采集源、评分配置（改这里调策略）
+src/             流水线代码
+  collectors/    只负责「拿回 Record」
+  generate/      只负责「Record → Markdown / HTML」
+  models.py      记录与读写
+  classify.py    主题打标
+  score.py       frontier 分数
+data/            情报站归档（机器写，git 跟踪，增量合并）
+content/         知识库（生成骨架 + 人工正文，人工优先）
+  topics/        四主题导读
+  papers/        精读笔记
+  industry/      行业速览
+  digests/       周报
+site/            生成的静态站（可整目录重建）
+scripts/         薄封装入口（可选）
+```
+
+## 3. 分阶段计划
+
+### P0 · 框架（本轮）
+- [x] git 仓库、目录骨架、`.gitignore`
+- [x] `config/topics.json` 四主题 + 关键词表
+- [x] `config/sources.json` 采集源与评分参数
+- [x] `src/models.py` 数据模型与幂等合并读写
+- [x] `src/classify.py` / `src/score.py` 打标与评分
+- [x] 采集器 / 生成器 / 流水线 **接口桩**（签名固定，内部待填）
+- [ ] `README.md` 使用说明
+- [ ] 本计划与 `DESIGN.md` 对齐
+
+### P1 · 情报站（先只做 arXiv）
+- 实现 `collectors/arxiv.py`，按 `config` 查询拉论文
+- `python -m src.pipeline collect` 可写入 `data/records.jsonl`
+- 重复执行不产生重复 id
+- 验收：跑一次后 `data/` 有记录，抽样看标题/主题是否合理
+- 再补 HN、RSS（行业信号，允许失败降级）
+
+### P2 · 论文看板（最小可看）
+- 实现 `generate/site.py` 中 papers 页：列表 + 主题筛选 + 按分数/时间排序
+- 单页静态 HTML 即可，先不做搜索/全文
+- 验收：`python -m src.pipeline generate` 后本地 HTTP 能打开看板
+
+### P3 · 知识库 + 周报
+- `generate/knowledge.py`：
+  - 每主题生成 `content/topics/<id>.md` 骨架（近期条目索引 + 空白「导读」区）
+  - 每篇高分论文生成 `content/papers/<id>.md` 卡片（摘要 + 链接 + 标签）
+  - **已存在的人工文件不覆盖**
+- `generate/digest.py`：按自然周汇总 top 论文 + 行业条目 → `content/digests/YYYY-Wnn.md`
+- 验收：骨架可生成，手工写一段导读后再跑流水线仍在
+
+### P4 · 整站 + 自动化
+- 首页（本周脉冲）、主题页、行业页、周报页拼进 `site/`
+- 视觉按 `DESIGN.md`：纸面色 + 传感器青 + Hero 雷达网格 + 热度条
+- GitHub Actions / 计划任务：每日 `collect`，每周 `generate`
+- （可选）RSS 扩容、PDF 摘要、语义检索
+
+## 4. 命令面（目标形态）
+
+```bash
+python -m src.pipeline collect    # 只采集归档
+python -m src.pipeline generate   # 只从 data 生成知识库/看板/周报
+python -m src.pipeline            # collect + generate
+python -m src.serve               # 预览 site/
+```
+
+## 5. 后续怎么加东西
+
+| 想加 | 改哪 |
+|------|------|
+| 新主题/新关键词 | `config/topics.json` |
+| 新情报源 | `src/collectors/` 加一个函数 + `config/sources.json` |
+| 新页面 | `src/generate/` 加一个渲染函数，只读 `Record` |
+| 深读/综述 | 直接写 `content/**`，流水线不碰 |
+| 评分调权 | `config/sources.json` → `scoring` |
+
+**原则**：采集归采集、生成归生成、人工归人工；流水线永远不覆盖 `content/` 里非生成区的人工文件。
+
+## 6. 风险与边界
+
+- arXiv/HN/RSS 均为外网，离线时 `collect` 应告警退出而不是崩溃
+- 不做政策法规跟踪（本期范围外）
+- 不做登录墙/付费墙全文抓取，只用公开摘要与链接
+- 全自动 ≠ 看板内容有观点；P3 起必须留人工导读位

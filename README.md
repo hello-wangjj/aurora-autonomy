@@ -12,7 +12,7 @@
 
 ## 当前状态
 
-**P0 框架就绪**，采集与生成仍是接口桩。下一步按 `PLAN.md` → P1 跑通 arXiv 采集。
+**P1 情报站已交付**：五个论文源（arXiv / papers.cool / paper-insight / alphaXiv / HF Daily）真实采集，canonical id 归一去重，统一限速。下一步按 `PLAN.md` → P2 论文看板。
 
 ## 目标用法
 

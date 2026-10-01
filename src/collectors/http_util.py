@@ -13,21 +13,28 @@ TIMEOUT = 25
 # 每个 host 的上次请求时间，保证串行采集时限速
 _last_hit: dict[str, float] = {}
 _min_interval: dict[str, float] = {}
+_default_interval = 1.0
+_max_retries = 2
+_backoff_sec = 10.0
 
 
 class CollectorError(RuntimeError):
     pass
 
 
-def configure_rate_limit(min_interval_by_host: dict[str, float], default_interval: float = 1.0) -> None:
+def configure_rate_limit(
+    min_interval_by_host: dict[str, float],
+    default_interval: float = 1.0,
+    max_retries: int = 2,
+    backoff_sec: float = 10.0,
+) -> None:
     """min_interval_by_host: host → 最小间隔秒。未列出的 host 用 default_interval。"""
-    global _default_interval
+    global _default_interval, _max_retries, _backoff_sec
     _min_interval.clear()
     _min_interval.update(min_interval_by_host)
     _default_interval = default_interval
-
-
-_default_interval = 1.0
+    _max_retries = max_retries
+    _backoff_sec = backoff_sec
 
 
 def _throttle(url: str) -> None:
@@ -42,16 +49,26 @@ def _throttle(url: str) -> None:
 
 
 def http_get(url: str, timeout: int = TIMEOUT) -> bytes:
-    _throttle(url)
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "*/*",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    """限速 + 带退避的重试；重试同样经过节流。最终失败抛最后一个异常。"""
+    last_exc: Exception | None = None
+    for attempt in range(_max_retries + 1):
+        _throttle(url)
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "*/*",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < _max_retries:
+                time.sleep(_backoff_sec)
+    assert last_exc is not None
+    raise last_exc
 
 
 def http_get_json(url: str, timeout: int = TIMEOUT) -> Any:

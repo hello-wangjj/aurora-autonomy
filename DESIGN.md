@@ -126,14 +126,22 @@ aurora-autonomy/
   DESIGN.md            # 本文件
   README.md            # 使用说明
   AGENTS.md            # 工程规则
+  PLAN.md              # 分阶段实施计划与状态
   config/
     topics.json        # 主题定义 + 关键词
-    sources.json       # 采集源配置
+    sources.json       # 采集源配置（含 rate_limit，键为 host 名）
   src/
-    config.py models.py classify.py score.py
-    collectors/{arxiv,hn,rss}.py
-    generate/{knowledge,digest,site}.py
-    pipeline.py serve.py
+    models.py          # 记录与读写（配置读取也在此）
+    classify.py        # 主题打标（keyword_hits 严格命中 + classify_topics 带 fallback）
+    score.py           # frontier 分数
+    pipeline.py        # collect / generate 入口
+    serve.py           # 本地预览 site/
+    collectors/
+      common.py        # arXiv id 归一 / Atom 解析 / 时间工具
+      http_util.py     # 统一 HTTP：按 host 节流 + 带退避重试
+      {arxiv,papers_cool,paper_insight,alphaxiv,hf_daily}.py   # 已实现
+      {hn,rss}.py 待加 # P1+ 行业信号源
+    generate/          # Record → Markdown / HTML（P2–P4）
   data/                # 原始归档 JSONL（git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
     papers/ topics/ industry/ digests/
@@ -143,8 +151,8 @@ aurora-autonomy/
 
 ## 7. 分层交付
 
-1. **L1 已交付**：配置 + 数据模型 + arXiv/HN/RSS 采集 + 打标评分 + 知识库/周报/站点生成 + 单命令流水线
-2. **L2 可续**：GitHub Actions 定时采集、全文 PDF 解析、引用图谱、深读笔记模板、RSS 源扩容
+1. **L1 采集已交付**：配置 + 数据模型 + arXiv/papers.cool/paper-insight/alphaxiv/HF Daily 采集（canonical id 归一 + 限速 + 重试）+ 打标评分 + `python -m src.pipeline collect`
+2. **L2 可续**：HN/RSS 行业源、生成器（看板/知识库/周报，P2–P4）、GitHub Actions 定时采集、全文 PDF 解析、RSS 源扩容
 3. **L3 可续**：语义检索、个性化推送、与 paper-analyzer 联动生成精读
 
 ## 8. 验收标准

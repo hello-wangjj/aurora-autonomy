@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -22,10 +23,12 @@ def load_json(path: Path) -> dict[str, Any]:
         return json.load(f)
 
 
+@lru_cache(maxsize=1)
 def load_topics_config() -> dict[str, Any]:
     return load_json(CONFIG_DIR / "topics.json")
 
 
+@lru_cache(maxsize=1)
 def load_sources_config() -> dict[str, Any]:
     return load_json(CONFIG_DIR / "sources.json")
 
@@ -91,16 +94,36 @@ def save_records(records: list[Record], path: Path | None = None) -> None:
 
 
 def merge_records(existing: list[Record], incoming: list[Record]) -> list[Record]:
+    """按 id 幂等合并。
+
+    有 arXiv id 的记录统一用 arxiv:<id> 作 canonical id，所以同一篇论文
+    从多个源进来会落在这一个 id 上：incoming 优先（更新鲜），旧记录只补缺，
+    meta.sources 追加去重（"几个源都见过它"本身就是热度信号）。
+    topics 与 frontier_score 不在这里处理——流水线随后对全量重打标重算分。
+    """
     by_id: dict[str, Record] = {r.id: r for r in existing}
     for rec in incoming:
-        if rec.id in by_id:
-            old = by_id[rec.id]
-            rec.collected_at = utc_now_iso()
-            if not rec.abstract and old.abstract:
-                rec.abstract = old.abstract
-            if not rec.topics and old.topics:
-                rec.topics = old.topics
-            if rec.frontier_score < old.frontier_score:
-                rec.frontier_score = old.frontier_score
+        old = by_id.get(rec.id)
+        if old is None:
+            rec.meta.setdefault("sources", [rec.source] if rec.source else [])
+            by_id[rec.id] = rec
+            continue
+        incoming_source = rec.source
+        if old.source and rec.source != old.source:
+            rec.source = old.source  # 主源以首次收录为准
+        sources = list(old.meta.get("sources") or ())
+        if not sources and old.source:
+            sources = [old.source]
+        if incoming_source and incoming_source not in sources:
+            sources.append(incoming_source)
+        if sources:
+            rec.meta["sources"] = sources
+        if len(rec.abstract or "") < len(old.abstract or ""):
+            rec.abstract = old.abstract  # 截断摘要（如 alphaxiv snippet）不回退全量
+        rec.title = rec.title or old.title
+        rec.pdf_url = rec.pdf_url or old.pdf_url
+        rec.authors = rec.authors or old.authors
+        rec.published_at = rec.published_at or old.published_at
+        rec.collected_at = utc_now_iso()
         by_id[rec.id] = rec
     return list(by_id.values())

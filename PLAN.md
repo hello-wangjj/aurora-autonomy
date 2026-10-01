@@ -66,14 +66,16 @@ flowchart TB
 
 ```text
 Record {
-  id            "arxiv:2405.12345" | "paperscool:xxx" | "pi:xxx" | "hfdaily:xxx" | "hn:xxx" | "rss:xxx"
+  id            canonical：有 arXiv id 的一律 arxiv:<id>（五源同文合并为一条）；
+                无 arXiv id 的用源前缀：pi:<hash>（paper-insight 站内 id）| hn:xxx | rss:xxx | manual:xxx
   type          paper | news | dataset
   title / authors / abstract / url / pdf_url
-  source        arxiv | papers_cool | paper_insight | hf_daily | hn | rss | manual
+  source        arxiv | papers_cool | paper_insight | alphaxiv | hf_daily | hn | rss | manual
+                （canonical 合并后保留首见主源；meta.sources 记录全部见过的源）
   topics[]      e2e-vla | perception-fusion | industry | datasets-sim
   published_at / collected_at
   frontier_score  0–100（时效 × 关键词 × 来源权重）
-  meta          来源特有字段（如 paper-insight 的 llm_response / code_status）
+  meta          来源特有字段（alphaxiv 的 github_url/stars、paper-insight 的 venue/code_status 等）
 }
 ```
 
@@ -101,26 +103,27 @@ scripts/         薄封装入口（可选）
 
 ## 3. 分阶段计划
 
-### P0 · 框架（本轮）
+### P0 · 框架（已完成）
 - [x] git 仓库、目录骨架、`.gitignore`
 - [x] `config/topics.json` 四主题 + 关键词表
 - [x] `config/sources.json` 采集源与评分参数
 - [x] `src/models.py` 数据模型与幂等合并读写
 - [x] `src/classify.py` / `src/score.py` 打标与评分
 - [x] 采集器 / 生成器 / 流水线 **接口桩**（签名固定，内部待填）
-- [ ] `README.md` 使用说明
-- [ ] 本计划与 `DESIGN.md` 对齐
+- [x] `README.md` 使用说明
+- [x] 本计划与 `DESIGN.md` 对齐
 
-### P1 · 情报站（先只做论文源，严守限速）
-- 实现 `collectors/arxiv.py`：官方 API 按查询拉论文
-- 实现 `collectors/papers_cool.py`：主通道 **search feed**（`/arxiv/search/feed?query=...`），按主题词定向；结果含旧文，入库前按日期过滤；可选分类 feed 补当日在架
-- 实现 `collectors/paper_insight.py`：`/search/papers?search=...` 按主题关键词分页拉取，保留 `llm_response`/`code_status` 到 meta；可选会议页
-- 实现 `collectors/alphaxiv.py`：`/search/v2/paper/fast?q=` 轻检索 + `/v1/search/paper?q=` 富元数据（摘要/metrics），免 API key
-- 实现 `collectors/hf_daily.py`：HF Daily Papers 热点
-- `python -m src.pipeline collect` 写入 `data/records.jsonl`，经统一节流
-- 重复执行不产生重复 id
-- 验收：跑一次后 `data/` 有记录，抽样看标题/主题合理；连跑两次请求数与间隔符合 `rate_limit`
-- 再补 HN、RSS（行业信号，允许失败降级）
+### P1 · 情报站（已完成：五个论文源；HN/RSS 留 P1+）
+- [x] 实现 `collectors/arxiv.py`：官方 API 按查询拉论文（sortBy=submittedDate）
+- [x] 实现 `collectors/papers_cool.py`：主通道 search feed，按主题词定向；结果含旧文，入库前按 days_lookback 过滤
+- [x] 实现 `collectors/paper_insight.py`：`/search/papers?search=...` 按主题关键词拉取，`llm_response`/`code_status`/`venue` 保留到 meta；条目无 arXiv id，用站内 hash（`pi:xxx`）
+- [x] 实现 `collectors/alphaxiv.py`：富接口 `/v1/search/paper?q=`（全量摘要/日期/github_url/metrics），`universal_paper_id` 归一 arXiv id；定位为存量富元数据补充源（开源代码信号）
+- [x] 实现 `collectors/hf_daily.py`：HF Daily Papers 热点，时间窗 + 自动驾驶关键词双闸过滤
+- [x] **canonical id 归一**：有 arXiv id 的记录统一为 `arxiv:<id>`，多源同文合并为一条（`models.merge_records`，`meta.sources` 记录见过它的源）
+- [x] `python -m src.pipeline collect` 写入 `data/records.jsonl`，统一节流 + 带退避重试（`rate_limit` 键为 host 名）
+- [x] 重复执行不产生重复 id
+- [x] 验收通过：首跑五源 393 条进 → 342 唯一记录（50 条多源归并、10 条带 github_url）；二连跑无重复 id（源端实时新增的记录按增量进入）；抽样标题/主题合理
+- [ ] 再补 HN、RSS（行业信号，允许失败降级）
 - **不做**：papers.cool 列表页 HTML 爬取；paper-insight 登录/注册接口调用
 
 ### P2 · 论文看板（最小可看）

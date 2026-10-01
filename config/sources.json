@@ -84,24 +84,41 @@
     "conference_path": "/conference/{venue}/papers",
     "venues": ["neurips_2025", "iclr_2026", "icml_2025"],
     "hf_daily_path": "/hf-daily-papers",
-    "days_lookback": 30,
-    "page_size": 20,
-    "note": "公开 JSON 接口；检索参数名是 search（不是 q）。可按题名/摘要/关键词过滤。返回含 llm_response、code_status、keywords，适合做初筛元数据。"
+    "queries": [
+      "autonomous driving",
+      "end-to-end driving",
+      "world model",
+      "3d object detection",
+      "sensor fusion",
+      "occupancy",
+      "vision-language",
+      "nuscenes"
+    ],
+    "days_lookback": 365,
+    "note": "公开 JSON 接口；检索参数名是 search。条目无 arXiv id/外链，id 用站内 hash（pi:xxx），published_at 取 created_at（站内入库时间，会议论文存量多为旧日期，lookback 相应放宽到 365 天）。按 page 翻页，page_size 参数服务端忽略。返回含 venue、llm_response、code_status/code_url、keywords，适合做初筛元数据。"
   },
   "alphaxiv": {
     "enabled": true,
     "site_url": "https://www.alphaxiv.org",
     "github": "https://github.com/alphaXiv",
-    "github_notes": "产品本体闭源（health 头指向 alphaXiv/alphaxiv.org，仓库私有）。公开：https://github.com/alphaXiv/feedback（issue 追踪）、https://github.com/alphaXiv/OpenResearch、第三方 SDK https://github.com/petroslamb/alphaxiv-py",
+    "github_notes": "产品本体闭源。公开：https://github.com/alphaXiv/feedback（issue 追踪）、https://github.com/alphaXiv/OpenResearch、第三方 SDK https://github.com/petroslamb/alphaxiv-py",
     "api_base": "https://api.alphaxiv.org",
-    "search_fast_path": "/search/v2/paper/fast",
-    "search_rich_path": "/v1/search/paper",
-    "feed_path": "/papers/v3/feed",
-    "paper_path": "/papers/v3/{arxiv_id}",
-    "topic_path": "/v1/search/closest-topic",
+    "search_path": "/v1/search/paper",
+    "queries": [
+      "autonomous driving",
+      "end-to-end driving",
+      "vision-language-action driving",
+      "world model driving",
+      "occupancy autonomous",
+      "4d radar autonomous",
+      "sensor fusion driving",
+      "robotaxi",
+      "nuscenes OR waymo open",
+      "CARLA autonomous"
+    ],
     "auth": "optional",
-    "days_lookback": 14,
-    "note": "公开检索无需 API key（参数名 q）：search/v2/paper/fast 返回 paperId/title/snippet；v1/search/paper 含 abstract/paper_summary/metrics。feed 支持 sort=Hot|Likes|GitHub|Twitter。assistant/写操作才需要 key。"
+    "days_lookback": 365,
+    "note": "公开检索免 key（参数 q）。富接口 /v1/search/paper 返回全量摘要、first_publication_date、github_url/stars、metrics，universal_paper_id 即 arXiv id。检索按相关度排序、大量旧文：它是存量富元数据（开源代码信号）的补充源，不是新论文发现源，lookback 放宽到 365 天靠 canonical id 增量合并。少数条目（外链类）无 universal_paper_id，跳过。"
   },
   "hf_daily": {
     "enabled": true,
@@ -113,14 +130,17 @@
   },
   "rate_limit": {
     "enabled": true,
+    "note": "键是 host 名，与 http_util 按 host 节流一致；新增源/换域名时必须同步这里。",
     "min_interval_sec": {
-      "arxiv": 6.0,
-      "papers_cool": 5.0,
-      "paper_insight": 4.0,
-      "alphaxiv": 4.0,
-      "hf_daily": 3.0,
-      "hn": 2.0,
-      "rss": 3.0
+      "export.arxiv.org": 6.0,
+      "papers.cool": 5.0,
+      "paper-insight.herobase.tech": 4.0,
+      "api.alphaxiv.org": 4.0,
+      "huggingface.co": 3.0,
+      "hn.algolia.com": 2.0,
+      "waymo.com": 3.0,
+      "techcrunch.com": 3.0,
+      "therobotreport.com": 3.0
     },
     "global_min_interval_sec": 1.0,
     "max_retries": 2,

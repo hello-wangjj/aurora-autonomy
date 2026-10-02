@@ -5,7 +5,7 @@
 | 目录 | 用途 | 写入方 |
 |------|------|--------|
 | `topics/` | 四主题导读 | 生成骨架 + 人工导读 |
-| `papers/` | 精读工作区 | `fetch` 下载 PDF + paper-analyzer 精读产物 |
+| `papers/` | 精读工作区 | `fetch` 下载 PDF + paper-analyzer 精读产物 + 生成的 queue.md |
 | `industry/` | 行业速览 | 生成 + 人工评述 |
 | `digests/` | 周报 | 生成 |
 
@@ -13,7 +13,8 @@
 
 ```text
 papers/
-├── arXiv_<id>.pdf      # PDF 原件（fetch 下载，可随时重取，不进 git）
+├── queue.md            # 精读队列（生成区可重建 + 人工区不碰）
+├── arXiv_<id>.pdf      # PDF 原件（fetch 下载，git 跟踪；已存在即跳过 = 版本固化）
 └── arXiv_<id>/         # 精读产物目录（分析报告 + 完整转换底稿 + 代码 + assets，git 跟踪）
 ```
 

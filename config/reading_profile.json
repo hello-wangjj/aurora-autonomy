@@ -1,0 +1,68 @@
+{
+  "_comment": "精读兴趣画像：triage 按它给每篇论文算 relevance（值不值得花一次 reviewer 级精读）。interests 是自定义精读方向（domain feature），比 topics.json 的四大主题颗粒度更细——改这里即可调整分诊，无需动代码。",
+  "interests": [
+    {
+      "id": "e2e-world-model",
+      "name": "端到端与世界模型",
+      "keywords": [
+        "end-to-end driving",
+        "end-to-end autonomous",
+        "vision-language-action",
+        "vla",
+        "world model",
+        "driving policy",
+        "planning",
+        "trajectory",
+        "imitation learning",
+        "reinforcement learning"
+      ]
+    },
+    {
+      "id": "radar-fusion",
+      "name": "4D 毫米波与多传感融合",
+      "keywords": [
+        "4d radar",
+        "radar",
+        "millimeter wave",
+        "sensor fusion",
+        "camera-radar",
+        "radar-camera",
+        "multi-sensor",
+        "point cloud"
+      ]
+    },
+    {
+      "id": "occupancy-bev",
+      "name": "BEV / 占据网络与检测",
+      "keywords": [
+        "occupancy",
+        "bev",
+        "bird's eye view",
+        "3d object detection",
+        "lidar",
+        "detection",
+        "tracking",
+        "multi-object tracking"
+      ]
+    },
+    {
+      "id": "closed-loop-eval",
+      "name": "闭环评测 / 仿真 / 数据集",
+      "keywords": [
+        "closed-loop",
+        "open-loop",
+        "navsim",
+        "carla",
+        "benchmark",
+        "simulation",
+        "sim-to-real",
+        "dataset",
+        "evaluation",
+        "scenario generation"
+      ]
+    }
+  ],
+  "min_relevance": 60,
+  "skip_ids": [],
+  "skip_note": "明确不想精读的 arXiv id（arxiv:2609.xxxxx），从队列永久排除。"
+}

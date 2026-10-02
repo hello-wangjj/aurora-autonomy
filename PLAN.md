@@ -132,6 +132,7 @@ scripts/         薄封装入口（可选）
 - 验收：`python -m src.pipeline generate` 后本地 HTTP 能打开看板
 
 ### P3 · 知识库 + 周报
+- [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）
 - `generate/knowledge.py`：
   - 每主题生成 `content/topics/<id>.md` 骨架（近期条目索引 + 空白「导读」区）
   - 每篇高分论文生成 `content/papers/<id>.md` 卡片（摘要 + 链接 + 标签）

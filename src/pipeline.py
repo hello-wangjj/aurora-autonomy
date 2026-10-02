@@ -20,6 +20,8 @@ from .collectors import (
 from .collectors.http_util import CollectorError, configure_rate_limit, http_get
 from .models import CONTENT_DIR, Record, load_records, load_sources_config, merge_records, save_records
 from .score import apply_scores
+from .generate.queue import render_queue
+from .triage import apply_relevance
 
 log = logging.getLogger("aurora.pipeline")
 
@@ -65,23 +67,26 @@ def collect() -> None:
     merged = merge_records(load_records(), incoming)
     merged = apply_classification(merged)
     merged = apply_scores(merged)
+    merged = apply_relevance(merged)
     save_records(merged)
     log.info("collect done: %d incoming, %d total", len(incoming), len(merged))
 
 
 def generate() -> None:
-    """P3/P2: 读 data/records.jsonl → knowledge / digest / site。"""
+    """读 data/records.jsonl → 生成 content/ 产物（当前：精读队列；P2/P3 接看板/知识库/周报）。"""
     records = load_records()
     log.info("loaded %d records", len(records))
-    raise NotImplementedError("P2/P3: generate 流水线")
+    queue_path = render_queue(records, CONTENT_DIR)
+    log.info("queue written: %s", queue_path)
 
 
 def fetch(paper_id: str) -> None:
     """按需下载论文 PDF 到 content/papers/arXiv_<id>.pdf，作为 paper-analyzer 精读的输入。
 
-    精读是显式的单篇动作，PDF 库随精读生长，不做全量归档。已存在即跳过（幂等）；
-    精读产物（报告/底稿/代码）由 paper-analyzer 落在同目录的 arXiv_<id>/ 下，
-    属于人工区，流水线永不覆盖。
+    精读是显式的单篇动作，PDF 库随精读生长，不做全量归档。已存在即跳过——
+    这同时是版本固化：精读报告引用的原文以首次下载的版本为准，不随 arXiv
+    更新漂移；PDF 入 git，git 历史即下载账本。精读产物（报告/底稿/代码）由
+    paper-analyzer 落在同目录的 arXiv_<id>/ 下，属人工区，流水线永不覆盖。
     """
     paper_id = paper_id.strip().removeprefix("arxiv:")
     target = CONTENT_DIR / "papers" / f"arXiv_{paper_id}.pdf"
@@ -124,10 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command in {"collect", "all"}:
         collect()
     if args.command in {"generate", "all"}:
-        try:
-            generate()
-        except NotImplementedError as exc:
-            log.warning("generate 尚未实现（%s）— 按 PLAN.md P2/P3 推进", exc)
+        generate()
     return 0
 
 

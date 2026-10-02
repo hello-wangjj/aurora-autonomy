@@ -1,0 +1,124 @@
+"""精读队列生成：records → content/papers/queue.md。
+
+queue.md 是投影，删了可重建。锚点 <!-- aurora:begin --> … <!-- aurora:end -->
+之间是生成区（每次整段重写）；锚点外是人工区（如"我的精读顺序"），生成器不碰。
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from ..models import Record
+from ..triage import load_reading_profile
+
+BEGIN = "<!-- aurora:begin -->"
+END = "<!-- aurora:end -->"
+
+_HEADER = """# 精读队列
+
+> 由 `src/generate/queue.py` 按 `config/reading_profile.json` 生成（relevance ≥ {threshold}）。
+> 生成区夹在 aurora begin/end 两个 HTML 注释标记之间，可整段重建；标记之外是人工区，生成器不碰。
+
+"""
+
+
+def _status(papers_dir: Path, arxiv_id: str) -> str:
+    """done（产物目录在）> fetched（PDF 在）> todo。"""
+    if (papers_dir / f"arXiv_{arxiv_id}").is_dir():
+        return "done"
+    if (papers_dir / f"arXiv_{arxiv_id}.pdf").exists():
+        return "fetched"
+    return "todo"
+
+
+def _entry(rec: Record, papers_dir: Path) -> str:
+    aid = rec.id.removeprefix("arxiv:")
+    hits = "、".join(rec.meta.get("read_hits") or []) or "—"
+    repro = []
+    if rec.meta.get("github_url"):
+        repro.append(f"代码 ✓ {rec.meta['github_url']}")
+    if rec.meta.get("venue"):
+        repro.append(f"venue {rec.meta['venue']}")
+    repro_txt = " ｜ ".join(repro) if repro else "无开源/会议信息"
+    action = (
+        f"`python -m src.pipeline fetch {rec.id}` → paper-analyzer 精读"
+        if rec.id.startswith("arxiv:")
+        else "（非 arXiv id，需自行获取 PDF）"
+    )
+    return (
+        f"- [ ] **{rec.id}** — {rec.title}（relevance {rec.meta.get('relevance')}）\n"
+        f"  命中：{hits} ｜ frontier {rec.frontier_score} ｜ {rec.published_at[:10]} ｜ {repro_txt}\n"
+        f"  动作：{action}"
+    )
+
+
+def _render_body(records: list[Record], papers_dir: Path) -> str:
+    profile = load_reading_profile()
+    domain_name = {i["id"]: i.get("name", i["id"]) for i in profile.get("interests", [])}
+
+    todo: dict[str, list[Record]] = {}
+    fetched: list[Record] = []
+    done: list[Record] = []
+    for rec in sorted(records, key=lambda r: (-float(r.meta.get("relevance") or 0), r.id)):
+        status = _status(papers_dir, rec.id.removeprefix("arxiv:"))
+        if status == "done":
+            done.append(rec)
+        elif status == "fetched":
+            fetched.append(rec)
+        else:
+            todo.setdefault(rec.meta.get("read_domain") or "_unsorted", []).append(rec)
+
+    lines: list[str] = [f"## 待精读（{sum(len(v) for v in todo.values())} 篇）", ""]
+    for domain_id, recs in sorted(todo.items(), key=lambda kv: -len(kv[1])):
+        lines.append(f"### {domain_name.get(domain_id, domain_id)}（{len(recs)} 篇）")
+        lines.append("")
+        lines.extend(_entry(r, papers_dir) for r in recs)
+        lines.append("")
+
+    lines.append(f"## 已下载 PDF，待精读（{len(fetched)} 篇）")
+    lines.append("")
+    lines.extend((_entry(r, papers_dir) for r in fetched) if fetched else ["（空）"])
+    lines.append("")
+
+    lines.append(f"## 已完成精读（{len(done)} 篇）")
+    lines.append("")
+    if done:
+        for r in done:
+            aid = r.id.removeprefix("arxiv:")
+            lines.append(f"- [x] **{r.id}** — {r.title}（产物：content/papers/arXiv_{aid}/）")
+    else:
+        lines.append("（空）")
+    return "\n".join(lines)
+
+
+def render_queue(records: list[Record], content_dir: Path) -> Path:
+    """全量重写 queue.md 的生成区；无文件时创建骨架。返回写入路径。"""
+    threshold = float(load_reading_profile().get("min_relevance", 45))
+    candidates = [r for r in records if float(r.meta.get("relevance") or 0) >= threshold]
+
+    papers_dir = content_dir / "papers"
+    papers_dir.mkdir(parents=True, exist_ok=True)
+    queue_path = papers_dir / "queue.md"
+    body = _render_body(candidates, papers_dir)
+    generated = f"{BEGIN}\n\n{body}\n\n{END}"
+
+    if queue_path.exists():
+        old = queue_path.read_text(encoding="utf-8")
+        # 锚点必须独占一行（^...$）：防止文件其他位置的相似字样被误当锚点
+        pattern = re.compile(
+            rf"^{re.escape(BEGIN)}$.*?^{re.escape(END)}$", re.DOTALL | re.MULTILINE
+        )
+        if pattern.search(old):
+            new = pattern.sub(lambda _: generated, old)  # 函数形式避免 body 中 \ 转义陷阱
+        else:
+            new = old.rstrip() + "\n\n" + generated + "\n"
+        queue_path.write_text(new, encoding="utf-8")
+    else:
+        queue_path.write_text(
+            _HEADER.format(threshold=threshold)
+            + generated
+            + "\n\n## 我的精读顺序（人工维护，生成器不碰）\n\n1. \n",
+            encoding="utf-8",
+        )
+    return queue_path

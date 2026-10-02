@@ -26,11 +26,12 @@ python -m src.serve               # 预览站点
 
 ## 精读工作流
 
-看板/周报里选中值得精读的论文后：
+`python -m src.pipeline generate` 会按 `config/reading_profile.json`（精读兴趣画像：方向 + 关键词 + 阈值 + skip 列表）给全部论文算 relevance，生成 `content/papers/queue.md` 精读队列——按方向分组、标注命中原因、自动跟踪状态（待精读 / 已下载 / 已完成）：
 
-1. `python -m src.pipeline fetch arxiv:<id>` → PDF 落在 `content/papers/arXiv_<id>.pdf`（可随时按 id 重取，不进 git）
-2. 把该 PDF 路径喂给 `paper-analyzer` 技能精读 → 产物（分析报告、完整转换底稿、代码、assets）自动落在同目录 `content/papers/arXiv_<id>/`，git 跟踪
-3. 流水线永不覆盖 `content/papers/` 的人工区
+1. 在 `queue.md` 里挑一篇 → `python -m src.pipeline fetch arxiv:<id>` → PDF 落在 `content/papers/arXiv_<id>.pdf`，随 git 跟踪（已存在即跳过 = 版本固化，精读报告引用的原文不随 arXiv 更新漂移）
+2. 把该 PDF 路径喂给 `paper-analyzer` 技能精读 → 产物自动落在同目录 `content/papers/arXiv_<id>/`，git 跟踪；队列里该篇自动转入「已完成」
+3. 不想读的写进 profile 的 `skip_ids`；队列的生成区可整段重建，「我的精读顺序」人工区生成器不碰
+4. 流水线永不覆盖 `content/papers/` 的人工区
 
 ## 跟踪主题
 

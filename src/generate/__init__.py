@@ -1,22 +1,7 @@
-"""生成器：只读 Record / 配置，产出 Markdown 与静态站。不写 data/。"""
+"""生成器：只读 Record / 配置，产出 Markdown 与静态站。不写 data/。
+
+当前已实现：queue.py（精读队列）。
+P2 计划：site.py（论文看板/整站）；P3 计划：knowledge.py（主题骨架/论文卡片）、digest.py（周报）。
+"""
 
 from __future__ import annotations
-
-from pathlib import Path
-
-from ..models import Record
-
-
-def generate_knowledge(records: list[Record], content_dir: Path) -> None:
-    """P3: content/topics + content/papers 骨架；已存在的人工文件不覆盖。"""
-    raise NotImplementedError("P3: 知识库生成")
-
-
-def generate_digest(records: list[Record], content_dir: Path) -> None:
-    """P3: 按周汇总 → content/digests/YYYY-Wnn.md。"""
-    raise NotImplementedError("P3: 周报生成")
-
-
-def generate_site(records: list[Record], site_dir: Path) -> None:
-    """P2: 论文看板；P4: 首页/主题/行业/周报整站。"""
-    raise NotImplementedError("P2: 站点生成")

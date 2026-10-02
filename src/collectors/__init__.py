@@ -14,8 +14,10 @@ from ..models import Record
 from .alphaxiv import collect_alphaxiv
 from .arxiv import collect_arxiv
 from .hf_daily import collect_hf_daily
+from .hn import collect_hn
 from .paper_insight import collect_paper_insight
 from .papers_cool import collect_papers_cool
+from .rss import collect_rss
 
 __all__ = [
     "collect_alphaxiv",
@@ -26,12 +28,3 @@ __all__ = [
     "collect_papers_cool",
     "collect_rss",
 ]
-
-
-# P1+ 行业信号源，允许失败降级
-def collect_hn() -> list[Record]:
-    raise NotImplementedError("P1+: HN 采集")
-
-
-def collect_rss() -> list[Record]:
-    raise NotImplementedError("P1+: RSS 采集")

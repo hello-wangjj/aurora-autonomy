@@ -84,7 +84,7 @@ def collect() -> None:
 
 
 def generate() -> None:
-    """读 data/records.jsonl → 生成产物：精读队列 + 知识库 + 周报 + 论文看板（P4 接整站）。"""
+    """读 data/records.jsonl → 生成产物：精读队列 + 知识库 + 周报 + 整站。"""
     records = load_records()
     log.info("loaded %d records", len(records))
     queue_path = render_queue(records, CONTENT_DIR)
@@ -96,7 +96,7 @@ def generate() -> None:
     digest_path = render_digest(records, CONTENT_DIR)
     log.info("digest written: %s", digest_path)
     site_paths = render_site(records, SITE_DIR)
-    log.info("site written: %s", ", ".join(str(p.relative_to(SITE_DIR.parent)) for p in site_paths))
+    log.info("site written: %d pages under site/", len(site_paths))
 
 
 def fetch(paper_id: str) -> None:

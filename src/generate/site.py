@@ -1,8 +1,10 @@
-"""论文看板生成：records → site/papers/index.html（单页静态站）。
+"""整站生成：records → site/（首页 · 论文看板 · 主题 · 周报 · 行业）。
 
 site/ 是纯投影，整目录删掉可重建；生成器只写 site/，永不碰 content/。
-全部卡片在生成期渲染好（默认按 frontier 降序），主题筛选与排序由页内
-轻量 JS 完成（显隐 + DOM 重排），无外部依赖、无构建步骤，离线可打开。
+除论文看板的页内筛选 JS 外零 JS 零依赖，离线可打开、可直接托管。视觉按
+DESIGN.md §5：纸面色 + 传感器青 + Hero 雷达扫描 + frontier 热度条。
+周报页选数口径来自 generate/digest.py，主题页口径来自 generate/knowledge.py，
+与 content/ 里的 Markdown 同源同算。
 """
 
 from __future__ import annotations
@@ -10,15 +12,20 @@ from __future__ import annotations
 import html
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .. import __version__
-from ..models import Record, load_topics_config
+from ..models import Record, load_sources_config, load_topics_config
+from .digest import week_selection, weeks_present
+from .knowledge import topic_stats
 
 _ABSTRACT_LIMIT = 260
 
 # 主题色放 config/topics.json 每主题的 color 字段（二次 review 收敛），缺省灰
 _DEFAULT_COLOR = "#5C6573"
+
+_EMPTY_ROW = '<div class="row"><span class="t">（空）</span></div>'
 
 _CSS = """
 :root{--paper:#F6F4EF;--card:#FFFFFF;--ink:#141821;--sub:#5C6573;--line:#E2DDD4;
@@ -33,17 +40,78 @@ a{color:inherit}
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;
 height:56px;padding:0 32px;background:rgba(246,244,239,.9);
 backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{font:600 13px/1 var(--mono);letter-spacing:.14em;white-space:nowrap}
+.brand{font:600 13px/1 var(--mono);letter-spacing:.14em;white-space:nowrap;text-decoration:none}
 .brand-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;
 background:linear-gradient(135deg,var(--teal),var(--violet))}
 .nav{display:flex;gap:4px;margin-left:auto}
-.nav-item{padding:5px 10px;border:1px solid transparent;border-radius:6px;
-font-size:13px;color:var(--sub)}
+.nav-item{display:inline-block;padding:5px 10px;border:1px solid transparent;border-radius:6px;
+font-size:13px;color:var(--sub);text-decoration:none}
+.nav-item:hover{color:var(--ink)}
 .nav-item.active{color:var(--ink);font-weight:600;background:var(--card);border-color:var(--line)}
-.nav-item.disabled{opacity:.4}
 main{max-width:1120px;margin:0 auto;padding:40px 32px 0}
 .page-head h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.01em}
 .page-head .sub{margin:6px 0 0;font-size:13px;color:var(--sub)}
+/* 首页 Hero：文案 + 雷达 */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:44px}
+.hero-kicker{margin:0;font:600 12px/1.6 var(--mono);letter-spacing:.24em;color:var(--teal)}
+.hero h1{margin:12px 0 0;font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.18}
+.hero-sub{margin:14px 0 0;font-size:15px;color:var(--sub);max-width:54ch}
+.hero .asof{margin:18px 0 0;font-family:var(--mono);font-size:12px;color:var(--sub)}
+.hero-cta{display:flex;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--teal);color:#fff;
+text-decoration:none;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal);filter:none}
+.radar{position:relative;aspect-ratio:1/1;width:100%;max-width:300px;justify-self:end;
+border-radius:50%;border:1px solid var(--line);overflow:hidden;background-color:#fff;
+background-image:
+repeating-radial-gradient(circle at center,transparent 0 37px,var(--line) 37px 38px),
+repeating-linear-gradient(0deg,transparent 0 37px,var(--line) 37px 38px),
+repeating-linear-gradient(90deg,transparent 0 37px,var(--line) 37px 38px)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;
+background:conic-gradient(from 0deg,rgba(13,148,136,.30),transparent 75deg);
+animation:sweep 7s linear infinite}
+.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ember);
+animation:blip 3.2s ease-out infinite}
+.blip.b2{animation-delay:1.1s}.blip.b3{animation-delay:2.2s}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes blip{0%{box-shadow:0 0 0 0 rgba(194,65,12,.45)}
+70%{box-shadow:0 0 0 14px rgba(194,65,12,0)}100%{box-shadow:0 0 0 0 rgba(194,65,12,0)}}
+@media (prefers-reduced-motion:reduce){.radar::after,.blip{animation:none}}
+/* 脉冲指标与通用行卡 */
+.pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.stat{padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat .num{font:700 30px/1.1 var(--mono);letter-spacing:-.02em}
+.stat .lbl{margin-top:8px;font-size:13px;color:var(--sub)}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;margin:48px 0 14px}
+.block-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.block-head .more{font-size:13px;color:var(--teal);text-decoration:none}
+.block-head .more:hover{text-decoration:underline}
+.note{margin:10px 2px 0;font-family:var(--mono);font-size:12px;color:var(--sub)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:baseline;gap:12px;padding:12px 16px;background:var(--card);
+border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.row .score{font:700 14px/1.4 var(--mono);color:var(--ember);min-width:44px}
+.row .badge{font:600 12px/1.6 var(--mono);color:var(--teal);min-width:72px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.row .t{flex:1;min-width:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis}
+.row .t a{text-decoration:none}
+.row .t a:hover{color:var(--teal)}
+.row .meta{font-family:var(--mono);font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis}
+.chip{padding:2px 9px;border:1px solid;border-radius:999px;font-size:11px;line-height:1.5}
+/* 主题页 */
+.topic-sec{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:24px 26px;
+background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:16px}
+/* grid 子项默认 min-width:auto，长标题会把列撑破视口——放开才能吃到 .t 的省略号 */
+.topic-sec .rows{min-width:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.topic-side h3{margin:0;font-size:18px;font-weight:700}
+.topic-side .desc{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.topic-side .stat-line{margin:12px 0 0;font-family:var(--mono);font-size:12px;color:var(--sub)}
+/* 论文看板 */
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .fchip{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);
@@ -73,7 +141,6 @@ white-space:nowrap;text-overflow:ellipsis}
 display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:10px;
 font-family:var(--mono);font-size:12px;color:var(--sub)}
-.chip{padding:2px 9px;border:1px solid;border-radius:999px;font-size:11px;line-height:1.5}
 .card-meta a{color:var(--teal);text-decoration:none}
 .card-meta a:hover{text-decoration:underline}
 .heat{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:44px}
@@ -88,11 +155,18 @@ background:var(--line);overflow:hidden}
 .nav{display:none}
 main{padding:24px 16px 0}
 .page-head h1{font-size:26px}
+.hero{grid-template-columns:1fr;gap:24px;padding-top:28px}
+.hero h1{font-size:30px}
+.radar{justify-self:center;max-width:240px}
+.pulse{grid-template-columns:1fr;gap:12px;margin-top:32px}
+.topic-sec{grid-template-columns:1fr;gap:14px;padding:18px}
 .foot{padding:20px 16px 40px;margin-top:32px}
 .card{flex-direction:column}
 .heat{flex-direction:row;width:100%;gap:8px}
 .heat-track{flex:1;width:auto;min-height:0;height:6px}
 .heat-fill{height:100%;width:calc(var(--p)*1%)}
+.row{flex-wrap:wrap}
+.row .t{flex:1 1 100%;white-space:normal}
 }
 """
 
@@ -138,13 +212,16 @@ document.getElementById('sort').addEventListener('click', e => {
 });
 """
 
-_ROOT_REDIRECT = (
-    "<!doctype html>\n"
-    '<meta charset="utf-8">\n'
-    "<title>Aurora Autonomy</title>\n"
-    '<meta http-equiv="refresh" content="0; url=./papers/">\n'
-    '<p>论文看板在 <a href="./papers/">/papers/</a>。</p>\n'
+_FOOTER = (
+    '<footer class="foot">'
+    "<p>frontier 分数 0–100：时效（半衰期 10 天）× 前沿关键词 × 来源权重，每次采集全量重算。</p>"
+    f"<p class='mono'>Aurora Autonomy v{__version__} ｜ 数据源：arXiv · papers.cool · "
+    f"paper-insight · alphaXiv · HF Daily · HN · RSS ｜ 由 src/generate/site.py 生成，请勿手改</p>"
+    "</footer>\n"
 )
+
+_NAV = [("home", "首页", ""), ("papers", "论文", "papers/"), ("topics", "主题", "topics/"),
+        ("digests", "周报", "digests/"), ("industry", "行业", "industry/")]
 
 
 def _esc(text: object) -> str:
@@ -166,12 +243,134 @@ def _heat_color(score: float) -> str:
     return "#0D9488"
 
 
+def _topic_maps() -> tuple[dict[str, str], dict[str, str]]:
+    cfg = load_topics_config()
+    names = {t["id"]: t["name"] for t in cfg["topics"]}
+    colors = {t["id"]: t.get("color", _DEFAULT_COLOR) for t in cfg["topics"]}
+    return names, colors
+
+
 def _chip(topic_id: str, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
     c = topic_colors.get(topic_id, _DEFAULT_COLOR)
     return (
         f'<span class="chip" style="color:{c};background:{c}14;border-color:{c}44">'
         f"{_esc(topic_names.get(topic_id, topic_id))}</span>"
     )
+
+
+def _data_asof(records: list[Record]) -> str:
+    """数据水位：记录中最新的 collected_at（「数据截至」而非「生成于」，见 P2 复盘）。"""
+    stamps = sorted(r.collected_at for r in records if r.collected_at)
+    if not stamps:
+        return ""
+    return stamps[-1][:16].replace("T", " ") + " UTC"
+
+
+def _topbar(root: str, active: str) -> str:
+    items = "".join(
+        f'<a class="nav-item{" active" if key == active else ""}" href="{root}{href}">{label}</a>'
+        for key, label, href in _NAV
+    )
+    return (
+        '<header class="topbar">'
+        f'<a class="brand" href="{root}"><span class="brand-dot"></span>AURORA AUTONOMY</a>'
+        f'<nav class="nav">{items}</nav></header>'
+    )
+
+
+def _page(title: str, active: str, root: str, body: str, scripts: str = "") -> str:
+    return (
+        "<!doctype html>\n"
+        '<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>{_esc(title)} · Aurora Autonomy</title>\n"
+        f"<style>{_CSS}</style>\n</head>\n<body>\n"
+        f"{_topbar(root, active)}\n{body}\n{_FOOTER}{scripts}</body>\n</html>\n"
+    )
+
+
+def _entry_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
+    title = (
+        f'<a href="{_esc(rec.url)}" target="_blank" rel="noopener">{_esc(rec.title)}</a>'
+        if rec.url
+        else _esc(rec.title)
+    )
+    bits = [f"<span>{rec.published_at[:10]}</span>"] if rec.published_at else []
+    if rec.meta.get("upvotes"):
+        bits.append(f"<span>▲ {rec.meta['upvotes']}</span>")
+    if rec.meta.get("comments"):
+        bits.append(f"<span>💬 {rec.meta['comments']}</span>")
+    bits += [_chip(t, topic_names, topic_colors) for t in (rec.topics or [])]
+    return (
+        f'<div class="row"><span class="score">{rec.frontier_score:.1f}</span>'
+        f'<span class="t">{title}</span><span class="meta">{"".join(bits)}</span></div>'
+    )
+
+
+def _news_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
+    title = (
+        f'<a href="{_esc(rec.url)}" target="_blank" rel="noopener">{_esc(rec.title)}</a>'
+        if rec.url
+        else _esc(rec.title)
+    )
+    bits = [f"<span>{rec.published_at[:10]}</span>"] if rec.published_at else []
+    if rec.meta.get("upvotes"):
+        bits.append(f"<span>▲ {rec.meta['upvotes']}</span>")
+    if rec.meta.get("comments"):
+        bits.append(f"<span>💬 {rec.meta['comments']}</span>")
+    bits += [_chip(t, topic_names, topic_colors) for t in (rec.topics or [])]
+    badge = rec.meta.get("feed") or rec.source or "news"
+    return (
+        f'<div class="row"><span class="badge">{_esc(badge)}</span>'
+        f'<span class="t">{title}</span><span class="meta">{"".join(bits)}</span></div>'
+    )
+
+
+# ---------------------------------------------------------------- 首页
+
+
+def _render_home(records: list[Record]) -> str:
+    names, colors = _topic_maps()
+    min_card = float(load_sources_config().get("knowledge", {}).get("min_card_score", 60))
+    year, week, _ = datetime.now(timezone.utc).isocalendar()
+    sel = week_selection(records, year, week, 5)
+    asof = _data_asof(records)
+    blips = (
+        '<span class="blip" style="left:22%;top:30%"></span>'
+        '<span class="blip b2" style="left:62%;top:58%"></span>'
+        '<span class="blip b3" style="left:44%;top:76%"></span>'
+    )
+    rows = "".join(_entry_row(r, names, colors) for r in sel["papers_top"]) or _EMPTY_ROW
+    body = (
+        '<main>'
+        '<section class="hero">'
+        "<div>"
+        '<p class="hero-kicker">AUTONOMOUS DRIVING FRONTIER OBSERVATORY</p>'
+        "<h1>自动驾驶前沿观测站</h1>"
+        '<p class="hero-sub">论文五源 + 行业信号自动采集，每周两采、canonical 去重、'
+        "frontier 热度分层——端到端、感知融合、行业量产、数据仿真，一屏看尽。</p>"
+        + (f'<p class="asof">数据截至 {asof}</p>' if asof else "")
+        + '<div class="hero-cta"><a class="btn" href="papers/">进入论文看板</a>'
+        '<a class="btn ghost" href="digests/">最新周报</a></div>'
+        "</div>"
+        f'<div class="radar" aria-hidden="true">{blips}</div>'
+        "</section>"
+        '<section class="pulse">'
+        f'<div class="stat"><div class="num">{len(sel["papers"])}</div>'
+        "<div class=\"lbl\">本周新增论文（ISO 周，UTC）</div></div>"
+        f'<div class="stat"><div class="num">{sum(1 for r in records if r.type == "paper" and r.frontier_score >= min_card)}</div>'
+        f'<div class="lbl">高分论文（frontier ≥ {min_card:g}）</div></div>'
+        f'<div class="stat"><div class="num">{len(sel["others"])}</div>'
+        '<div class="lbl">本周行业信号（news / dataset）</div></div>'
+        "</section>"
+        '<div class="block-head"><h2>本周前沿精选</h2><a class="more" href="papers/">看板全部 →</a></div>'
+        f'<section class="rows">{rows}</section>'
+        "</main>"
+    )
+    return _page("首页", "home", "", body)
+
+
+# ---------------------------------------------------------------- 论文看板
 
 
 def _card(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
@@ -249,25 +448,8 @@ def _filters(records: list[Record], topic_names: dict[str, str]) -> str:
     )
 
 
-def _data_asof(records: list[Record]) -> str:
-    """数据水位：记录中最新的 collected_at。
-
-    用生成时刻做时间戳会让每次 generate 都产出 2 行 diff 噪音（site/ 随
-    git 跟踪）；改用数据自身的最大 collected_at 后，单独重跑 generate 输出
-    逐字节不变，只有 collect 真正并入新数据、刷新 collected_at 后才前进
-    （语义是「数据截至」而非「生成于」；collect 一跑即使无新文也可能刷新
-    该行——数据确实重新采过了，这是预期行为而非 bug）。
-    """
-    stamps = sorted(r.collected_at for r in records if r.collected_at)
-    if not stamps:
-        return ""
-    return stamps[-1][:16].replace("T", " ") + " UTC"
-
-
 def _render_papers_page(records: list[Record]) -> str:
-    cfg = load_topics_config()
-    topic_names = {t["id"]: t["name"] for t in cfg["topics"]}
-    topic_colors = {t["id"]: t.get("color", _DEFAULT_COLOR) for t in cfg["topics"]}
+    topic_names, topic_colors = _topic_maps()
     # 先按时间降序再稳定按分数降序：分数相同时新文在前
     recs = sorted(records, key=lambda r: r.published_at or "", reverse=True)
     recs = sorted(recs, key=lambda r: r.frontier_score, reverse=True)
@@ -276,21 +458,7 @@ def _render_papers_page(records: list[Record]) -> str:
     asof = _data_asof(records)
     if asof:
         parts.append(f"数据截至 {asof}")
-    return (
-        "<!doctype html>\n"
-        '<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        "<title>论文看板 · Aurora Autonomy</title>\n"
-        f"<style>{_CSS}</style>\n</head>\n<body>\n"
-        '<header class="topbar">'
-        '<span class="brand"><span class="brand-dot"></span>AURORA AUTONOMY</span>'
-        '<nav class="nav">'
-        '<span class="nav-item disabled">首页</span>'
-        '<span class="nav-item active">论文</span>'
-        '<span class="nav-item disabled" title="P3/P4 上线">主题</span>'
-        '<span class="nav-item disabled" title="P3 上线">周报</span>'
-        '<span class="nav-item disabled" title="P4 上线">行业</span>'
-        "</nav></header>\n"
+    body = (
         "<main>\n"
         '<section class="page-head"><h1>论文看板</h1>'
         f'<p class="sub mono">{" · ".join(parts)}</p>'
@@ -299,23 +467,145 @@ def _render_papers_page(records: list[Record]) -> str:
         f'<p class="result mono"><span id="count">{n} / {n} 篇</span></p>\n'
         f'<section class="list" id="list">{"".join(_card(r, topic_names, topic_colors) for r in recs)}</section>\n'
         "</main>\n"
-        '<footer class="foot">'
-        "<p>frontier 分数 0–100：时效（半衰期 10 天）× 前沿关键词 × 来源权重，每次采集全量重算。</p>"
-        f"<p class='mono'>Aurora Autonomy v{__version__} ｜ 数据源：arXiv · papers.cool · "
-        f"paper-insight · alphaXiv · HF Daily ｜ 由 src/generate/site.py 生成，请勿手改</p>"
-        "</footer>\n"
-        f"<script>{_JS}</script>\n"
-        "</body>\n</html>\n"
     )
+    return _page("论文看板", "papers", "../", body, scripts=f"<script>{_JS}</script>\n")
+
+
+# ---------------------------------------------------------------- 主题
+
+
+def _render_topics_page(records: list[Record]) -> str:
+    names, colors = _topic_maps()
+    asof = _data_asof(records)
+    sections: list[str] = []
+    for topic in load_topics_config()["topics"]:
+        n, med, top_score, top = topic_stats(records, topic["id"], 5)
+        rows = "".join(_entry_row(r, names, colors) for r in top) or _EMPTY_ROW
+        stat_line = f"共 {n} 篇 ｜ 中位 {med:.1f} ｜ 最高 {top_score:.1f}" if n else "（空）"
+        sections.append(
+            '<section class="topic-sec">'
+            '<div class="topic-side">'
+            f'<h3><span class="dot" style="background:{topic.get("color", _DEFAULT_COLOR)}"></span>'
+            f'{_esc(topic["name"])}</h3>'
+            f'<p class="desc">{_esc(topic.get("description", ""))}</p>'
+            f'<p class="stat-line">{stat_line}</p>'
+            "</div>"
+            f'<div class="rows">{rows}</div>'
+            "</section>"
+        )
+    body = (
+        "<main>"
+        '<section class="page-head"><h1>主题</h1>'
+        f'<p class="sub mono">{len(names)} 个跟踪方向 · 每主题按前沿分取前 5 · 数据截至 {asof}</p></section>'
+        + "".join(sections)
+        + "</main>"
+    )
+    return _page("主题", "topics", "../", body)
+
+
+# ---------------------------------------------------------------- 周报
+
+
+def _digest_cfg() -> int:
+    return int(load_sources_config().get("digest", {}).get("top_papers", 12))
+
+
+def _render_digests_index(records: list[Record]) -> str:
+    asof = _data_asof(records)
+    top = _digest_cfg()
+    rows = []
+    for year, week in weeks_present(records):
+        sel = week_selection(records, year, week, top)
+        label = f"{year}-W{week:02d}"
+        rows.append(
+            f'<a class="row" href="{label}.html"><span class="badge">{label}</span>'
+            f'<span class="t">周报 {label}</span>'
+            f'<span class="meta">{sel["monday"]} ~ {sel["sunday"]} · '
+            f'论文 {len(sel["papers"])} · 行业 {len(sel["others"])}</span></a>'
+        )
+    body = (
+        "<main>"
+        '<section class="page-head"><h1>周报</h1>'
+        f'<p class="sub mono">{len(rows)} 周 · 按发布时间（UTC）归周 · 数据截至 {asof}</p></section>'
+        '<section class="rows">' + ("".join(rows) or _EMPTY_ROW) + "</section>"
+        "</main>"
+    )
+    return _page("周报", "digests", "../", body)
+
+
+def _render_week_page(records: list[Record], year: int, week: int) -> str:
+    names, colors = _topic_maps()
+    top = _digest_cfg()
+    sel = week_selection(records, year, week, top)
+    label = f"{year}-W{week:02d}"
+    paper_rows = "".join(_entry_row(r, names, colors) for r in sel["papers_top"]) or _EMPTY_ROW
+    rest = len(sel["papers"]) - len(sel["papers_top"])
+    note = f'<p class="note">其余 {rest} 篇见 <a href="../papers/">论文看板</a>（主题筛选 + 前沿分排序）。</p>' if rest > 0 else ""
+    industry_rows = "".join(_news_row(r, names, colors) for r in sel["others"]) or _EMPTY_ROW
+    body = (
+        "<main>"
+        f'<section class="page-head"><h1>周报 {label}</h1>'
+        f'<p class="sub mono">覆盖 {sel["monday"]} ~ {sel["sunday"]}（UTC，按发布时间）</p></section>'
+        f'<div class="block-head"><h2>论文（本周 {len(sel["papers"])} 篇，按前沿分取前 {top}）</h2>'
+        '<a class="more" href="../papers/">看板 →</a></div>'
+        f'<section class="rows">{paper_rows}</section>{note}'
+        f'<div class="block-head"><h2>行业与数据集（本周 {len(sel["others"])} 条）</h2></div>'
+        f'<section class="rows">{industry_rows}</section>'
+        "</main>"
+    )
+    return _page(f"周报 {label}", "digests", "../", body)
+
+
+# ---------------------------------------------------------------- 行业
+
+
+def _render_industry_page(records: list[Record]) -> str:
+    names, colors = _topic_maps()
+    asof = _data_asof(records)
+    # 域内信号才上行业页：news/dataset 须命中主题关键词（未命中的 HN/feeds 检索噪声不上墙）
+    news = sorted(
+        (r for r in records if r.type != "paper" and r.topics),
+        key=lambda r: (r.published_at or "", r.frontier_score),
+        reverse=True,
+    )
+    papers = sorted(
+        (r for r in records if r.type == "paper" and "industry" in (r.topics or [])),
+        key=lambda r: (r.published_at or "", r.frontier_score),
+        reverse=True,
+    )
+    news_rows = "".join(_news_row(r, names, colors) for r in news) or _EMPTY_ROW
+    paper_rows = "".join(_entry_row(r, names, colors) for r in papers) or _EMPTY_ROW
+    body = (
+        "<main>"
+        '<section class="page-head"><h1>行业</h1>'
+        f'<p class="sub mono">行业动态 {len(news)} 条 · 行业相关论文 {len(papers)} 篇 · 数据截至 {asof}</p></section>'
+        '<div class="block-head"><h2>行业动态</h2></div>'
+        f'<section class="rows">{news_rows}</section>'
+        '<div class="block-head"><h2>行业相关论文</h2></div>'
+        f'<section class="rows">{paper_rows}</section>'
+        "</main>"
+    )
+    return _page("行业", "industry", "../", body)
+
+
+# ---------------------------------------------------------------- 入口
 
 
 def render_site(records: list[Record], site_dir: Path) -> list[Path]:
-    """生成看板页与根跳转页；返回写入路径。只投影 type=paper，news/dataset 留给后续页面。"""
-    papers = [r for r in records if r.type == "paper"]
-    papers_dir = site_dir / "papers"
-    papers_dir.mkdir(parents=True, exist_ok=True)
-    page = papers_dir / "index.html"
-    page.write_text(_render_papers_page(papers), encoding="utf-8")
-    root = site_dir / "index.html"
-    root.write_text(_ROOT_REDIRECT, encoding="utf-8")
-    return [page, root]
+    """生成整站：首页 / 论文看板 / 主题 / 周报（每周一页）/ 行业。返回写入路径。"""
+    written: list[Path] = []
+
+    def write(rel: str, page_html: str) -> None:
+        path = site_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(page_html, encoding="utf-8")
+        written.append(path)
+
+    write("index.html", _render_home(records))
+    write("papers/index.html", _render_papers_page([r for r in records if r.type == "paper"]))
+    write("topics/index.html", _render_topics_page(records))
+    write("industry/index.html", _render_industry_page(records))
+    write("digests/index.html", _render_digests_index(records))
+    for year, week in weeks_present(records):
+        write(f"digests/{year}-W{week:02d}.html", _render_week_page(records, year, week))
+    return written

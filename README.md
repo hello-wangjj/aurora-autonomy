@@ -14,7 +14,7 @@
 
 ## 当前状态
 
-**情报站 + 精读工作流 + 论文看板 + 知识库/周报已交付**：五源采集（canonical id 归一去重）→ 精读分诊（兴趣画像算 relevance）→ 精读队列 → `fetch` 下载 PDF → paper-analyzer 精读 → 产物沉淀；`generate` 同时产出 `content/topics/` 主题页、高分论文卡片、`content/digests/` 周报与 `site/papers/` 论文看板。下一步按 `PLAN.md` → P4 整站 + 定时自动化。
+**四期全部交付（P0 框架 → P1 情报站 → P2 看板 → P3 知识库/周报 → P4 整站/自动化）**：七源采集（五论文源 + HN/RSS 行业信号，canonical id 归一去重）→ 打标评分分诊 → 精读队列 → `fetch` PDF → paper-analyzer 精读 → 产物沉淀；`generate` 同时产出知识库骨架、周报与 `site/` 整站；GitHub Actions 每周二 / 周五定时采集回写。后续为可选增强（RSS 扩容、语义检索等），见 `PLAN.md`。
 
 ## 目标用法
 
@@ -26,16 +26,26 @@ python -m src.pipeline fetch arxiv:2609.39841   # 下载单篇 PDF（精读用�
 python -m src.serve               # 预览站点
 ```
 
-## 论文看板
+## 站点（整站）
 
-`python -m src.pipeline generate` 会把 `data/records.jsonl` 投影成 `site/papers/index.html`（单页静态、无外部依赖，可离线打开或直接托管）：
+`python -m src.pipeline generate` 把 `data/records.jsonl` 投影成 `site/` 五页型静态站（除看板筛选 JS 外零依赖，可离线打开或直接托管）：
+
+- `/` 首页：雷达 Hero + 本周脉冲（新增论文 / 高分论文 / 行业信号）+ 本周前沿精选
+- `/papers/` 论文看板：主题筛选、前沿分/最新排序、每卡 0–100 frontier 热度条（青 < 40 ≤ 琥珀 < 70 ≤ 橙）、开源/会议/多源合并信号
+- `/topics/` 主题：四方向脉象 + 各自按前沿分前 5 条目
+- `/digests/` 周报：按周归档索引，每周一页（与 `content/digests/` 同口径）
+- `/industry/` 行业：行业动态（HN / RSS，来源徽章 + ▲/💬 热度）+ 行业相关论文
 
 ```bash
-python -m src.pipeline generate   # 重新生成 site/（含根路径跳转页）
-python -m src.serve               # 本地预览 → http://127.0.0.1:8787/papers/
+python -m src.pipeline generate   # 重新生成 site/
+python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 ```
 
-看板能力：主题筛选（四主题 + 计数）、按前沿分/最新排序、每张卡右端 0–100 的 frontier 热度条（青 < 40 ≤ 琥珀 < 70 ≤ 橙）、开源/会议/多源合并信号。`site/` 是纯投影，整目录删掉可重建；生成器永不碰 `content/` 人工区。
+`site/` 是纯投影，整目录删掉可重建；生成器永不碰 `content/` 人工区。
+
+## 自动化
+
+`.github/workflows/collect.yml`：每周二 / 周五（UTC 03:00 ≈ 北京 11:00）自动 `collect + generate`，有变更才回写仓库；支持 workflow_dispatch 手动触发。采集窗口（各源 ≥ 14 天）覆盖 3–4 天间隔，不漏论文。
 
 ## 精读工作流
 

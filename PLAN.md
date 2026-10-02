@@ -1,6 +1,7 @@
 # Aurora Autonomy — 实施计划
 
-> 状态：框架就绪，未做完整采集/生成实现。按 P0→P4 分层推进，每层先跑通再加码。
+> 状态：P0–P4 四期全部交付（框架 / 情报站 / 看板 / 知识库与周报 / 整站与自动化）。后续为可选
+> 增强（RSS 源扩容、PDF 摘要、语义检索、paper-analyzer 联动自动化），按需推进。
 
 ## 0. 三个东西怎么拼
 
@@ -127,7 +128,7 @@ scripts/         薄封装入口（可选）
 - [x] `python -m src.pipeline collect` 写入 `data/records.jsonl`，统一节流 + 带退避重试（`rate_limit` 键为 host 名）
 - [x] 重复执行不产生重复 id
 - [x] 验收通过：首跑五源 393 条进 → 342 唯一记录（50 条多源归并、10 条带 github_url）；二连跑无重复 id（源端实时新增的记录按增量进入）；抽样标题/主题合理
-- [ ] 再补 HN、RSS（行业信号，允许失败降级）
+- [x] 再补 HN、RSS（P4 补齐）：Algolia `search_by_date`（tags=story + numericFilters 时间窗下推）；RSS 2.0 / Atom 最小解析（stdlib 零依赖、feed 级降级、链接 sha1 幂等 id）；Waymo feed URL 修正（`feed/` 404 → `rss.xml`）
 - **不做**：papers.cool 列表页 HTML 爬取；paper-insight 登录/注册接口调用
 
 ### P2 · 论文看板（已完成）
@@ -154,11 +155,19 @@ scripts/         薄封装入口（可选）
 - [x] 验收通过：generate 产出 4 主题页 + 50 张卡片 + 本周周报（frontier ≥ 60 阈值取自 sources.json → knowledge）；导读/笔记/编者按手工内容再跑流水线仍在；卡片二连跑 +0 new / 50 skipped；queue.md 收敛后字节级不变
 - [ ] 行业条目暂为空（库内 news/dataset 0 条）——HN/RSS 源（P1+）接入后自动变富
 
-### P4 · 整站 + 自动化
-- 首页（本周脉冲）、主题页、行业页、周报页拼进 `site/`
-- 视觉按 `DESIGN.md`：纸面色 + 传感器青 + Hero 雷达网格 + 热度条
-- GitHub Actions / 计划任务：每周 2 次（建议周二 / 周五）`collect` + `generate`
-- （可选）RSS 扩容、PDF 摘要、语义检索
+### P4 · 整站 + 自动化（已完成）
+- [x] 整站五页型 32 页：首页（雷达 Hero + 脉冲指标 + 本周前沿精选）、论文看板（P2 沿用，导航接通）、
+  主题页（每主题脉象 + 前 5）、周报索引 + 每周一页（与 content/digests/ 同口径）、行业页
+  （行业动态 21 条 + 行业相关论文 27 篇）；根路径由跳转页换成真首页
+- [x] 视觉按 `DESIGN.md`：纸面色 + 传感器青 + Hero 雷达扫描（conic-gradient，prefers-reduced-motion
+  降级）+ 热度条；除看板筛选 JS 外零依赖，≤768px 单列实测
+- [x] GitHub Actions：`.github/workflows/collect.yml` 每周二 / 周五（UTC 03:00）`collect + generate`，
+  无变更不提交，workflow_dispatch 可手动触发
+- [x] 共享口径：周分组（`digest.week_selection`）与主题统计（`knowledge.topic_stats`）由
+  content/ Markdown 与站点页共用，两处同源同算
+- [x] 验收通过：collect 七源全绿（RSS 3/3 feed，Waymo 修正生效；news 70 条入库）；整站 serve
+  截图目检（首页/看板/主题/周报/行业 + 移动端 390px）；主题页 grid 溢出修复（`min-width:0`）
+- [ ] （可选，未做）RSS 源扩容、PDF 摘要、语义检索
 
 ## 4. 命令面（目标形态）
 

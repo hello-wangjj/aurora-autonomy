@@ -6,6 +6,20 @@
 
 ## [Unreleased]
 
+### 整站 + 自动化（P4）
+
+- `site/` 五页型 32 页：首页（雷达 Hero + 脉冲指标 + 本周前沿精选）、论文看板（导航接通）、主题页、
+  周报索引 + 每周一页、行业页；根路径由跳转页换成真首页
+- 周报页与 `content/digests/`、主题页与 `content/topics/` 共享选数口径（`week_selection` / `topic_stats`），两处同源同算
+- GitHub Actions：每周二 / 周五（UTC 03:00）定时 `collect + generate`，无变更不提交，可手动触发
+- 视觉按 DESIGN.md：纸面色 + 传感器青 + Hero 雷达扫描 + 热度条，≤768px 单列
+
+### 行业信号源（P1+ 补齐）
+
+- HN 采集：Algolia `search_by_date`（tags=story + numericFilters 时间窗下推），upvotes / 评论数入 meta
+- RSS 采集：RSS 2.0 / Atom 最小解析（stdlib 零依赖、feed 级降级、链接 sha1 幂等 id）；Waymo feed URL 修正（`feed/` 404 → `rss.xml`）
+- 行业条目口径收紧：news / dataset 须命中主题关键词才进周报与行业页（检索噪声留档不上墙）
+
 ### 知识库 + 周报（P3）
 
 - `content/topics/<id>.md` 主题页骨架：主题脉象 + 按前沿分的条目索引（生成区整段重建）+ 人工导读区（生成器不碰）

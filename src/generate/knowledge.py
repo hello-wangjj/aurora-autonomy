@@ -38,16 +38,27 @@ def _entry(rec: Record) -> str:
     return f"- {title} — `{rec.id}` ｜ {' ｜ '.join(bits)}"
 
 
-def _topic_body(members: list[Record], size: int) -> str:
+def topic_stats(
+    records: list[Record], topic_id: str, size: int
+) -> tuple[int, float, float, list[Record]]:
+    """主题口径：成员数 / 前沿分中位 / 最高 / 按前沿分前 size 条目（同分新文在前）。
+    content/topics 的 Markdown 与站点主题页（generate/site.py）共用，保证两处一致。"""
+    members = [r for r in records if topic_id in (r.topics or [])]
     if not members:
-        return "## 主题脉象\n\n（空）\n\n## 近期条目\n\n（空）"
+        return 0, 0.0, 0.0, []
     scores = [r.frontier_score for r in members]
-    # 元组键（分数, 日期）降序：分数相同时新文在前（与看板同序）
     top = sorted(members, key=lambda r: (r.frontier_score, r.published_at or ""), reverse=True)[:size]
+    return len(members), float(statistics.median(scores)), max(scores), top
+
+
+def _topic_body(records: list[Record], topic_id: str, size: int) -> str:
+    n, med, top_score, top = topic_stats(records, topic_id, size)
+    if not n:
+        return "## 主题脉象\n\n（空）\n\n## 近期条目\n\n（空）"
     lines = [
         "## 主题脉象",
         "",
-        f"共 {len(members)} 篇 ｜ 前沿分中位 {statistics.median(scores):.1f} ｜ 最高 {max(scores):.1f}",
+        f"共 {n} 篇 ｜ 前沿分中位 {med:.1f} ｜ 最高 {top_score:.1f}",
         "",
         f"## 近期条目（按前沿分，前 {len(top)}）",
         "",
@@ -62,8 +73,7 @@ def render_topics(records: list[Record], content_dir: Path) -> list[Path]:
     written: list[Path] = []
     for topic in load_topics_config()["topics"]:
         tid = topic["id"]
-        members = [r for r in records if tid in (r.topics or [])]
-        generated = render_generated(_topic_body(members, size))
+        generated = render_generated(_topic_body(records, tid, size))
         path = content_dir / "topics" / f"{tid}.md"
         skeleton = (
             f"# {topic['name']}\n\n"

@@ -10,7 +10,7 @@
 | 自动化情报站 | `src/collectors/` + 定时任务 | 从 arXiv / papers.cool / paper-insight / alphaXiv / HF Daily 自动抓取并归档 |
 | 论文追踪看板 | 站点 `/papers/`（P2） | 筛选、排序、frontier 分数、主题分布 |
 | 精读工作流 | `content/papers/` + paper-analyzer | 队列分诊 → `fetch` PDF（版本固化）→ reviewer 级精读 → 产物沉淀 |
-| 可浏览网站 | `site/`（生成，P2） | 时间线、主题导航、周报阅读 |
+| 可浏览网站 | `site/`（生成，P4 整站） | 首页、论文看板、主题、周报、行业 |
 
 数据流（单向、无循环依赖）：
 
@@ -24,8 +24,8 @@ flowchart LR
   C --> E[data/records.jsonl]
   E --> F[打标/评分/分诊/域闸]
   F --> G[content/ Markdown 含精读队列]
-  F --> H[site/ 静态站 P2]
-  F --> I[digests/ 周报 P3]
+  F --> H[site/ 整站]
+  F --> I[digests/ 周报]
 ```
 
 ## 2. 跟踪范围（主题分类）
@@ -86,8 +86,8 @@ flowchart LR
 | paper-insight | `/search/papers` 公开 JSON | 每周 2 次 | 会议论文初筛元数据（venue/code_status） |
 | alphaXiv | `/v1/search/paper` 公开 JSON | 每周 2 次 | 存量富元数据补充（摘要/github_url/metrics） |
 | HF Daily Papers | `daily_papers` API | 每周 2 次 | 社区热点信号（关键词双闸过滤） |
-| Hacker News | Algolia 搜索（P1+） | 每周 2 次 | 行业热议与产品动态代理信号 |
-| 行业 RSS | 各厂博客/媒体 feed（P1+） | 每周 2 次 | Waymo、TechCrunch 等 |
+| Hacker News | Algolia 搜索 | 每周 2 次 | 行业热议与产品动态代理信号 |
+| 行业 RSS | 各厂博客/媒体 feed | 每周 2 次 | Waymo、TechCrunch、The Robot Report |
 | 人工补录 | `content/` 手工文件 | 随时 | 精读笔记、深度评述 |
 
 节奏：每周 2 次（建议周二 / 周五），与打工人的 review 节奏对齐。不漏论文的保证是
@@ -95,6 +95,9 @@ flowchart LR
 frontier 分数（半衰期 10 天）随每次采集全量重算，时效性不受影响。
 
 统一节流按 host 最小间隔（`config/sources.json` → `rate_limit`），带退避重试。
+
+自动化：`.github/workflows/collect.yml` 每周二 / 周五（UTC 03:00 ≈ 北京 11:00）自动
+`collect + generate`，有变更才回写仓库；支持 workflow_dispatch 手动触发。
 
 入口：
 
@@ -168,19 +171,19 @@ aurora-autonomy/
     collectors/
       common.py        # arXiv id 归一 / Atom 解析 / 时间工具
       http_util.py     # 统一 HTTP：按 host 节流（发起间隔语义）+ 带退避重试
-      {arxiv,papers_cool,paper_insight,alphaxiv,hf_daily}.py   # 已实现
-      {hn,rss}.py 待加 # P1+ 行业信号源
+      {arxiv,papers_cool,paper_insight,alphaxiv,hf_daily}.py   # 论文源（已实现）
+      {hn,rss}.py        # 行业信号源（已实现）
     generate/
       anchor.py        # 锚点区读写：生成区整段重建，锚点外人工区不碰（queue/topics/digest 共用）
       queue.py         # 精读队列（已实现）
-      site.py          # 论文看板（已实现，P2）
+      site.py          # 整站（P4：首页/看板/主题/周报/行业）
       knowledge.py     # 主题页骨架 + 高分论文卡片（P3）
       digest.py        # 周报 YYYY-Wnn（P3）
   data/                # 情报归档 JSONL（域内，git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
     papers/            # 精读工作区：queue.md + arXiv_<id>.md 卡片（高分快照）+ arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
     topics/ industry/ digests/
-  site/                # 生成的静态站（git 跟踪，可直接托管，P2）
+  site/                # 生成的整站（git 跟踪，可直接托管，P4）
   scripts/             # 可选薄封装
 ```
 
@@ -199,3 +202,6 @@ aurora-autonomy/
 - [x] P2：站点可在本地 HTTP 打开，能看到论文看板（`site/papers/`，主题页随 P3/P4 交付）
 - [x] P3：知识库骨架与周报可生成（4 主题页 + 50 张高分卡片 + 本周周报），手工导读/笔记/编者按
   再跑流水线仍在；卡片已存在不覆盖、不随分数回写
+- [x] P4：整站可浏览（首页雷达 Hero + 脉冲 / 论文看板 / 主题 / 周报 27 周页 / 行业），本地 serve
+  截图目检通过（含 ≤768px 单列）；GitHub Actions 每周二 / 周五定时 collect + generate
+- [x] HN / RSS 行业源入库（70 条 news；Waymo feed URL 修正后 3 feed 全绿）

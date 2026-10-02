@@ -35,21 +35,19 @@
     "feeds": [
       {
         "name": "Waymo Blog",
-        "url": "https://waymo.com/blog/feed/",
-        "topic_hint": "industry"
+        "url": "https://waymo.com/blog/rss.xml"
       },
       {
         "name": "TechCrunch Transportation",
-        "url": "https://techcrunch.com/category/transportation/feed/",
-        "topic_hint": "industry"
+        "url": "https://techcrunch.com/category/transportation/feed/"
       },
       {
         "name": "The Robot Report",
-        "url": "https://www.therobotreport.com/feed/",
-        "topic_hint": "industry"
+        "url": "https://www.therobotreport.com/feed/"
       }
     ],
-    "days_lookback": 14
+    "days_lookback": 14,
+    "note": "打标全量重算（classify 按标题/摘要关键词），feed 无需 topic_hint；命中域词/主题词的条目进行业页与周报行业条目，未命中的留档（news 豁免域闸）。"
   },
   "papers_cool": {
     "enabled": true,

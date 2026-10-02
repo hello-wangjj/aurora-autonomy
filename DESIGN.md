@@ -7,22 +7,25 @@
 | 角色 | 载体 | 职责 |
 |------|------|------|
 | 结构化知识库 | `content/**/*.md` | 主题页、论文笔记、行业条目，可检索可增量沉淀 |
-| 自动化情报站 | `src/collectors/` + 定时任务 | 从 arXiv / HN / RSS 自动抓取并归档 |
-| 论文追踪看板 | 站点 `/papers/` | 筛选、排序、frontier 分数、主题分布 |
-| 可浏览网站 | `site/`（生成） | 时间线、主题导航、周报阅读 |
+| 自动化情报站 | `src/collectors/` + 定时任务 | 从 arXiv / papers.cool / paper-insight / alphaXiv / HF Daily 自动抓取并归档 |
+| 论文追踪看板 | 站点 `/papers/`（P2） | 筛选、排序、frontier 分数、主题分布 |
+| 精读工作流 | `content/papers/` + paper-analyzer | 队列分诊 → `fetch` PDF（版本固化）→ reviewer 级精读 → 产物沉淀 |
+| 可浏览网站 | `site/`（生成，P2） | 时间线、主题导航、周报阅读 |
 
 数据流（单向、无循环依赖）：
 
 ```mermaid
 flowchart LR
   A[arXiv API] --> C[collectors]
-  B[HN Algolia] --> C
-  D[RSS 源] --> C
-  C --> E[data/*.jsonl]
-  E --> F[process 打标/评分]
-  F --> G[content/ Markdown]
-  F --> H[site/ 静态站]
-  F --> I[digests/ 周报]
+  P[papers.cool] --> C
+  PI[paper-insight] --> C
+  X[alphaXiv] --> C
+  HF[HF Daily] --> C
+  C --> E[data/records.jsonl]
+  E --> F[打标/评分/分诊]
+  F --> G[content/ Markdown 含精读队列]
+  F --> H[site/ 静态站 P2]
+  F --> I[digests/ 周报 P3]
 ```
 
 ## 2. 跟踪范围（主题分类）
@@ -61,24 +64,37 @@ flowchart LR
 - `type`: `paper` | `news` | `dataset`
 - `topics`: 由规则打标，可多主题
 - `frontier_score`: 0–100，启发式（时效 × 关键词密度 × 来源权重）
+- `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、`upvotes`/`github_url`/`github_stars`（HF / alphaXiv）、`venue`/`code_status`/`keywords`（paper-insight）、`relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
 
 ## 4. 自动化策略
 
 | 来源 | 通道 | 频率 | 说明 |
 |------|------|------|------|
-| arXiv | 官方 API | 每日 | 主论文源，稳定、可批量 |
-| Hacker News | Algolia 搜索 | 每日 | 行业热议与产品动态代理信号 |
-| 行业 RSS | 各厂博客/媒体 feed | 每日 | Waymo、TechCrunch TC 等 |
+| arXiv | 官方 API | 每周 2 次 | 主论文源，按提交时间捞新 |
+| papers.cool | search feed | 每周 2 次 | 主题词定向检索（≥5s/请求，只打 feed） |
+| paper-insight | `/search/papers` 公开 JSON | 每周 2 次 | 会议论文初筛元数据（venue/code_status） |
+| alphaXiv | `/v1/search/paper` 公开 JSON | 每周 2 次 | 存量富元数据补充（摘要/github_url/metrics） |
+| HF Daily Papers | `daily_papers` API | 每周 2 次 | 社区热点信号（关键词双闸过滤） |
+| Hacker News | Algolia 搜索（P1+） | 每周 2 次 | 行业热议与产品动态代理信号 |
+| 行业 RSS | 各厂博客/媒体 feed（P1+） | 每周 2 次 | Waymo、TechCrunch 等 |
 | 人工补录 | `content/` 手工文件 | 随时 | 精读笔记、深度评述 |
+
+节奏：每周 2 次（建议周二 / 周五），与打工人的 review 节奏对齐。不漏论文的保证是
+「采集窗口 > 采集间隔」——各源 `days_lookback` ≥ 14 天，3–4 天的间隔绰绰有余；
+frontier 分数（半衰期 10 天）随每次采集全量重算，时效性不受影响。
+
+统一节流按 host 最小间隔（`config/sources.json` → `rate_limit`），带退避重试。
 
 入口：
 
 ```bash
-python -m src.pipeline          # 采集 → 打标 → 生成知识库/周报/站点
-python -m src.serve             # 本地预览 site/
+python -m src.pipeline collect    # 采集 → 打标 → 评分 → 分诊 → 归档
+python -m src.pipeline generate   # data → content/（当前：精读队列）
+python -m src.pipeline fetch arxiv:<id>   # 下载单篇 PDF（精读用）
+python -m src.serve               # 本地预览 site/
 ```
 
-增量规则：同一 `id` 更新 `collected_at` 与分数，不重复插入。
+增量规则：有 arXiv id 的记录统一 `arxiv:<id>` canonical id，同 id 幂等合并（incoming 优先、补缺、meta.sources 追加）；topics / frontier_score / relevance 每次全量重算，配置改动即全库生效。
 
 ## 5. 站点视觉方向
 
@@ -124,40 +140,46 @@ python -m src.serve             # 本地预览 site/
 ```text
 aurora-autonomy/
   DESIGN.md            # 本文件
-  README.md            # 使用说明
+  README.md            # 使用说明（含精读工作流）
   AGENTS.md            # 工程规则
   PLAN.md              # 分阶段实施计划与状态
   config/
     topics.json        # 主题定义 + 关键词
     sources.json       # 采集源配置（含 rate_limit，键为 host 名）
+    reading_profile.json  # 精读兴趣画像（方向/关键词/阈值/skip）
   src/
     models.py          # 记录与读写（配置读取也在此）
     classify.py        # 主题打标（keyword_hits 严格命中 + classify_topics 带 fallback）
     score.py           # frontier 分数
-    pipeline.py        # collect / generate 入口
+    triage.py          # 精读分诊 relevance
+    pipeline.py        # collect / generate / fetch 入口
     serve.py           # 本地预览 site/
     collectors/
       common.py        # arXiv id 归一 / Atom 解析 / 时间工具
-      http_util.py     # 统一 HTTP：按 host 节流 + 带退避重试
+      http_util.py     # 统一 HTTP：按 host 节流（发起间隔语义）+ 带退避重试
       {arxiv,papers_cool,paper_insight,alphaxiv,hf_daily}.py   # 已实现
       {hn,rss}.py 待加 # P1+ 行业信号源
-    generate/          # Record → Markdown / HTML（P2–P4）
+    generate/
+      queue.py         # 精读队列（已实现）
+      site/knowledge/digest 待加  # P2 看板 / P3 知识库与周报
   data/                # 原始归档 JSONL（git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
-    papers/ topics/ industry/ digests/
-  site/                # 生成的静态站（git 跟踪，可直接托管）
+    papers/            # 精读工作区：queue.md + arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
+    topics/ industry/ digests/
+  site/                # 生成的静态站（git 跟踪，可直接托管，P2）
   scripts/             # 可选薄封装
 ```
 
 ## 7. 分层交付
 
-1. **L1 采集已交付**：配置 + 数据模型 + arXiv/papers.cool/paper-insight/alphaxiv/HF Daily 采集（canonical id 归一 + 限速 + 重试）+ 打标评分 + `python -m src.pipeline collect`
-2. **L2 可续**：HN/RSS 行业源、生成器（看板/知识库/周报，P2–P4）、GitHub Actions 定时采集、全文 PDF 解析、RSS 源扩容
-3. **L3 可续**：语义检索、个性化推送、与 paper-analyzer 联动生成精读
+1. **L1 采集与分诊已交付**：配置 + 数据模型 + arXiv/papers.cool/paper-insight/alphaxiv/HF Daily 采集（canonical id 归一 + 限速 + 重试）+ 打标评分 + 精读分诊（relevance + `queue.md` 队列）+ `fetch` PDF（版本固化入库）
+2. **L2 可续**：HN/RSS 行业源、看板/知识库/周报（P2–P4）、GitHub Actions 定时采集、全文 PDF 解析、RSS 源扩容
+3. **L3 可续**：语义检索、个性化推送、与 paper-analyzer 联动生成精读（工作流已通，联动自动化待做）
 
 ## 8. 验收标准
 
-- [ ] `python -m src.pipeline` 一次跑通，产出非空 `data/` `content/` `site/`
-- [ ] 站点可在本地 HTTP 打开，能看到论文看板与主题页
-- [ ] 同一命令重复执行不产生重复记录
-- [ ] 主题打标覆盖用户选定的四个方向
+- [x] `python -m src.pipeline collect` 一次跑通，产出非空 `data/`（349 条唯一记录）
+- [x] 同一命令重复执行不产生重复记录（canonical id 归一 + 幂等合并）
+- [x] 主题打标覆盖用户选定的四个方向
+- [x] `generate` 产出精读队列 `content/papers/queue.md`（按方向分组、状态流转、人工区保护）
+- [ ] P2：站点可在本地 HTTP 打开，能看到论文看板与主题页

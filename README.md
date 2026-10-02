@@ -12,7 +12,7 @@
 
 ## 当前状态
 
-**P1 情报站已交付**：五个论文源（arXiv / papers.cool / paper-insight / alphaXiv / HF Daily）真实采集，canonical id 归一去重，统一限速。下一步按 `PLAN.md` → P2 论文看板。
+**情报站 + 精读工作流已交付**：五源采集（canonical id 归一去重）→ 精读分诊（兴趣画像算 relevance）→ 精读队列 → `fetch` 下载 PDF → paper-analyzer 精读 → 产物沉淀。下一步按 `PLAN.md` → P2 论文看板（站点投影）。
 
 ## 目标用法
 
@@ -40,4 +40,4 @@ python -m src.serve               # 预览站点
 3. 工业界产品与量产
 4. 数据集 / 仿真 / 评测
 
-配置见 `config/topics.json`、`config/sources.json`。
+采集打标按四主题关键词（`config/topics.json`）；精读分诊按个人兴趣画像（`config/reading_profile.json`），颗粒度更细，改配置即调分诊。

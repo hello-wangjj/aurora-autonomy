@@ -42,6 +42,7 @@ flowchart TB
 | **情报站** | 定时抓取 + 去重归档的原始情报 | arXiv / papers.cool / HF Daily / HN / RSS 全自动 | `data/records.jsonl`，一条一行，带主题标签与 frontier 分数 |
 | **知识库** | 可沉淀、可精读的主题知识 | 情报站数据「生成目录」+ 人工/子智能体「写深内容」 | `content/topics/` 主题导读、`content/papers/` 精读笔记 |
 | **论文看板** | 可筛选排序的论文追踪页 | 纯从 `data/` 渲染，不手写 | `site/papers/`：主题筛选、时间排序、热度条 |
+| **精读队列** | 挑出值得精读的论文，按方向分组、跟踪状态 | 分诊 relevance（兴趣画像 60% × frontier 30% × 可复现性 10%）生成 | `content/papers/queue.md`：待精读/已下载/已完成 + 人工区 |
 
 ### 采集源与速率红线
 
@@ -75,7 +76,9 @@ Record {
   topics[]      e2e-vla | perception-fusion | industry | datasets-sim
   published_at / collected_at
   frontier_score  0–100（时效 × 关键词 × 来源权重）
-  meta          来源特有字段（alphaxiv 的 github_url/stars、paper-insight 的 venue/code_status 等）
+  meta          来源富信号与派生字段：
+                sources（见过它的源，canonical 合并追加）｜ upvotes（HF）｜ github_url/stars（alphaXiv）
+                ｜ venue/code_status/keywords（paper-insight）｜ relevance/read_domain/read_hits（精读分诊）
 }
 ```
 
@@ -84,20 +87,21 @@ Record {
 ## 2. 目录职责
 
 ```text
-config/          主题分类、采集源、评分配置（改这里调策略）
+config/          主题分类、采集源、评分、精读兴趣画像（改这里调策略）
 src/             流水线代码
   collectors/    只负责「拿回 Record」
-  generate/      只负责「Record → Markdown / HTML」
+  generate/      只负责「Record → Markdown / HTML」（当前：queue.py 精读队列）
   models.py      记录与读写
   classify.py    主题打标
   score.py       frontier 分数
+  triage.py      精读分诊 relevance
 data/            情报站归档（机器写，git 跟踪，增量合并）
 content/         知识库（生成骨架 + 人工正文，人工优先）
   topics/        四主题导读
-  papers/        精读笔记
+  papers/        精读工作区：queue.md + arXiv_<id>.pdf + arXiv_<id>/ 精读产物
   industry/      行业速览
   digests/       周报
-site/            生成的静态站（可整目录重建）
+site/            生成的静态站（可整目录重建，P2）
 scripts/         薄封装入口（可选）
 ```
 
@@ -143,7 +147,7 @@ scripts/         薄封装入口（可选）
 ### P4 · 整站 + 自动化
 - 首页（本周脉冲）、主题页、行业页、周报页拼进 `site/`
 - 视觉按 `DESIGN.md`：纸面色 + 传感器青 + Hero 雷达网格 + 热度条
-- GitHub Actions / 计划任务：每日 `collect`，每周 `generate`
+- GitHub Actions / 计划任务：每周 2 次（建议周二 / 周五）`collect` + `generate`
 - （可选）RSS 扩容、PDF 摘要、语义检索
 
 ## 4. 命令面（目标形态）
@@ -163,6 +167,7 @@ python -m src.serve               # 预览 site/
 | 新主题/新关键词 | `config/topics.json` |
 | 新情报源 | `src/collectors/` 加一个函数 + `config/sources.json` |
 | 新页面 | `src/generate/` 加一个渲染函数，只读 `Record` |
+| 调精读分诊（方向/关键词/阈值/跳过） | `config/reading_profile.json` |
 | 深读/综述 | 直接写 `content/**`，流水线不碰 |
 | 评分调权 | `config/sources.json` → `scoring` |
 
@@ -173,4 +178,4 @@ python -m src.serve               # 预览 site/
 - arXiv/HN/RSS 均为外网，离线时 `collect` 应告警退出而不是崩溃
 - 不做政策法规跟踪（本期范围外）
 - 不做登录墙/付费墙全文抓取，只用公开摘要与链接
-- 全自动 ≠ 看板内容有观点；P3 起必须留人工导读位
+- 全自动 ≠ 看板内容有观点——观点位由人工持有：`queue.md` 的「我的精读顺序」、`content/topics/` 的导读，生成器只在锚点/骨架内工作，永不覆盖

@@ -12,7 +12,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from ..models import Record, load_topics_config, utc_now_iso
+from ..models import Record, load_topics_config
 
 _ABSTRACT_LIMIT = 260
 
@@ -112,7 +112,7 @@ function apply() {
     c.hidden = !hit;
     if (hit) shown++;
   }
-  const byScore = (a, b) => b.dataset.score - a.dataset.score;
+  const byScore = (a, b) => parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
   const byDate = (a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || '');
   cards.sort(state.sort === 'score' ? byScore : byDate).forEach(c => list.appendChild(c));
   document.getElementById('count').textContent = shown + ' / ' + cards.length + ' 篇';
@@ -121,16 +121,22 @@ document.getElementById('topic-chips').addEventListener('click', e => {
   const btn = e.target.closest('.fchip');
   if (!btn) return;
   state.topic = btn.dataset.topic;
-  for (const b of e.currentTarget.querySelectorAll('.fchip'))
-    b.classList.toggle('active', b === btn);
+  for (const b of e.currentTarget.querySelectorAll('.fchip')) {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  }
   apply();
 });
 document.getElementById('sort').addEventListener('click', e => {
   const btn = e.target.closest('.sbtn');
   if (!btn) return;
   state.sort = btn.dataset.sort;
-  for (const b of e.currentTarget.querySelectorAll('.sbtn'))
-    b.classList.toggle('active', b === btn);
+  for (const b of e.currentTarget.querySelectorAll('.sbtn')) {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  }
   apply();
 });
 """
@@ -222,21 +228,35 @@ def _card(rec: Record, topic_names: dict[str, str]) -> str:
 def _filters(records: list[Record], topic_names: dict[str, str]) -> str:
     counts = Counter(t for r in records for t in (r.topics or []))
     chips = [
-        f'<button class="fchip active" data-topic="all">全部<span class="cnt">{len(records)}</span></button>'
+        f'<button class="fchip active" data-topic="all" aria-pressed="true">全部<span class="cnt">{len(records)}</span></button>'
     ]
     chips.extend(
-        f'<button class="fchip" data-topic="{t}">{_esc(topic_names[t])}'
+        f'<button class="fchip" data-topic="{t}" aria-pressed="false">{_esc(topic_names[t])}'
         f'<span class="cnt">{counts.get(t, 0)}</span></button>'
         for t in topic_names
     )
     sort = (
-        '<button class="sbtn active" data-sort="score">前沿分</button>'
-        '<button class="sbtn" data-sort="date">最新</button>'
+        '<button class="sbtn active" data-sort="score" aria-pressed="true">前沿分</button>'
+        '<button class="sbtn" data-sort="date" aria-pressed="false">最新</button>'
     )
     return (
         f'<div class="chips" id="topic-chips">{"".join(chips)}</div>'
         f'<div class="sort" id="sort">{sort}</div>'
     )
+
+
+def _data_asof(records: list[Record]) -> str:
+    """数据水位：记录中最新的 collected_at。
+
+    用生成时刻做时间戳会让每次 generate 都产出 2 行 diff 噪音（site/ 随
+    git 跟踪）；改用数据自身的最大 collected_at 后，纯重跑 generate 输出
+    逐字节不变，只有真进了新数据水位才前进，语义也更诚实——是「数据截至」
+    而非「生成于」。
+    """
+    stamps = sorted(r.collected_at for r in records if r.collected_at)
+    if not stamps:
+        return ""
+    return stamps[-1][:16].replace("T", " ") + " UTC"
 
 
 def _render_papers_page(records: list[Record]) -> str:
@@ -245,8 +265,10 @@ def _render_papers_page(records: list[Record]) -> str:
     recs = sorted(records, key=lambda r: r.published_at or "", reverse=True)
     recs = sorted(recs, key=lambda r: r.frontier_score, reverse=True)
     n = len(recs)
-    ts = utc_now_iso()
-    ts_display = ts[:16].replace("T", " ") + " UTC"
+    parts = ["自动驾驶前沿观测", f"{n} 篇论文"]
+    asof = _data_asof(records)
+    if asof:
+        parts.append(f"数据截至 {asof}")
     return (
         "<!doctype html>\n"
         '<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
@@ -264,7 +286,7 @@ def _render_papers_page(records: list[Record]) -> str:
         "</nav></header>\n"
         "<main>\n"
         '<section class="page-head"><h1>论文看板</h1>'
-        f'<p class="sub mono">自动驾驶前沿观测 · {n} 篇论文 · 生成于 {ts_display}</p>'
+        f'<p class="sub mono">{" · ".join(parts)}</p>'
         "</section>\n"
         f'<section class="filters">{_filters(recs, topic_names)}</section>\n'
         f'<p class="result mono"><span id="count">{n} / {n} 篇</span></p>\n'
@@ -273,7 +295,7 @@ def _render_papers_page(records: list[Record]) -> str:
         '<footer class="foot">'
         "<p>frontier 分数 0–100：时效（半衰期 10 天）× 前沿关键词 × 来源权重，每次采集全量重算。</p>"
         f"<p class='mono'>数据源：arXiv · papers.cool · paper-insight · alphaXiv · HF Daily ｜ "
-        f"由 src/generate/site.py 生成于 {ts_display}，请勿手改</p>"
+        f"由 src/generate/site.py 生成，请勿手改</p>"
         "</footer>\n"
         f"<script>{_JS}</script>\n"
         "</body>\n</html>\n"

@@ -25,38 +25,38 @@
   命中：end-to-end autonomous、vision-language-action、vla、planning、trajectory ｜ frontier 33.4 ｜ 2026-04-01 ｜ 代码 ✓ https://github.com/wzzheng/LDM
   动作：`python -m src.pipeline fetch arxiv:2604.00813` → paper-analyzer 精读
 - [ ] **arxiv:2609.35003** — Learning to Act under Visual Interruptions with Vision-Language-Action Models（relevance 79.7）
-  命中：vision-language-action、vla、world model、trajectory ｜ frontier 65.7 ｜ 2026-09-28 ｜ 无开源/会议信息
+  命中：vision-language-action、vla、world model、trajectory ｜ frontier 65.6 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.35003` → paper-analyzer 精读
-- [ ] **arxiv:2609.35078** — RefineDrive: Reliable Failure-Guided Learning for Vision-Language-Action Driving（relevance 79.5）
-  命中：vision-language-action、vla、planning、trajectory、reinforcement learning ｜ frontier 64.9 ｜ 2026-09-28 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.35078** — RefineDrive: Reliable Failure-Guided Learning for Vision-Language-Action Driving（relevance 79.4）
+  命中：vision-language-action、vla、planning、trajectory、reinforcement learning ｜ frontier 64.8 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.35078` → paper-analyzer 精读
 - [ ] **arxiv:2609.34387** — CAR-VLA: Complexity-Aware and Risk-Adaptive Reasoning for Autonomous Driving（relevance 79.2）
   命中：vision-language-action、vla、trajectory、reinforcement learning ｜ frontier 64.0 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34387` → paper-analyzer 精读
+- [ ] **arxiv:2609.34085** — AD-E2E-JEPA: A Joint-Embedding Predictive Architecture For End-to-End Autonomous Driving（relevance 79.0）
+  命中：end-to-end autonomous、world model、driving policy、planning、trajectory、imitation learning ｜ frontier 63.4 ｜ 2026-09-28 ｜ 无开源/会议信息
+  动作：`python -m src.pipeline fetch arxiv:2609.34085` → paper-analyzer 精读
+- [ ] **arxiv:2512.16760** — Vision-Language-Action Models for Autonomous Driving: Past, Present, and Future（relevance 78.8）
+  命中：vision-language-action、vla、driving policy、planning ｜ frontier 29.3 ｜ 2025-12-18 ｜ 代码 ✓ https://github.com/worldbench/awesome-vla-for-ad
+  动作：`python -m src.pipeline fetch arxiv:2512.16760` → paper-analyzer 精读
 - [ ] **arxiv:2603.25740** — Drive My Way: Preference Alignment of Vision-Language-Action Model for Personalized Driving（relevance 78.8）
   命中：end-to-end autonomous、vision-language-action、vla、planning ｜ frontier 29.3 ｜ 2026-03-26 ｜ 代码 ✓ https://github.com/tasl-lab/DMW
   动作：`python -m src.pipeline fetch arxiv:2603.25740` → paper-analyzer 精读
 - [ ] **arxiv:2609.33854** — ReDrive: Shaping Representations with World Modeling for End-to-End Driving（relevance 78.8）
-  命中：end-to-end driving、world model、driving policy、planning ｜ frontier 62.8 ｜ 2026-09-27 ｜ 无开源/会议信息
+  命中：end-to-end driving、world model、driving policy、planning ｜ frontier 62.7 ｜ 2026-09-27 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.33854` → paper-analyzer 精读
 - [ ] **arxiv:2609.39178** — Exploiting Vulnerabilities: Universal Adversarial Attacks on Vision-Language-Action Models in Robotics（relevance 78.6）
   命中：vision-language-action、vla、planning、trajectory ｜ frontier 62.0 ｜ 2026-09-30 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.39178` → paper-analyzer 精读
+- [ ] **arxiv:2512.13636** — MindDrive: A Vision-Language-Action Model for Autonomous Driving via Online Reinforcement Learning（relevance 77.6）
+  命中：vision-language-action、vla、trajectory、imitation learning、reinforcement learning ｜ frontier 25.3 ｜ 2025-12-15 ｜ 代码 ✓ https://github.com/xiaomi-mlab/MindDrive
+  动作：`python -m src.pipeline fetch arxiv:2512.13636` → paper-analyzer 精读
 - [ ] **pi:28qUA2bSe5** — AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning（relevance 77.6）
   命中：end-to-end autonomous、vision-language-action、vla、planning、trajectory ｜ frontier 42.0 ｜ 2026-03-02 ｜ venue NeurIPS 2025 poster
   动作：（非 arXiv id，需自行获取 PDF）
-- [ ] **arxiv:2609.34085** — AD-E2E-JEPA: A Joint-Embedding Predictive Architecture For End-to-End Autonomous Driving（relevance 77.5）
-  命中：end-to-end autonomous、world model、driving policy、planning、trajectory、imitation learning ｜ frontier 58.5 ｜ 2026-09-28 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2609.34085` → paper-analyzer 精读
-- [ ] **arxiv:2512.16760** — Vision-Language-Action Models for Autonomous Driving: Past, Present, and Future（relevance 77.4）
-  命中：vision-language-action、vla、driving policy、planning ｜ frontier 24.7 ｜ 2025-12-18 ｜ 代码 ✓ https://github.com/worldbench/awesome-vla-for-ad
-  动作：`python -m src.pipeline fetch arxiv:2512.16760` → paper-analyzer 精读
 - [ ] **arxiv:2608.07468** — SimWAM: A Simple World Action Model for End-to-End Autonomous Driving（relevance 76.7）
   命中：end-to-end autonomous、planning、trajectory、reinforcement learning ｜ frontier 22.3 ｜ 2026-08-07 ｜ 代码 ✓ https://github.com/H-EmbodVis/SimWAM
   动作：`python -m src.pipeline fetch arxiv:2608.07468` → paper-analyzer 精读
-- [ ] **arxiv:2512.13636** — MindDrive: A Vision-Language-Action Model for Autonomous Driving via Online Reinforcement Learning（relevance 76.2）
-  命中：vision-language-action、vla、trajectory、imitation learning、reinforcement learning ｜ frontier 20.7 ｜ 2025-12-15 ｜ 代码 ✓ https://github.com/xiaomi-mlab/MindDrive
-  动作：`python -m src.pipeline fetch arxiv:2512.13636` → paper-analyzer 精读
 - [ ] **arxiv:2609.22582** — Beyond the Leaderboard: Counterfactual Diagnosis of End-to-End and VLA Driving Policies Under Domain Shift（relevance 76.0）
   命中：vision-language-action、vla、driving policy、trajectory ｜ frontier 53.2 ｜ 2026-09-18 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.22582` → paper-analyzer 精读
@@ -99,15 +99,15 @@
 - [ ] **arxiv:2609.38862** — Efficient Multi-Modal Planning with Reward-Guided Preference Optimization for Autonomous Driving（relevance 67.2）
   命中：planning、trajectory、imitation learning ｜ frontier 74.1 ｜ 2026-09-30 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.38862` → paper-analyzer 精读
+- [ ] **arxiv:2609.37098** — V2X-WAM: A Cooperative World Action Model for End-to-End Autonomous Driving（relevance 66.7）
+  命中：end-to-end autonomous、planning、trajectory ｜ frontier 72.3 ｜ 2026-09-29 ｜ 无开源/会议信息
+  动作：`python -m src.pipeline fetch arxiv:2609.37098` → paper-analyzer 精读
 - [ ] **arxiv:2610.00601** — When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies（relevance 66.6）
   命中：vision-language-action、vla、trajectory ｜ frontier 71.9 ｜ 2026-09-30 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2610.00601` → paper-analyzer 精读
 - [ ] **arxiv:2609.33737** — MomWorld: Momentum-Aware Latent World Model for Long-Horizon Autonomous Driving（relevance 65.2）
-  命中：world model、planning、trajectory ｜ frontier 67.5 ｜ 2026-09-27 ｜ 无开源/会议信息
+  命中：world model、planning、trajectory ｜ frontier 67.4 ｜ 2026-09-27 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.33737` → paper-analyzer 精读
-- [ ] **arxiv:2609.37098** — V2X-WAM: A Cooperative World Action Model for End-to-End Autonomous Driving（relevance 65.2）
-  命中：end-to-end autonomous、planning、trajectory ｜ frontier 67.4 ｜ 2026-09-29 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2609.37098` → paper-analyzer 精读
 - [ ] **arxiv:2609.36438** — World4Scorer: Outcome-Grounded World Modeling for Autonomous Driving（relevance 64.9）
   命中：world model、planning、trajectory ｜ frontier 66.3 ｜ 2026-09-29 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.36438` → paper-analyzer 精读
@@ -120,35 +120,35 @@
 - [ ] **arxiv:2609.40134** — Tactile Curiosity Drives Robot Interaction（relevance 63.7）
   命中：vision-language-action、vla、reinforcement learning ｜ frontier 62.2 ｜ 2026-09-30 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.40134` → paper-analyzer 精读
-- [ ] **arxiv:2609.35432** — Self-Evolving Coding Agents: From Digital Programs to Physical-World Intelligence（relevance 63.1）
-  命中：vision-language-action、vla、planning ｜ frontier 60.2 ｜ 2026-09-28 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2609.35432` → paper-analyzer 精读
 - [ ] **arxiv:2609.32253** — DS-VLA: A Dendritic-inspired Vision-Language-Action Model for Robust Action Control（relevance 63.0）
   命中：vision-language-action、vla、trajectory ｜ frontier 59.9 ｜ 2026-09-26 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.32253` → paper-analyzer 精读
+- [ ] **arxiv:2609.35432** — Self-Evolving Coding Agents: From Digital Programs to Physical-World Intelligence（relevance 63.0）
+  命中：vision-language-action、vla、planning ｜ frontier 60.1 ｜ 2026-09-28 ｜ 无开源/会议信息
+  动作：`python -m src.pipeline fetch arxiv:2609.35432` → paper-analyzer 精读
 - [ ] **arxiv:2609.32157** — CausalDriveBench: Evaluating Causal Reasoning in Vision-Language-Action Models for Autonomous Driving（relevance 62.5）
-  命中：vision-language-action、vla、trajectory ｜ frontier 58.4 ｜ 2026-09-26 ｜ 无开源/会议信息
+  命中：vision-language-action、vla、trajectory ｜ frontier 58.3 ｜ 2026-09-26 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.32157` → paper-analyzer 精读
 - [ ] **arxiv:2609.34599** — The Low-Rank Structure of VLA Reinforcement Learning（relevance 62.1）
   命中：vision-language-action、vla、reinforcement learning ｜ frontier 56.9 ｜ 2026-10-01 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34599` → paper-analyzer 精读
-- [ ] **arxiv:2609.22868** — Planning-Aligned Pretraining of BEV Representations with Sparse Action-Conditioned Targets for End-to-End Autonomous Driving（relevance 61.4）
-  命中：end-to-end driving、end-to-end autonomous、planning ｜ frontier 54.6 ｜ 2026-09-19 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.22868** — Planning-Aligned Pretraining of BEV Representations with Sparse Action-Conditioned Targets for End-to-End Autonomous Driving（relevance 61.3）
+  命中：end-to-end driving、end-to-end autonomous、planning ｜ frontier 54.5 ｜ 2026-09-19 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.22868` → paper-analyzer 精读
 - [ ] **arxiv:2609.21470** — Risk-Aware Occupancy for Safety-Oriented End-to-End Autonomous Driving（relevance 60.9）
   命中：end-to-end driving、end-to-end autonomous、planning ｜ frontier 53.1 ｜ 2026-09-18 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.21470` → paper-analyzer 精读
-- [ ] **arxiv:2609.31383** — Guiding End-to-End Driving Models with Endpoint-Constrained Trajectory Optimization（relevance 60.9）
-  命中：end-to-end driving、driving policy、trajectory ｜ frontier 52.9 ｜ 2026-09-25 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.31383** — Guiding End-to-End Driving Models with Endpoint-Constrained Trajectory Optimization（relevance 60.8）
+  命中：end-to-end driving、driving policy、trajectory ｜ frontier 52.8 ｜ 2026-09-25 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.31383` → paper-analyzer 精读
 - [ ] **arxiv:2609.27747** — Less Language, More Latents: Annotation-Efficient VLAs for Driving（relevance 60.7）
   命中：vision-language-action、vla、trajectory ｜ frontier 52.5 ｜ 2026-09-23 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.27747` → paper-analyzer 精读
-- [ ] **arxiv:2609.34550** — Gaze Prompts: Temporally Dense Human Attention for Vision-Language-Action Fine-Tuning（relevance 60.7）
-  命中：vision-language-action、vla、trajectory ｜ frontier 52.2 ｜ 2026-09-28 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.34550** — Gaze Prompts: Temporally Dense Human Attention for Vision-Language-Action Fine-Tuning（relevance 60.6）
+  命中：vision-language-action、vla、trajectory ｜ frontier 52.1 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34550` → paper-analyzer 精读
-- [ ] **arxiv:2609.34175** — FailPatch: Failure Residual Patching for Vision-Language-Action Models（relevance 60.5）
-  命中：vision-language-action、vla、trajectory ｜ frontier 51.6 ｜ 2026-09-28 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.34175** — FailPatch: Failure Residual Patching for Vision-Language-Action Models（relevance 60.4）
+  命中：vision-language-action、vla、trajectory ｜ frontier 51.5 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34175` → paper-analyzer 精读
 - [ ] **arxiv:2609.30436** — WALT: Learning World-Model-Aligned Latent Trajectories for Autonomous Driving（relevance 60.3）
   命中：world model、planning、trajectory ｜ frontier 50.9 ｜ 2026-09-24 ｜ 无开源/会议信息
@@ -222,18 +222,18 @@
 - [ ] **arxiv:2609.39841** — DyRAD: Radar Novel View Synthesis for Dynamic Driving Scenes（relevance 63.7）
   命中：closed-loop、benchmark、evaluation ｜ frontier 62.5 ｜ 2026-09-30 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.39841` → paper-analyzer 精读
-- [ ] **arxiv:2610.02206** — KaliBench: A Fine-Grained Benchmark for Cybersecurity Tool Use on Kali Linux with Runtime-Free Verifiable Rewards（relevance 61.7）
-  命中：benchmark、dataset、evaluation ｜ frontier 55.6 ｜ 2026-10-02 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2610.02206` → paper-analyzer 精读
+- [ ] **arxiv:2604.28196** — HERMES++: Toward a Unified Driving World Model for 3D Scene Understanding and Generation（relevance 62.8）
+  命中：benchmark、simulation、evaluation ｜ frontier 25.9 ｜ 2026-04-30 ｜ 代码 ✓ https://github.com/H-EmbodVis/HERMESV2
+  动作：`python -m src.pipeline fetch arxiv:2604.28196` → paper-analyzer 精读
+- [ ] **arxiv:2610.02000** — Weather-Aware Domain Adaptation for Street-View Weather Recognition（relevance 62.1）
+  命中：benchmark、dataset、evaluation ｜ frontier 56.9 ｜ 2026-10-01 ｜ 无开源/会议信息
+  动作：`python -m src.pipeline fetch arxiv:2610.02000` → paper-analyzer 精读
 - [ ] **arxiv:2609.31773** — Timed Rule-Based Supervision of an End-to-End Autonomous Parking Policy（relevance 61.5）
   命中：closed-loop、carla、evaluation ｜ frontier 55.0 ｜ 2026-09-24 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.31773` → paper-analyzer 精读
-- [ ] **arxiv:2604.28196** — HERMES++: Toward a Unified Driving World Model for 3D Scene Understanding and Generation（relevance 61.4）
-  命中：benchmark、simulation、evaluation ｜ frontier 21.3 ｜ 2026-04-30 ｜ 代码 ✓ https://github.com/H-EmbodVis/HERMESV2
-  动作：`python -m src.pipeline fetch arxiv:2604.28196` → paper-analyzer 精读
-- [ ] **arxiv:2610.02000** — Weather-Aware Domain Adaptation for Street-View Weather Recognition（relevance 60.6）
-  命中：benchmark、dataset、evaluation ｜ frontier 51.9 ｜ 2026-10-01 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2610.02000` → paper-analyzer 精读
+- [ ] **arxiv:2609.32856** — PolyTopoBench: A Benchmark for Complex Vector Polygon Generation from Remote Sensing Imagery（relevance 60.2）
+  命中：benchmark、dataset、evaluation ｜ frontier 50.6 ｜ 2026-09-26 ｜ 无开源/会议信息
+  动作：`python -m src.pipeline fetch arxiv:2609.32856` → paper-analyzer 精读
 - [ ] **arxiv:2609.34749** — CoDrive: Cross-Vehicle World-Consistent Video Generation with Precise Trajectory Control for Cooperative Driving（relevance 60.2）
   命中：benchmark、simulation、evaluation ｜ frontier 50.7 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34749` → paper-analyzer 精读
@@ -241,19 +241,19 @@
   命中：closed-loop、benchmark、evaluation ｜ frontier 50.4 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.34440` → paper-analyzer 精读
 - [ ] **arxiv:2609.35910** — The Decision Value of Perception Compute（relevance 60.1）
-  命中：open-loop、benchmark、evaluation ｜ frontier 50.5 ｜ 2026-09-28 ｜ 无开源/会议信息
+  命中：open-loop、benchmark、evaluation ｜ frontier 50.4 ｜ 2026-09-28 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.35910` → paper-analyzer 精读
 
 ### BEV / 占据网络与检测（9 篇）
 
-- [ ] **arxiv:2609.00111** — Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving（relevance 79.3）
-  命中：occupancy、bev、3d object detection、detection ｜ frontier 30.9 ｜ 2026-08-31 ｜ 代码 ✓ https://github.com/QwenLM/Qwen-Drive-1.0
+- [ ] **arxiv:2609.00111** — Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving（relevance 80.7）
+  命中：occupancy、bev、3d object detection、detection ｜ frontier 35.5 ｜ 2026-08-31 ｜ 代码 ✓ https://github.com/QwenLM/Qwen-Drive-1.0
   动作：`python -m src.pipeline fetch arxiv:2609.00111` → paper-analyzer 精读
 - [ ] **arxiv:2609.26325** — Leveraging Vision-Based Point Cloud Map Priors for Camera-Based 3D Object Detection and Online Vectorized HD Mapping（relevance 71.1）
   命中：bev、3d object detection、lidar、detection ｜ frontier 36.9 ｜ 2026-09-22 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.26325` → paper-analyzer 精读
-- [ ] **arxiv:2609.21000** — Do Spinning Radar Doppler Velocity Measurements Improve Vehicle Detection and Tracking?（relevance 68.5）
-  命中：lidar、detection、tracking、multi-object tracking ｜ frontier 28.3 ｜ 2026-09-17 ｜ 无开源/会议信息
+- [ ] **arxiv:2609.21000** — Do Spinning Radar Doppler Velocity Measurements Improve Vehicle Detection and Tracking?（relevance 69.9）
+  命中：lidar、detection、tracking、multi-object tracking ｜ frontier 33.1 ｜ 2026-09-17 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.21000` → paper-analyzer 精读
 - [ ] **arxiv:2609.38116** — GA-EIRFS: A Geometry-Augmented Repeat-Factor Sampling Method for Long-Tailed LiDAR 3D Object Detection（relevance 64.2）
   命中：3d object detection、lidar、detection ｜ frontier 64.1 ｜ 2026-09-29 ｜ 无开源/会议信息
@@ -265,7 +265,7 @@
   命中：detection、tracking、multi-object tracking ｜ frontier 53.7 ｜ 2026-09-27 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.33948` → paper-analyzer 精读
 - [ ] **arxiv:2609.39166** — Beyond the Remembered World: Predictive 4D Belief for Persistent Navigation in Evolving Worlds（relevance 60.9）
-  命中：occupancy、detection、tracking ｜ frontier 53.0 ｜ 2026-10-01 ｜ 无开源/会议信息
+  命中：occupancy、detection、tracking ｜ frontier 52.9 ｜ 2026-10-01 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.39166` → paper-analyzer 精读
 - [ ] **pi:cvpr2026-du-sparseworld-tc-trajectory-conditioned-sparse-occupancy-world-model-4924d7ec** — SparseWorld-TC: Trajectory-Conditioned Sparse Occupancy World Model（relevance 60.2）
   命中：occupancy、bev、bird's eye view ｜ frontier 33.9 ｜ 2026-06-11 ｜ venue CVPR 2026
@@ -276,11 +276,11 @@
 
 ### 4D 毫米波与多传感融合（3 篇）
 
-- [ ] **pi:cvpr2026-xia-r4det-4d-radar-camera-fusion-for-high-performance-3d-object-detection-6a644bcd** — R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection（relevance 67.6）
-  命中：4d radar、radar、radar-camera、point cloud ｜ frontier 8.6 ｜ 2026-06-11 ｜ venue CVPR 2026
+- [ ] **pi:cvpr2026-xia-r4det-4d-radar-camera-fusion-for-high-performance-3d-object-detection-6a644bcd** — R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection（relevance 69.0）
+  命中：4d radar、radar、radar-camera、point cloud ｜ frontier 13.2 ｜ 2026-06-11 ｜ venue CVPR 2026
   动作：（非 arXiv id，需自行获取 PDF）
-- [ ] **arxiv:2601.21454** — 4D-CAAL: 4D Radar-Camera Calibration and Auto-Labeling for Autonomous Driving（relevance 62.6）
-  命中：4d radar、radar、radar-camera、point cloud ｜ frontier 8.6 ｜ 2026-01-29 ｜ 无开源/会议信息
+- [ ] **arxiv:2601.21454** — 4D-CAAL: 4D Radar-Camera Calibration and Auto-Labeling for Autonomous Driving（relevance 64.0）
+  命中：4d radar、radar、radar-camera、point cloud ｜ frontier 13.2 ｜ 2026-01-29 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2601.21454` → paper-analyzer 精读
 - [ ] **arxiv:2609.39098** — DiFF: Doppler-informed Flow Matching for Human Motion Flow（relevance 61.9）
   命中：4d radar、radar、point cloud ｜ frontier 56.4 ｜ 2026-09-30 ｜ 无开源/会议信息

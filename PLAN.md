@@ -141,6 +141,10 @@ scripts/         薄封装入口（可选）
   production/planning 曾单词独撑误标，datasets-sim 一度 330/429=77%，筛选形同虚设）；
   去 fallback（零命中→「未分类」chip，不再假标 e2e-vla——曾把天体物理论文染成端到端）；
   主题色进 `config/topics.json` color 字段；`serve` 换 ThreadingHTTPServer（端口复用 + 多线程）
+- [x] 三次优化——领域闸 `domain_keywords` + 归档域闸（collect 剔打标为空的 paper，
+  news/dataset 豁免）：真跑 collect 406 incoming，归档 429→335、未分类 118→0，
+  96 篇域外噪声（LLM Agent/机器人学等，hf_daily 占 53）出库；泛词域内可计数，
+  「End-to-End Learning vs. Modular Architectures」归位 e2e-vla
 
 ### P3 · 知识库 + 周报
 - [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）
@@ -171,7 +175,7 @@ python -m src.serve               # 预览 site/
 
 | 想加 | 改哪 |
 |------|------|
-| 新主题/新关键词 | `config/topics.json`（匹配自动覆盖单复数变体 -s/-es/y→ies，无需写入复数；动名词等派生形态才需要单独加；泛词进 `weak_keywords` 须与强词共现；主题色加 `color` 字段） |
+| 新主题/新关键词 | `config/topics.json`（匹配自动覆盖单复数变体 -s/-es/y→ies，无需写入复数；动名词等派生形态才需要单独加；泛词进 `weak_keywords`，与强词或领域闸 `domain_keywords` 共现才计数，闸同时控归档准入；主题色加 `color` 字段） |
 | 新情报源 | `src/collectors/` 加一个函数 + `config/sources.json` |
 | 新页面 | `src/generate/` 加一个渲染函数，只读 `Record` |
 | 调精读分诊（方向/关键词/阈值/跳过） | `config/reading_profile.json` |

@@ -1,5 +1,9 @@
 {
-  "_comment": "四主题 + 关键词表：打标按词干边界 + 单复数变体（-s/-es/y→ies）匹配标题与摘要，加词无需写复数；动名词等派生形态（如 world modeling）才需单独列出。weak_keywords 是泛词档：单独命中不打标，须与同主题强词共现才计数——benchmark/evaluation/planning/tracking/production 曾以单词独撑大量误标（datasets-sim 一度达全库 77%，二次 review 降级）。零命中的记录 topics 为空，看板归入「未分类」，不用 fallback 顶替假标签。color 供看板 chip 使用（缺省灰）。",
+  "_comment": "四主题 + 关键词表：打标按词干边界 + 单复数变体（-s/-es/y→ies）匹配标题与摘要，加词无需写复数；动名词等派生形态（如 world modeling）才需单独列出。weak_keywords 是泛词档：与同主题强词或领域闸（domain_keywords）共现才计数——benchmark/evaluation/planning/tracking/production 曾以单词独撑大量误标（datasets-sim 一度达全库 77%）。domain_keywords 是领域闸：命中才算本库主题内记录，collect 归档时剔除非主题内 paper（news/dataset 豁免）；零命中打标为空，不用 fallback 顶替假标签。color 供看板 chip 使用（缺省灰）。",
+  "domain_keywords": [
+    "autonomous driving", "self-driving", "driverless", "autonomous vehicle",
+    "automated driving", "robotaxi", "adas", "driving scene", "driving simulator"
+  ],
   "topics": [
     {
       "id": "e2e-vla",

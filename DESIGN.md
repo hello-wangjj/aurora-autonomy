@@ -22,7 +22,7 @@ flowchart LR
   X[alphaXiv] --> C
   HF[HF Daily] --> C
   C --> E[data/records.jsonl]
-  E --> F[打标/评分/分诊]
+  E --> F[打标/评分/分诊/域闸]
   F --> G[content/ Markdown 含精读队列]
   F --> H[site/ 静态站 P2]
   F --> I[digests/ 周报 P3]
@@ -62,16 +62,19 @@ flowchart LR
 ```
 
 - `type`: `paper` | `news` | `dataset`
-- `topics`: 由规则打标，可多主题
+- `topics`: 由规则打标（领域闸 + 强词/泛词），可多主题；打标为空的 paper 在
+  collect 归档时剔除，`data/` 只存主题内情报（news/dataset 豁免）
 - `frontier_score`: 0–100，启发式（时效 × 关键词密度 × 来源权重）
 - 关键词匹配约定：classify（打标）、score（frontier）、triage（分诊）三处共用
   `classify.matching_keywords`——词干边界 + 单复数变体（-s/-es/y→ies），
   既防 `eval` 误中 `retrieval`，也保证 `world model` 命中 `world models`；
   动名词等派生形态（如 `world modeling`）走词表维护，不膨胀正则。
-  泛词档 `weak_keywords` 单独命中不打标、须与同主题强词共现才计数
-  （benchmark/tracking/planning 等裸泛词曾单词独撑大量误标，datasets-sim
-  一度被撑到全库 77%）；零命中记录 topics 为空，看板归入「未分类」，
-  不做 fallback 顶替——假标签会污染真实标签与筛选
+  泛词档 `weak_keywords` 单独命中不打标、须与同主题强词或领域闸
+  `domain_keywords` 共现才计数（benchmark/tracking/planning 等裸泛词曾
+  单词独撑大量误标，datasets-sim 一度被撑到全库 77%；而域内论文的
+  "planning" 是真信号）；零命中记录 topics 为空，不做 fallback 顶替——
+  假标签会污染真实标签与筛选。归档域闸：collect 时打标为空的 paper
+  不入库，被剔记录留在 git 历史，关键词扩充后 365 天 lookback 的源会重送
 - `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、`upvotes`/`github_url`/`github_stars`（HF / alphaXiv）、`venue`/`code_status`/`keywords`（paper-insight）、`relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
 
 ## 4. 自动化策略

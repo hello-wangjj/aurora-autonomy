@@ -69,8 +69,16 @@ def collect() -> None:
     merged = apply_classification(merged)
     merged = apply_scores(merged)
     merged = apply_relevance(merged)
-    save_records(merged)
-    log.info("collect done: %d incoming, %d total", len(incoming), len(merged))
+    # 归档域闸：打标为空的 paper 不入库（hf_daily 双闸哲学推广到全流水线）。
+    # data/ 是自动驾驶观测站的归档，不是全网 ML 论文集；news/dataset 豁免
+    # （行业页 P4 才消费，且新闻常缺关键词）。被剔记录留在 git 历史里，
+    # 关键词日后扩充时 365 天 lookback 的源会重新送回。
+    kept = [r for r in merged if r.type != "paper" or r.topics]
+    dropped = len(merged) - len(kept)
+    if dropped:
+        log.info("domain gate: %d 篇域外/未命中 paper 不入归档", dropped)
+    save_records(kept)
+    log.info("collect done: %d incoming, %d total", len(incoming), len(kept))
 
 
 def generate() -> None:

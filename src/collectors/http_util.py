@@ -88,10 +88,3 @@ def build_query(base: str, params: dict[str, Any]) -> str:
         else:
             pairs.append((k, str(v)))
     return f"{base}?{urllib.parse.urlencode(pairs, doseq=True)}"
-
-
-def safe_get(url: str, timeout: int = TIMEOUT) -> bytes:
-    try:
-        return http_get(url, timeout=timeout)
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise CollectorError(f"fetch failed: {url}: {exc}") from exc

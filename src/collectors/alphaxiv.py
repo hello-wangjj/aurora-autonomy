@@ -10,7 +10,14 @@ from __future__ import annotations
 import logging
 
 from ..models import Record, load_sources_config, utc_now_iso
-from .common import author_names, clean_text, extract_arxiv_id, to_iso_z, within_lookback
+from .common import (
+    MAX_QUERY_FAILURES,
+    author_names,
+    clean_text,
+    extract_arxiv_id,
+    to_iso_z,
+    within_lookback,
+)
 from .http_util import build_query, http_get_json
 
 log = logging.getLogger("aurora.collectors.alphaxiv")
@@ -20,13 +27,19 @@ def collect_alphaxiv() -> list[Record]:
     cfg = load_sources_config()["alphaxiv"]
     base = f"{cfg['api_base']}{cfg['search_path']}"
     records: list[Record] = []
+    fail_streak = 0
     for query in cfg["queries"]:
         url = build_query(base, {"q": query})
         try:
             items = http_get_json(url)
         except Exception as exc:
+            fail_streak += 1
             log.warning("alphaxiv query failed (%s): %s", query, exc)
+            if fail_streak >= MAX_QUERY_FAILURES:
+                log.warning("alphaxiv 连续 %d 个查询失败，放弃剩余查询（网络可能断连）", fail_streak)
+                break
             continue
+        fail_streak = 0
         if not isinstance(items, list):
             log.warning("alphaxiv unexpected payload for %r, skip", query)
             continue

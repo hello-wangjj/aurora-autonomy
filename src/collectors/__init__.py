@@ -10,8 +10,6 @@
 
 from __future__ import annotations
 
-from typing import Protocol
-
 from ..models import Record
 from .alphaxiv import collect_alphaxiv
 from .arxiv import collect_arxiv
@@ -20,7 +18,6 @@ from .paper_insight import collect_paper_insight
 from .papers_cool import collect_papers_cool
 
 __all__ = [
-    "Collector",
     "collect_alphaxiv",
     "collect_arxiv",
     "collect_hf_daily",
@@ -29,12 +26,6 @@ __all__ = [
     "collect_papers_cool",
     "collect_rss",
 ]
-
-
-class Collector(Protocol):
-    def collect(self) -> list[Record]:
-        """拉取增量记录；网络失败应记日志并返回已拿到的部分。"""
-        ...
 
 
 # P1+ 行业信号源，允许失败降级

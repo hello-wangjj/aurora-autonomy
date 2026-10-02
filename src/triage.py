@@ -6,20 +6,16 @@ frontier_score 回答"领域有多热"，relevance 回答"值不值得花一次 
 
 from __future__ import annotations
 
-import re
 from functools import lru_cache
 from typing import Any, Iterable
 
+from .classify import matching_keywords
 from .models import Record, load_json, CONFIG_DIR
 
 
 @lru_cache(maxsize=1)
 def load_reading_profile() -> dict[str, Any]:
     return load_json(CONFIG_DIR / "reading_profile.json")
-
-
-def _normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "").lower())
 
 
 # 命中词数达到该值视为该方向满分兴趣（其余按比例）
@@ -30,16 +26,16 @@ def relevance_record(record: Record) -> tuple[float, str | None, list[str]]:
     """返回 (relevance 0–100, 主精读方向 id, 命中的兴趣关键词)。
 
     relevance = 0.6×兴趣命中强度 + 0.3×frontier 热度 + 0.1×可复现性
-    （github_url / venue 各 0.5，封顶 1.0——开源代码和会议论文优先精读）。
+    （github_url 计 1.0、venue 计 0.5，封顶 1.0——开源代码和会议论文优先精读）。
     """
     profile = load_reading_profile()
-    text = _normalize(f"{record.title} {record.abstract}")
+    text = f"{record.title} {record.abstract}"
 
     best_id: str | None = None
     best_hits = 0
     best_terms: list[str] = []
     for interest in profile.get("interests", []):
-        terms = [kw for kw in interest.get("keywords", []) if _normalize(kw) in text]
+        terms = matching_keywords(interest.get("keywords", []), text)
         if len(terms) > best_hits:
             best_id, best_hits, best_terms = interest["id"], len(terms), terms
     if best_id is None:

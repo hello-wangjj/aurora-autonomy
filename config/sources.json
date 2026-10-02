@@ -17,7 +17,7 @@
       "all:\"4d radar\" OR all:\"radar-camera\"",
       "all:CARLA AND (all:driving OR all:autonomous)"
     ],
-    "max_results_per_query": 25,
+    "max_results_per_query": 100,
     "days_lookback": 14
   },
   "hn": {

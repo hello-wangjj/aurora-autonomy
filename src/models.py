@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -88,9 +89,12 @@ def save_records(records: list[Record], path: Path | None = None) -> None:
         key=lambda r: (r.published_at or r.collected_at or ""),
         reverse=True,
     )
-    with path.open("w", encoding="utf-8") as f:
+    # 原子写：先写临时文件再替换，中途被杀不会留残缺 JSONL
+    tmp = path.with_suffix(".jsonl.tmp")
+    with tmp.open("w", encoding="utf-8") as f:
         for r in ordered:
             f.write(json.dumps(r.to_dict(), ensure_ascii=False) + "\n")
+    os.replace(tmp, path)
 
 
 def merge_records(existing: list[Record], incoming: list[Record]) -> list[Record]:

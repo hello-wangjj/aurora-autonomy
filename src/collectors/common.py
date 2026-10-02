@@ -12,6 +12,9 @@ log = logging.getLogger("aurora.collectors")
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
+# 同源连续失败达到该数即放弃剩余查询（全网断连时不把退避时间乘以查询数）
+MAX_QUERY_FAILURES = 3
+
 # 新式 id：2405.12345（可带版本号）；老式 id：cs/0301012、math.GT/0309136
 _ARXIV_NEW = re.compile(r"(\d{4}\.\d{4,5})(?:v\d+)?")
 _ARXIV_OLD = re.compile(r"\b([a-z\-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?", re.IGNORECASE)

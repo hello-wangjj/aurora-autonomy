@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Iterable
 
 from .models import Record, load_topics_config
@@ -10,17 +11,25 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").lower())
 
 
+@lru_cache(maxsize=None)
+def _kw_pattern(keyword: str) -> re.Pattern:
+    """关键词 → 词边界正则（\b 防止 'eval' 误中 'retrieval'、'nio' 误中 'union'）。"""
+    return re.compile(rf"\b{re.escape(_normalize(keyword))}\b")
+
+
+def matching_keywords(keywords: Iterable[str], text: str) -> list[str]:
+    """返回 text（小写归一后）中命中的关键词列表，词边界匹配。classify / triage 共用。"""
+    haystack = _normalize(text)
+    return [kw for kw in keywords if _kw_pattern(kw).search(haystack)]
+
+
 def keyword_hits(title: str, abstract: str, extra: str = "") -> list[str]:
     """严格命中：返回命中的主题 id（按命中数降序），无命中返回空列表。"""
     cfg = load_topics_config()
-    haystack = _normalize(" ".join([title, abstract, extra]))
     hits: list[str] = []
     scores: dict[str, int] = {}
     for topic in cfg["topics"]:
-        count = 0
-        for kw in topic["keywords"]:
-            if _normalize(kw) in haystack:
-                count += 1
+        count = len(matching_keywords(topic["keywords"], f"{title} {abstract} {extra}"))
         if count >= int(cfg.get("min_keyword_hits", 1)):
             hits.append(topic["id"])
             scores[topic["id"]] = count
@@ -39,6 +48,6 @@ def classify_topics(title: str, abstract: str, extra: str = "") -> list[str]:
 def apply_classification(records: Iterable[Record]) -> list[Record]:
     out: list[Record] = []
     for rec in records:
-        rec.topics = classify_topics(rec.title, rec.abstract, rec.meta.get("feed_name", ""))
+        rec.topics = classify_topics(rec.title, rec.abstract)
         out.append(rec)
     return out

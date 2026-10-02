@@ -10,7 +10,7 @@ import logging
 import urllib.parse
 
 from ..models import Record, load_sources_config, utc_now_iso
-from .common import clean_text, extract_arxiv_id, parse_atom, to_iso_z, within_lookback
+from .common import MAX_QUERY_FAILURES, clean_text, extract_arxiv_id, parse_atom, to_iso_z, within_lookback
 from .http_util import http_get
 
 log = logging.getLogger("aurora.collectors.papers_cool")
@@ -19,13 +19,19 @@ log = logging.getLogger("aurora.collectors.papers_cool")
 def collect_papers_cool() -> list[Record]:
     cfg = load_sources_config()["papers_cool"]
     records: list[Record] = []
+    fail_streak = 0
     for query in cfg["queries"]:
         url = f"{cfg['search_feed_url']}?{urllib.parse.urlencode({'query': query})}"
         try:
             entries = parse_atom(http_get(url))
         except Exception as exc:
+            fail_streak += 1
             log.warning("papers_cool query failed (%s): %s", query, exc)
+            if fail_streak >= MAX_QUERY_FAILURES:
+                log.warning("papers_cool 连续 %d 个查询失败，放弃剩余查询（网络可能断连）", fail_streak)
+                break
             continue
+        fail_streak = 0
         for entry in entries:
             published = to_iso_z(entry["published"] or entry["updated"])
             if not within_lookback(published, int(cfg["days_lookback"])):

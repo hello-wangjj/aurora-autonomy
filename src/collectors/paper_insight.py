@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 
 from ..models import Record, load_sources_config, utc_now_iso
-from .common import clean_text, to_iso_z, within_lookback
+from .common import MAX_QUERY_FAILURES, clean_text, to_iso_z, within_lookback
 from .http_util import build_query, http_get_json
 
 log = logging.getLogger("aurora.collectors.paper_insight")
@@ -23,13 +23,19 @@ def collect_paper_insight() -> list[Record]:
     cfg = load_sources_config()["paper_insight"]
     base = f"{cfg['base_url']}{cfg['search_path']}"
     records: list[Record] = []
+    fail_streak = 0
     for query in cfg["queries"]:
         url = build_query(base, {"search": query})
         try:
             payload = http_get_json(url)
         except Exception as exc:
+            fail_streak += 1
             log.warning("paper_insight query failed (%s): %s", query, exc)
+            if fail_streak >= MAX_QUERY_FAILURES:
+                log.warning("paper_insight 连续 %d 个查询失败，放弃剩余查询（网络可能断连）", fail_streak)
+                break
             continue
+        fail_streak = 0
         for item in payload.get("papers") or []:
             published = to_iso_z(item.get("created_at"))
             if not within_lookback(published, int(cfg["days_lookback"])):

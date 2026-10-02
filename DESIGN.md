@@ -178,7 +178,7 @@ aurora-autonomy/
 
 ## 8. 验收标准
 
-- [x] `python -m src.pipeline collect` 一次跑通，产出非空 `data/`（349 条唯一记录）
+- [x] `python -m src.pipeline collect` 一次跑通，产出非空 `data/`（408 条唯一记录）
 - [x] 同一命令重复执行不产生重复记录（canonical id 归一 + 幂等合并）
 - [x] 主题打标覆盖用户选定的四个方向
 - [x] `generate` 产出精读队列 `content/papers/queue.md`（按方向分组、状态流转、人工区保护）

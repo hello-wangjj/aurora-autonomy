@@ -164,7 +164,7 @@ python -m src.serve               # 预览 site/
 
 | 想加 | 改哪 |
 |------|------|
-| 新主题/新关键词 | `config/topics.json` |
+| 新主题/新关键词 | `config/topics.json`（匹配自动覆盖单复数变体 -s/-es/y→ies，无需写入复数；动名词等派生形态才需要单独加） |
 | 新情报源 | `src/collectors/` 加一个函数 + `config/sources.json` |
 | 新页面 | `src/generate/` 加一个渲染函数，只读 `Record` |
 | 调精读分诊（方向/关键词/阈值/跳过） | `config/reading_profile.json` |

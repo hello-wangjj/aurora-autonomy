@@ -64,6 +64,10 @@ flowchart LR
 - `type`: `paper` | `news` | `dataset`
 - `topics`: 由规则打标，可多主题
 - `frontier_score`: 0–100，启发式（时效 × 关键词密度 × 来源权重）
+- 关键词匹配约定：classify（打标）、score（frontier）、triage（分诊）三处共用
+  `classify.matching_keywords`——词干边界 + 单复数变体（-s/-es/y→ies），
+  既防 `eval` 误中 `retrieval`，也保证 `world model` 命中 `world models`；
+  动名词等派生形态（如 `world modeling`）走词表维护，不膨胀正则
 - `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、`upvotes`/`github_url`/`github_stars`（HF / alphaXiv）、`venue`/`code_status`/`keywords`（paper-insight）、`relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
 
 ## 4. 自动化策略
@@ -178,7 +182,7 @@ aurora-autonomy/
 
 ## 8. 验收标准
 
-- [x] `python -m src.pipeline collect` 一次跑通，产出非空 `data/`（408 条唯一记录）
+- [x] `python -m src.pipeline collect` 一次跑通，产出非空 `data/`（429 条唯一记录，经两轮 review 修复与档案清洗）
 - [x] 同一命令重复执行不产生重复记录（canonical id 归一 + 幂等合并）
 - [x] 主题打标覆盖用户选定的四个方向
 - [x] `generate` 产出精读队列 `content/papers/queue.md`（按方向分组、状态流转、人工区保护）

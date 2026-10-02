@@ -1,4 +1,5 @@
 {
+  "_comment": "四主题 + 关键词表：打标按词干边界 + 单复数变体（-s/-es/y→ies）匹配标题与摘要，加词无需写复数；动名词等派生形态（如 world modeling）才需单独列出。两轮 review 校准记录见 PLAN.md。",
   "topics": [
     {
       "id": "e2e-vla",

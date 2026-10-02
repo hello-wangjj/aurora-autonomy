@@ -151,6 +151,7 @@ scripts/         薄封装入口（可选）
 python -m src.pipeline collect    # 只采集归档
 python -m src.pipeline generate   # 只从 data 生成知识库/看板/周报
 python -m src.pipeline            # collect + generate
+python -m src.pipeline fetch arxiv:<id>   # 下载单篇 PDF → content/papers/arXiv_<id>.pdf（幂等）
 python -m src.serve               # 预览 site/
 ```
 

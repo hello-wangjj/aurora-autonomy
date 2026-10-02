@@ -20,8 +20,17 @@
 python -m src.pipeline collect    # 采集 → data/records.jsonl
 python -m src.pipeline generate   # data → content/ + site/
 python -m src.pipeline            # 上面两步
+python -m src.pipeline fetch arxiv:2609.39841   # 下载单篇 PDF（精读用）
 python -m src.serve               # 预览站点
 ```
+
+## 精读工作流
+
+看板/周报里选中值得精读的论文后：
+
+1. `python -m src.pipeline fetch arxiv:<id>` → PDF 落在 `content/papers/arXiv_<id>.pdf`（可随时按 id 重取，不进 git）
+2. 把该 PDF 路径喂给 `paper-analyzer` 技能精读 → 产物（分析报告、完整转换底稿、代码、assets）自动落在同目录 `content/papers/arXiv_<id>/`，git 跟踪
+3. 流水线永不覆盖 `content/papers/` 的人工区
 
 ## 跟踪主题
 

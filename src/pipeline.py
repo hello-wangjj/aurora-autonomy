@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import urllib.error
 
 from .classify import apply_classification
 from .collectors import (
@@ -16,8 +17,8 @@ from .collectors import (
     collect_papers_cool,
     collect_rss,
 )
-from .collectors.http_util import CollectorError, configure_rate_limit
-from .models import Record, load_records, load_sources_config, merge_records, save_records
+from .collectors.http_util import CollectorError, configure_rate_limit, http_get
+from .models import CONTENT_DIR, Record, load_records, load_sources_config, merge_records, save_records
 from .score import apply_scores
 
 log = logging.getLogger("aurora.pipeline")
@@ -75,12 +76,51 @@ def generate() -> None:
     raise NotImplementedError("P2/P3: generate 流水线")
 
 
+def fetch(paper_id: str) -> None:
+    """按需下载论文 PDF 到 content/papers/arXiv_<id>.pdf，作为 paper-analyzer 精读的输入。
+
+    精读是显式的单篇动作，PDF 库随精读生长，不做全量归档。已存在即跳过（幂等）；
+    精读产物（报告/底稿/代码）由 paper-analyzer 落在同目录的 arXiv_<id>/ 下，
+    属于人工区，流水线永不覆盖。
+    """
+    paper_id = paper_id.strip().removeprefix("arxiv:")
+    target = CONTENT_DIR / "papers" / f"arXiv_{paper_id}.pdf"
+    if target.exists():
+        log.info("已存在，跳过：%s", target)
+        return
+    url = f"https://arxiv.org/pdf/{paper_id}"
+    try:
+        raw = http_get(url)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise CollectorError(f"fetch failed: {url}: {exc}") from exc
+    if not raw.startswith(b"%PDF"):
+        raise CollectorError(f"not a PDF (id 正确吗？): {url}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(raw)
+    log.info("fetched %s (%.1f KB) -> %s", url, len(raw) / 1024, target)
+    log.info("精读：把该路径喂给 paper-analyzer，产物会落在 content/papers/arXiv_%s/", paper_id)
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(prog="aurora", description="Aurora Autonomy pipeline")
-    parser.add_argument("command", nargs="?", default="all", choices=["collect", "generate", "all"])
+    parser.add_argument(
+        "command", nargs="?", default="all",
+        choices=["collect", "generate", "fetch", "all"],
+        help="collect 采集归档 / generate 生成产物 / fetch 下载单篇论文 PDF",
+    )
+    parser.add_argument("paper_id", nargs="?", help="fetch 用：arXiv id（arxiv:2609.39841 或裸 id）")
     args = parser.parse_args(argv)
 
+    if args.command == "fetch":
+        if not args.paper_id:
+            parser.error("fetch 需要 paper_id，例如：python -m src.pipeline fetch arxiv:2609.39841")
+        try:
+            fetch(args.paper_id)
+        except CollectorError as exc:
+            log.error("%s", exc)
+            return 1
+        return 0
     if args.command in {"collect", "all"}:
         collect()
     if args.command in {"generate", "all"}:

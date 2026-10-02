@@ -130,9 +130,10 @@
   },
   "rate_limit": {
     "enabled": true,
-    "note": "键是 host 名，与 http_util 按 host 节流一致；新增源/换域名时必须同步这里。",
+    "note": "键是 host 名（www. 已自动剥除），与 http_util 按 host 节流一致；新增源/换域名时必须同步这里。arxiv.org 是 PDF 下载 host，与 API host export.arxiv.org 同红线。",
     "min_interval_sec": {
       "export.arxiv.org": 6.0,
+      "arxiv.org": 6.0,
       "papers.cool": 5.0,
       "paper-insight.herobase.tech": 4.0,
       "api.alphaxiv.org": 4.0,

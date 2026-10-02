@@ -99,7 +99,7 @@ frontier 分数（半衰期 10 天）随每次采集全量重算，时效性不�
 入口：
 
 ```bash
-python -m src.pipeline collect    # 采集 → 打标 → 评分 → 分诊 → 归档
+python -m src.pipeline collect    # 采集 → 打标/评分/分诊 → 域闸归档
 python -m src.pipeline generate   # data → content/（当前：精读队列）
 python -m src.pipeline fetch arxiv:<id>   # 下载单篇 PDF（精读用）
 python -m src.serve               # 本地预览 site/
@@ -174,7 +174,7 @@ aurora-autonomy/
       queue.py         # 精读队列（已实现）
       site.py          # 论文看板（已实现，P2）
       knowledge/digest 待加  # P3 知识库与周报
-  data/                # 原始归档 JSONL（git 跟踪）
+  data/                # 情报归档 JSONL（域内，git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
     papers/            # 精读工作区：queue.md + arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
     topics/ industry/ digests/

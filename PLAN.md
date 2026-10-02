@@ -146,14 +146,13 @@ scripts/         薄封装入口（可选）
   96 篇域外噪声（LLM Agent/机器人学等，hf_daily 占 53）出库；泛词域内可计数，
   「End-to-End Learning vs. Modular Architectures」归位 e2e-vla
 
-### P3 · 知识库 + 周报
+### P3 · 知识库 + 周报（已完成）
 - [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）
-- `generate/knowledge.py`：
-  - 每主题生成 `content/topics/<id>.md` 骨架（近期条目索引 + 空白「导读」区）
-  - 每篇高分论文生成 `content/papers/<id>.md` 卡片（摘要 + 链接 + 标签）
-  - **已存在的人工文件不覆盖**
-- `generate/digest.py`：按自然周汇总 top 论文 + 行业条目 → `content/digests/YYYY-Wnn.md`
-- 验收：骨架可生成，手工写一段导读后再跑流水线仍在
+- [x] `generate/knowledge.py`：每主题生成 `content/topics/<id>.md` 骨架（主题脉象 + 按前沿分前 24 条目索引 + 人工导读区）；每篇 frontier ≥ 60 论文生成 `content/papers/arXiv_<id>.md` 卡片（摘要/链接/标签/信号 + 空白笔记区），**已存在即跳过**——卡片是快照不随分数回写，人工笔记天然安全
+- [x] `generate/digest.py`：published_at（UTC）落在当前 ISO 周的条目 → `content/digests/YYYY-Wnn.md`（论文取前沿分前 12 + 行业条目 news/dataset；锚点内生成区可重建，「编者按」人工区不碰；旧周文件不回写。周界用发布时间——collected_at 会被幂等合并刷新，不能当周界）
+- [x] 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）
+- [x] 验收通过：generate 产出 4 主题页 + 50 张卡片 + 本周周报（frontier ≥ 60 阈值取自 sources.json → knowledge）；导读/笔记/编者按手工内容再跑流水线仍在；卡片二连跑 +0 new / 50 skipped；queue.md 收敛后字节级不变
+- [ ] 行业条目暂为空（库内 news/dataset 0 条）——HN/RSS 源（P1+）接入后自动变富
 
 ### P4 · 整站 + 自动化
 - 首页（本周脉冲）、主题页、行业页、周报页拼进 `site/`

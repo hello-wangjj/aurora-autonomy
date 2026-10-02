@@ -100,7 +100,7 @@ frontier 分数（半衰期 10 天）随每次采集全量重算，时效性不�
 
 ```bash
 python -m src.pipeline collect    # 采集 → 打标/评分/分诊 → 域闸归档
-python -m src.pipeline generate   # data → content/（当前：精读队列）
+python -m src.pipeline generate   # data → content/（精读队列 + 知识库 + 周报）+ site/
 python -m src.pipeline fetch arxiv:<id>   # 下载单篇 PDF（精读用）
 python -m src.serve               # 本地预览 site/
 ```
@@ -171,12 +171,14 @@ aurora-autonomy/
       {arxiv,papers_cool,paper_insight,alphaxiv,hf_daily}.py   # 已实现
       {hn,rss}.py 待加 # P1+ 行业信号源
     generate/
+      anchor.py        # 锚点区读写：生成区整段重建，锚点外人工区不碰（queue/topics/digest 共用）
       queue.py         # 精读队列（已实现）
       site.py          # 论文看板（已实现，P2）
-      knowledge/digest 待加  # P3 知识库与周报
+      knowledge.py     # 主题页骨架 + 高分论文卡片（P3）
+      digest.py        # 周报 YYYY-Wnn（P3）
   data/                # 情报归档 JSONL（域内，git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
-    papers/            # 精读工作区：queue.md + arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
+    papers/            # 精读工作区：queue.md + arXiv_<id>.md 卡片（高分快照）+ arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
     topics/ industry/ digests/
   site/                # 生成的静态站（git 跟踪，可直接托管，P2）
   scripts/             # 可选薄封装
@@ -195,3 +197,5 @@ aurora-autonomy/
 - [x] 主题打标覆盖用户选定的四个方向
 - [x] `generate` 产出精读队列 `content/papers/queue.md`（按方向分组、状态流转、人工区保护）
 - [x] P2：站点可在本地 HTTP 打开，能看到论文看板（`site/papers/`，主题页随 P3/P4 交付）
+- [x] P3：知识库骨架与周报可生成（4 主题页 + 50 张高分卡片 + 本周周报），手工导读/笔记/编者按
+  再跑流水线仍在；卡片已存在不覆盖、不随分数回写

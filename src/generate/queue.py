@@ -1,19 +1,16 @@
 """精读队列生成：records → content/papers/queue.md。
 
-queue.md 是投影，删了可重建。锚点 <!-- aurora:begin --> … <!-- aurora:end -->
-之间是生成区（每次整段重写）；锚点外是人工区（如"我的精读顺序"），生成器不碰。
+queue.md 是投影，删了可重建。锚点机制见 ./anchor.py：生成区（锚点内）
+每次整段重写；锚点外是人工区（如"我的精读顺序"），生成器不碰。
 """
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 from ..models import Record
 from ..triage import load_reading_profile
-
-BEGIN = "<!-- aurora:begin -->"
-END = "<!-- aurora:end -->"
+from .anchor import render_generated, write_with_anchors
 
 _HEADER = """# 精读队列
 
@@ -101,24 +98,11 @@ def render_queue(records: list[Record], content_dir: Path) -> Path:
     papers_dir.mkdir(parents=True, exist_ok=True)
     queue_path = papers_dir / "queue.md"
     body = _render_body(candidates, papers_dir)
-    generated = f"{BEGIN}\n\n{body}\n\n{END}"
-
-    if queue_path.exists():
-        old = queue_path.read_text(encoding="utf-8")
-        # 锚点必须独占一行（^...$）：防止文件其他位置的相似字样被误当锚点
-        pattern = re.compile(
-            rf"^{re.escape(BEGIN)}$.*?^{re.escape(END)}$", re.DOTALL | re.MULTILINE
-        )
-        if pattern.search(old):
-            new = pattern.sub(lambda _: generated, old)  # 函数形式避免 body 中 \ 转义陷阱
-        else:
-            new = old.rstrip() + "\n\n" + generated + "\n"
-        queue_path.write_text(new, encoding="utf-8")
-    else:
-        queue_path.write_text(
-            _HEADER.format(threshold=threshold)
-            + generated
-            + "\n\n## 我的精读顺序（人工维护，生成器不碰）\n\n1. \n",
-            encoding="utf-8",
-        )
+    generated = render_generated(body)
+    skeleton = (
+        _HEADER.format(threshold=threshold)
+        + generated
+        + "\n\n## 我的精读顺序（人工维护，生成器不碰）\n\n1. \n"
+    )
+    write_with_anchors(queue_path, skeleton, generated)
     return queue_path

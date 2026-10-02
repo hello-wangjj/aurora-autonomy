@@ -20,6 +20,8 @@ from .collectors import (
 from .collectors.http_util import CollectorError, configure_rate_limit, http_get
 from .models import CONTENT_DIR, SITE_DIR, Record, load_records, load_sources_config, merge_records, save_records
 from .score import apply_scores
+from .generate.digest import render_digest
+from .generate.knowledge import render_paper_cards, render_topics
 from .generate.queue import render_queue
 from .generate.site import render_site
 from .triage import apply_relevance
@@ -82,11 +84,17 @@ def collect() -> None:
 
 
 def generate() -> None:
-    """读 data/records.jsonl → 生成产物：精读队列 + 论文看板（P3/P4 接知识库/周报/整站）。"""
+    """读 data/records.jsonl → 生成产物：精读队列 + 知识库 + 周报 + 论文看板（P4 接整站）。"""
     records = load_records()
     log.info("loaded %d records", len(records))
     queue_path = render_queue(records, CONTENT_DIR)
     log.info("queue written: %s", queue_path)
+    topic_paths = render_topics(records, CONTENT_DIR)
+    log.info("topics written: %s", ", ".join(str(p.relative_to(CONTENT_DIR)) for p in topic_paths))
+    created, skipped = render_paper_cards(records, CONTENT_DIR)
+    log.info("paper cards: +%d new, %d skipped（已存在不覆盖）", len(created), skipped)
+    digest_path = render_digest(records, CONTENT_DIR)
+    log.info("digest written: %s", digest_path)
     site_paths = render_site(records, SITE_DIR)
     log.info("site written: %s", ", ".join(str(p.relative_to(SITE_DIR.parent)) for p in site_paths))
 

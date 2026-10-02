@@ -163,5 +163,14 @@
       "news": 0.8,
       "dataset": 0.95
     }
+  },
+  "knowledge": {
+    "note": "P3 知识库生成参数：min_card_score 是论文卡片分数线（frontier ≥ 值才建卡，当前约前 15%，已建卡片不随分数回写）；topic_index_size 是主题页条目索引条数（按前沿分取前 K）。",
+    "min_card_score": 60,
+    "topic_index_size": 24
+  },
+  "digest": {
+    "note": "P3 周报参数：top_papers 是周报论文区条数上限（本周发布条目按前沿分取前 K）。",
+    "top_papers": 12
   }
 }

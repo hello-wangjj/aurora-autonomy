@@ -4,6 +4,15 @@
 
 发版三步：改 `__version__` → 在此补条目 → commit 后打 `git tag vX.Y.Z` 随提交推送。
 
+## [Unreleased]
+
+### 知识库 + 周报（P3）
+
+- `content/topics/<id>.md` 主题页骨架：主题脉象 + 按前沿分的条目索引（生成区整段重建）+ 人工导读区（生成器不碰）
+- 高分论文卡片 `content/papers/arXiv_<id>.md`（frontier ≥ 60，约前 15%）：摘要 + 链接 + 标签 + 信号快照；已存在即跳过、不随分数回写，笔记区人工维护
+- `content/digests/YYYY-Wnn.md` 周报：本周（ISO 周，UTC）发布条目按前沿分汇总（论文取前 12 + 行业条目），编者按人工区；旧周文件不回写
+- 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）；阈值与条数进 `config/sources.json` → `knowledge` / `digest`
+
 ## [1.0.0] - 2026-10-02
 
 首个正式版本：自动驾驶前沿观测站的**论文追踪闭环**（P0 框架 + P1 情报站 + P2 论文看板）。

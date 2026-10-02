@@ -12,6 +12,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from .. import __version__
 from ..models import Record, load_topics_config
 
 _ABSTRACT_LIMIT = 260
@@ -300,8 +301,8 @@ def _render_papers_page(records: list[Record]) -> str:
         "</main>\n"
         '<footer class="foot">'
         "<p>frontier 分数 0–100：时效（半衰期 10 天）× 前沿关键词 × 来源权重，每次采集全量重算。</p>"
-        f"<p class='mono'>数据源：arXiv · papers.cool · paper-insight · alphaXiv · HF Daily ｜ "
-        f"由 src/generate/site.py 生成，请勿手改</p>"
+        f"<p class='mono'>Aurora Autonomy v{__version__} ｜ 数据源：arXiv · papers.cool · "
+        f"paper-insight · alphaXiv · HF Daily ｜ 由 src/generate/site.py 生成，请勿手改</p>"
         "</footer>\n"
         f"<script>{_JS}</script>\n"
         "</body>\n</html>\n"

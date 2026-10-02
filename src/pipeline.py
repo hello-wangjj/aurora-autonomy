@@ -18,9 +18,10 @@ from .collectors import (
     collect_rss,
 )
 from .collectors.http_util import CollectorError, configure_rate_limit, http_get
-from .models import CONTENT_DIR, Record, load_records, load_sources_config, merge_records, save_records
+from .models import CONTENT_DIR, SITE_DIR, Record, load_records, load_sources_config, merge_records, save_records
 from .score import apply_scores
 from .generate.queue import render_queue
+from .generate.site import render_site
 from .triage import apply_relevance
 
 log = logging.getLogger("aurora.pipeline")
@@ -73,11 +74,13 @@ def collect() -> None:
 
 
 def generate() -> None:
-    """读 data/records.jsonl → 生成 content/ 产物（当前：精读队列；P2/P3 接看板/知识库/周报）。"""
+    """读 data/records.jsonl → 生成产物：精读队列 + 论文看板（P3/P4 接知识库/周报/整站）。"""
     records = load_records()
     log.info("loaded %d records", len(records))
     queue_path = render_queue(records, CONTENT_DIR)
     log.info("queue written: %s", queue_path)
+    site_paths = render_site(records, SITE_DIR)
+    log.info("site written: %s", ", ".join(str(p.relative_to(SITE_DIR.parent)) for p in site_paths))
 
 
 def fetch(paper_id: str) -> None:

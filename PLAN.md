@@ -130,10 +130,12 @@ scripts/         薄封装入口（可选）
 - [ ] 再补 HN、RSS（行业信号，允许失败降级）
 - **不做**：papers.cool 列表页 HTML 爬取；paper-insight 登录/注册接口调用
 
-### P2 · 论文看板（最小可看）
-- 实现 `generate/site.py` 中 papers 页：列表 + 主题筛选 + 按分数/时间排序
-- 单页静态 HTML 即可，先不做搜索/全文
-- 验收：`python -m src.pipeline generate` 后本地 HTTP 能打开看板
+### P2 · 论文看板（已完成）
+- [x] 实现 `generate/site.py` 中 papers 页：列表 + 主题筛选 + 按分数/时间排序
+- [x] 单页静态 HTML 即可，先不做搜索/全文
+- [x] 验收通过：`generate` 后 `python -m src.serve` 本地 HTTP 打开 `site/papers/`（429 张卡、
+  四主题计数 254/105/31/330 与库内一致、前沿分/最新排序与主题筛选实测、热度条三档配色、
+  ≤768px 单列 + 横向热度条）；根路径 `/` 自动跳转 `/papers/`；`site/` 纯投影可整目录重建
 
 ### P3 · 知识库 + 周报
 - [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）

@@ -165,7 +165,8 @@ aurora-autonomy/
       {hn,rss}.py 待加 # P1+ 行业信号源
     generate/
       queue.py         # 精读队列（已实现）
-      site/knowledge/digest 待加  # P2 看板 / P3 知识库与周报
+      site.py          # 论文看板（已实现，P2）
+      knowledge/digest 待加  # P3 知识库与周报
   data/                # 原始归档 JSONL（git 跟踪）
   content/             # 生成 + 手工知识库 Markdown
     papers/            # 精读工作区：queue.md + arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
@@ -186,4 +187,4 @@ aurora-autonomy/
 - [x] 同一命令重复执行不产生重复记录（canonical id 归一 + 幂等合并）
 - [x] 主题打标覆盖用户选定的四个方向
 - [x] `generate` 产出精读队列 `content/papers/queue.md`（按方向分组、状态流转、人工区保护）
-- [ ] P2：站点可在本地 HTTP 打开，能看到论文看板与主题页
+- [x] P2：站点可在本地 HTTP 打开，能看到论文看板（`site/papers/`，主题页随 P3/P4 交付）

@@ -18,3 +18,6 @@ logs/
 # 唯一例外：精读区 content/papers/ 的 PDF 随 git 跟踪（版本固化，见 README 精读工作流）
 *.pdf
 !content/papers/**/*.pdf
+
+# ZCode 本机工具配置，不入库
+.zcodeignore

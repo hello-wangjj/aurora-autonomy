@@ -116,8 +116,15 @@ def merge_records(existing: list[Record], incoming: list[Record]) -> list[Record
             sources = [old.source]
         if incoming_source and incoming_source not in sources:
             sources.append(incoming_source)
-        if sources:
-            rec.meta["sources"] = sources
+        # meta 字段级合并：incoming 非空字段优先，old 其余字段必须保留
+        # （hf_daily 的 upvotes、alphaxiv 的 github_url 不能被后进源的空 meta 冲掉），
+        # 0/False 是合法信号值，不算空。
+        merged_meta = dict(old.meta)
+        for k, v in rec.meta.items():
+            if v not in (None, "", [], {}):
+                merged_meta[k] = v
+        merged_meta["sources"] = sources
+        rec.meta = merged_meta
         if len(rec.abstract or "") < len(old.abstract or ""):
             rec.abstract = old.abstract  # 截断摘要（如 alphaxiv snippet）不回退全量
         rec.title = rec.title or old.title

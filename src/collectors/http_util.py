@@ -38,14 +38,15 @@ def configure_rate_limit(
 
 
 def _throttle(url: str) -> None:
-    host = urllib.parse.urlparse(url).netloc.lower()
+    # 剥 www. 前缀归一化：配置键用裸域名，www.xxx.com/feed 与 xxx.com 同 host
+    host = urllib.parse.urlparse(url).netloc.lower().removeprefix("www.")
     interval = _min_interval.get(host, _default_interval)
     now = time.monotonic()
     last = _last_hit.get(host, 0.0)
     wait = interval - (now - last)
     if wait > 0:
         time.sleep(wait)
-    _last_hit[host] = time.monotonic()
+    _last_hit[host] = time.monotonic()  # 发起时刻：保证相邻两次请求的发起间隔 >= interval
 
 
 def http_get(url: str, timeout: int = TIMEOUT) -> bytes:

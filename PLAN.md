@@ -134,8 +134,13 @@ scripts/         薄封装入口（可选）
 - [x] 实现 `generate/site.py` 中 papers 页：列表 + 主题筛选 + 按分数/时间排序
 - [x] 单页静态 HTML 即可，先不做搜索/全文
 - [x] 验收通过：`generate` 后 `python -m src.serve` 本地 HTTP 打开 `site/papers/`（429 张卡、
-  四主题计数 254/105/31/330 与库内一致、前沿分/最新排序与主题筛选实测、热度条三档配色、
-  ≤768px 单列 + 横向热度条）；根路径 `/` 自动跳转 `/papers/`；`site/` 纯投影可整目录重建
+  主题计数 e2e-vla 195 / perception 96 / industry 27 / datasets-sim 146 / 未分类 118 与库内
+  一致、前沿分/最新排序与主题筛选实测、热度条三档配色、≤768px 单列 + 横向热度条）；
+  根路径 `/` 自动跳转 `/papers/`；`site/` 纯投影可整目录重建
+- [x] 二次 review 修复：打标泛词降级（`weak_keywords` 需与强词共现——benchmark/tracking/
+  production/planning 曾单词独撑误标，datasets-sim 一度 330/429=77%，筛选形同虚设）；
+  去 fallback（零命中→「未分类」chip，不再假标 e2e-vla——曾把天体物理论文染成端到端）；
+  主题色进 `config/topics.json` color 字段；`serve` 换 ThreadingHTTPServer（端口复用 + 多线程）
 
 ### P3 · 知识库 + 周报
 - [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）
@@ -166,7 +171,7 @@ python -m src.serve               # 预览 site/
 
 | 想加 | 改哪 |
 |------|------|
-| 新主题/新关键词 | `config/topics.json`（匹配自动覆盖单复数变体 -s/-es/y→ies，无需写入复数；动名词等派生形态才需要单独加） |
+| 新主题/新关键词 | `config/topics.json`（匹配自动覆盖单复数变体 -s/-es/y→ies，无需写入复数；动名词等派生形态才需要单独加；泛词进 `weak_keywords` 须与强词共现；主题色加 `color` 字段） |
 | 新情报源 | `src/collectors/` 加一个函数 + `config/sources.json` |
 | 新页面 | `src/generate/` 加一个渲染函数，只读 `Record` |
 | 调精读分诊（方向/关键词/阈值/跳过） | `config/reading_profile.json` |

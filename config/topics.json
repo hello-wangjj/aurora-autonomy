@@ -1,59 +1,66 @@
 {
-  "_comment": "四主题 + 关键词表：打标按词干边界 + 单复数变体（-s/-es/y→ies）匹配标题与摘要，加词无需写复数；动名词等派生形态（如 world modeling）才需单独列出。两轮 review 校准记录见 PLAN.md。",
+  "_comment": "四主题 + 关键词表：打标按词干边界 + 单复数变体（-s/-es/y→ies）匹配标题与摘要，加词无需写复数；动名词等派生形态（如 world modeling）才需单独列出。weak_keywords 是泛词档：单独命中不打标，须与同主题强词共现才计数——benchmark/evaluation/planning/tracking/production 曾以单词独撑大量误标（datasets-sim 一度达全库 77%，二次 review 降级）。零命中的记录 topics 为空，看板归入「未分类」，不用 fallback 顶替假标签。color 供看板 chip 使用（缺省灰）。",
   "topics": [
     {
       "id": "e2e-vla",
       "name": "端到端 / VLA 自动驾驶",
       "name_en": "End-to-End / VLA Driving",
       "description": "端到端驾驶、视觉-语言-动作模型、世界模型与驾驶策略。",
+      "color": "#0D9488",
       "keywords": [
         "end-to-end driving", "end-to-end autonomous", "vla", "vision-language-action",
         "vision language action", "world model", "world modeling", "driving policy", "drivevlm", "uniad",
-        "emmanet", "planning", "trajectory prediction", "imitation learning",
+        "emmanet", "trajectory prediction", "imitation learning",
         "reinforcement learning driving", "autonomous driving policy", "llm driving",
         "multimodal driving", "drivegpt", "wayve", "gaia-2", "genie", "drivedreamer"
-      ]
+      ],
+      "weak_keywords": ["planning"]
     },
     {
       "id": "perception-fusion",
       "name": "感知与多传感器融合",
       "name_en": "Perception & Sensor Fusion",
       "description": "BEV 表示、占据网络、4D 毫米波、多模态融合、检测与跟踪。",
+      "color": "#5B8DEF",
       "keywords": [
         "bev", "bird's eye view", "occupancy", "3d object detection", "lidar",
         "4d radar", "millimeter wave", "sensor fusion", "multi-modal fusion",
-        "multi-sensor", "point cloud", "nuScenes detection", "tracking", "multi-object tracking",
+        "multi-sensor", "point cloud", "nuScenes detection", "multi-object tracking",
         "camera-lidar", "radar-camera", "depth estimation", "semantic segmentation driving",
         "lane detection", "online mapping", "hd map", "mapless"
-      ]
+      ],
+      "weak_keywords": ["tracking"]
     },
     {
       "id": "industry",
       "name": "工业界产品与量产",
       "name_en": "Industry & Production",
       "description": "特斯拉 FSD、Waymo、Robotaxi、量产落地与供应链动态。",
+      "color": "#C2410C",
       "keywords": [
         "tesla", "fsd", "full self-driving", "waymo", "cruise", "robotaxi",
         "pony.ai", "apollo", "baidu autonomous", "xpeng", "nio", "huawei ads",
         "mobileye", "nvidia drive", "qualcomm snapdragon ride", "momenta",
-        "horizon robotics", "production", "mass production", "level 3", "level 4",
+        "horizon robotics", "mass production", "level 3", "level 4",
         "oem", "adas", "autonomous vehicle", "driverless", "commercial deployment"
-      ]
+      ],
+      "weak_keywords": ["production"]
     },
     {
       "id": "datasets-sim",
       "name": "数据集 / 仿真 / 评测",
       "name_en": "Datasets / Sim / Eval",
       "description": "数据集、仿真引擎、闭环评测与基准榜单。",
+      "color": "#7C6AEF",
       "keywords": [
-        "dataset", "benchmark", "nuscenes", "waymo open", "waymo dataset", "kitti",
-        "carla", "lgsvl", "autoware", "simulation", "sim-to-real", "closed-loop",
-        "open-loop", "navsim", "navtest", "eval", "evaluation", "leaderboard",
+        "nuscenes", "waymo open", "waymo dataset", "kitti",
+        "carla", "lgsvl", "autoware", "sim-to-real", "closed-loop",
+        "open-loop", "navsim", "navtest", "leaderboard",
         "synthetic data", "data engine", "world simulator", "scenario generation",
         "safety benchmark", "driving benchmark"
-      ]
+      ],
+      "weak_keywords": ["dataset", "benchmark", "simulation", "eval", "evaluation"]
     }
   ],
-  "fallback_topic": "e2e-vla",
   "min_keyword_hits": 1
 }

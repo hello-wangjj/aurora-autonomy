@@ -67,7 +67,11 @@ flowchart LR
 - 关键词匹配约定：classify（打标）、score（frontier）、triage（分诊）三处共用
   `classify.matching_keywords`——词干边界 + 单复数变体（-s/-es/y→ies），
   既防 `eval` 误中 `retrieval`，也保证 `world model` 命中 `world models`；
-  动名词等派生形态（如 `world modeling`）走词表维护，不膨胀正则
+  动名词等派生形态（如 `world modeling`）走词表维护，不膨胀正则。
+  泛词档 `weak_keywords` 单独命中不打标、须与同主题强词共现才计数
+  （benchmark/tracking/planning 等裸泛词曾单词独撑大量误标，datasets-sim
+  一度被撑到全库 77%）；零命中记录 topics 为空，看板归入「未分类」，
+  不做 fallback 顶替——假标签会污染真实标签与筛选
 - `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、`upvotes`/`github_url`/`github_stars`（HF / alphaXiv）、`venue`/`code_status`/`keywords`（paper-insight）、`relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
 
 ## 4. 自动化策略
@@ -153,7 +157,7 @@ aurora-autonomy/
     reading_profile.json  # 精读兴趣画像（方向/关键词/阈值/skip）
   src/
     models.py          # 记录与读写（配置读取也在此）
-    classify.py        # 主题打标（keyword_hits 严格命中 + classify_topics 带 fallback）
+    classify.py        # 主题打标（强词命中 + 泛词需共现；零命中为空＝未分类）
     score.py           # frontier 分数
     triage.py          # 精读分诊 relevance
     pipeline.py        # collect / generate / fetch 入口

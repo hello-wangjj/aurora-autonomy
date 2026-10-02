@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import http.server
 import logging
-import socketserver
 from functools import partial
 from pathlib import Path
 
@@ -24,7 +23,9 @@ def main(argv: list[str] | None = None) -> int:
     directory: Path = args.dir
     directory.mkdir(parents=True, exist_ok=True)
     handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(directory))
-    with socketserver.TCPServer(("127.0.0.1", args.port), handler) as httpd:
+    # ThreadingHTTPServer（HTTPServer 子类）：allow_reuse_address=True 免 Ctrl+C
+    # 后立刻重启撞 10048；多线程免单线程串行排队；daemon_threads 免残留线程
+    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as httpd:
         log.info("serving %s at http://127.0.0.1:%d/", directory, args.port)
         try:
             httpd.serve_forever()

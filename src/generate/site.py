@@ -16,13 +16,8 @@ from ..models import Record, load_topics_config
 
 _ABSTRACT_LIMIT = 260
 
-# 四主题色取自 DESIGN.md 的 Aurora 渐变端色，chip 只做浅底描边
-_TOPIC_COLORS = {
-    "e2e-vla": "#0D9488",
-    "perception-fusion": "#5B8DEF",
-    "industry": "#C2410C",
-    "datasets-sim": "#7C6AEF",
-}
+# 主题色放 config/topics.json 每主题的 color 字段（二次 review 收敛），缺省灰
+_DEFAULT_COLOR = "#5C6573"
 
 _CSS = """
 :root{--paper:#F6F4EF;--card:#FFFFFF;--ink:#141821;--sub:#5C6573;--line:#E2DDD4;
@@ -107,8 +102,9 @@ const state = { topic: 'all', sort: 'score' };
 function apply() {
   let shown = 0;
   for (const c of cards) {
-    const hit = state.topic === 'all' ||
-      (' ' + (c.dataset.topics || '') + ' ').includes(' ' + state.topic + ' ');
+    const hit = state.topic === 'all' ? true
+      : state.topic === '_unclassified' ? !(c.dataset.topics || '')
+      : (' ' + (c.dataset.topics || '') + ' ').includes(' ' + state.topic + ' ');
     c.hidden = !hit;
     if (hit) shown++;
   }
@@ -169,17 +165,17 @@ def _heat_color(score: float) -> str:
     return "#0D9488"
 
 
-def _chip(topic_id: str, topic_names: dict[str, str]) -> str:
-    c = _TOPIC_COLORS.get(topic_id, "#5C6573")
+def _chip(topic_id: str, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
+    c = topic_colors.get(topic_id, _DEFAULT_COLOR)
     return (
         f'<span class="chip" style="color:{c};background:{c}14;border-color:{c}44">'
         f"{_esc(topic_names.get(topic_id, topic_id))}</span>"
     )
 
 
-def _card(rec: Record, topic_names: dict[str, str]) -> str:
+def _card(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
     topics = rec.topics or []
-    bits: list[str] = [_chip(t, topic_names) for t in topics]
+    bits: list[str] = [_chip(t, topic_names, topic_colors) for t in topics]
     if rec.published_at:
         bits.append(f"<span>{_esc(rec.published_at[:10])}</span>")
     seen = rec.meta.get("sources") or []
@@ -235,6 +231,13 @@ def _filters(records: list[Record], topic_names: dict[str, str]) -> str:
         f'<span class="cnt">{counts.get(t, 0)}</span></button>'
         for t in topic_names
     )
+    # 零命中记录不再被 fallback 染成真主题，单独给一枚「未分类」筛选
+    unclassified = sum(1 for r in records if not (r.topics or []))
+    if unclassified:
+        chips.append(
+            f'<button class="fchip" data-topic="_unclassified" aria-pressed="false">'
+            f'未分类<span class="cnt">{unclassified}</span></button>'
+        )
     sort = (
         '<button class="sbtn active" data-sort="score" aria-pressed="true">前沿分</button>'
         '<button class="sbtn" data-sort="date" aria-pressed="false">最新</button>'
@@ -249,9 +252,10 @@ def _data_asof(records: list[Record]) -> str:
     """数据水位：记录中最新的 collected_at。
 
     用生成时刻做时间戳会让每次 generate 都产出 2 行 diff 噪音（site/ 随
-    git 跟踪）；改用数据自身的最大 collected_at 后，纯重跑 generate 输出
-    逐字节不变，只有真进了新数据水位才前进，语义也更诚实——是「数据截至」
-    而非「生成于」。
+    git 跟踪）；改用数据自身的最大 collected_at 后，单独重跑 generate 输出
+    逐字节不变，只有 collect 真正并入新数据、刷新 collected_at 后才前进
+    （语义是「数据截至」而非「生成于」；collect 一跑即使无新文也可能刷新
+    该行——数据确实重新采过了，这是预期行为而非 bug）。
     """
     stamps = sorted(r.collected_at for r in records if r.collected_at)
     if not stamps:
@@ -260,7 +264,9 @@ def _data_asof(records: list[Record]) -> str:
 
 
 def _render_papers_page(records: list[Record]) -> str:
-    topic_names = {t["id"]: t["name"] for t in load_topics_config()["topics"]}
+    cfg = load_topics_config()
+    topic_names = {t["id"]: t["name"] for t in cfg["topics"]}
+    topic_colors = {t["id"]: t.get("color", _DEFAULT_COLOR) for t in cfg["topics"]}
     # 先按时间降序再稳定按分数降序：分数相同时新文在前
     recs = sorted(records, key=lambda r: r.published_at or "", reverse=True)
     recs = sorted(recs, key=lambda r: r.frontier_score, reverse=True)
@@ -290,7 +296,7 @@ def _render_papers_page(records: list[Record]) -> str:
         "</section>\n"
         f'<section class="filters">{_filters(recs, topic_names)}</section>\n'
         f'<p class="result mono"><span id="count">{n} / {n} 篇</span></p>\n'
-        f'<section class="list" id="list">{"".join(_card(r, topic_names) for r in recs)}</section>\n'
+        f'<section class="list" id="list">{"".join(_card(r, topic_names, topic_colors) for r in recs)}</section>\n'
         "</main>\n"
         '<footer class="foot">'
         "<p>frontier 分数 0–100：时效（半衰期 10 天）× 前沿关键词 × 来源权重，每次采集全量重算。</p>"

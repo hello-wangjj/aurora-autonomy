@@ -34,12 +34,20 @@ def matching_keywords(keywords: Iterable[str], text: str) -> list[str]:
 
 
 def keyword_hits(title: str, abstract: str, extra: str = "") -> list[str]:
-    """严格命中：返回命中的主题 id（按命中数降序），无命中返回空列表。"""
+    """严格命中：返回命中的主题 id（按命中数降序），无命中返回空列表。
+
+    泛词档（topic 的 weak_keywords）单独命中不打标——benchmark/evaluation/
+    planning/tracking/production 曾以单词独撑大量误标（datasets-sim 一度被
+    撑到全库 77%，筛选形同虚设），泛词只在与同主题强词共现时计入命中数。
+    """
     cfg = load_topics_config()
+    text = f"{title} {abstract} {extra}"
     hits: list[str] = []
     scores: dict[str, int] = {}
     for topic in cfg["topics"]:
-        count = len(matching_keywords(topic["keywords"], f"{title} {abstract} {extra}"))
+        strong = matching_keywords(topic["keywords"], text)
+        weak = matching_keywords(topic.get("weak_keywords", []), text) if strong else []
+        count = len(strong) + len(weak)
         if count >= int(cfg.get("min_keyword_hits", 1)):
             hits.append(topic["id"])
             scores[topic["id"]] = count
@@ -48,11 +56,12 @@ def keyword_hits(title: str, abstract: str, extra: str = "") -> list[str]:
 
 
 def classify_topics(title: str, abstract: str, extra: str = "") -> list[str]:
-    """按关键词命中打标；多标签并存，无命中时落到 fallback。"""
-    hits = keyword_hits(title, abstract, extra)
-    if not hits:
-        return [load_topics_config().get("fallback_topic", "e2e-vla")]
-    return hits
+    """按关键词命中打标；多标签并存，零命中返回空列表（看板归入「未分类」）。
+
+    不做 fallback 顶替：fallback 会把零命中记录（含采集噪声，如混入的
+    天体物理论文）染成真实主题，污染打标与筛选——没命中就是没命中。
+    """
+    return keyword_hits(title, abstract, extra)
 
 
 def apply_classification(records: Iterable[Record]) -> list[Record]:

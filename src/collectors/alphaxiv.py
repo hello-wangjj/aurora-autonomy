@@ -58,6 +58,7 @@ def collect_alphaxiv() -> list[Record]:
                 "votes": (metrics.get("public_total_votes") or metrics.get("total_votes") or 0),
                 "feed_query": query,
             }
+            # 0 是合法信号值（与 merge_records 的字段级合并语义一致），只滤真正的空
             records.append(
                 Record(
                     id=f"arxiv:{arxiv_id}",
@@ -70,7 +71,7 @@ def collect_alphaxiv() -> list[Record]:
                     source="alphaxiv",
                     published_at=published,
                     collected_at=utc_now_iso(),
-                    meta={k: v for k, v in meta.items() if v not in (None, "", 0, [])},
+                    meta={k: v for k, v in meta.items() if v not in (None, "", [])},
                 )
             )
     # 多查询会命中同一篇论文，按 canonical id 去重（保序，先到先得）

@@ -7,7 +7,7 @@
       "description": "端到端驾驶、视觉-语言-动作模型、世界模型与驾驶策略。",
       "keywords": [
         "end-to-end driving", "end-to-end autonomous", "vla", "vision-language-action",
-        "vision language action", "world model", "driving policy", "drivevlm", "uniad",
+        "vision language action", "world model", "world modeling", "driving policy", "drivevlm", "uniad",
         "emmanet", "planning", "trajectory prediction", "imitation learning",
         "reinforcement learning driving", "autonomous driving policy", "llm driving",
         "multimodal driving", "drivegpt", "wayve", "gaia-2", "genie", "drivedreamer"

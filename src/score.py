@@ -4,6 +4,7 @@ import math
 from datetime import datetime, timezone
 from typing import Iterable
 
+from .classify import matching_keywords
 from .models import Record, load_sources_config
 
 FRONTIER_TERMS = [
@@ -34,8 +35,7 @@ def score_record(record: Record, now: datetime | None = None) -> float:
     age_days = max((now - published).total_seconds() / 86400.0, 0.0)
     recency = math.pow(0.5, age_days / max(half_life, 1.0))
 
-    text = f"{record.title} {record.abstract}".lower()
-    kw_hits = sum(1 for term in FRONTIER_TERMS if term in text)
+    kw_hits = len(matching_keywords(FRONTIER_TERMS, f"{record.title} {record.abstract}"))
     keyword_score = min(kw_hits / 8.0, 1.0)
 
     topic_bonus = min(len(record.topics) * 0.05, 0.15)

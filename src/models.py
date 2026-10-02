@@ -80,7 +80,7 @@ def load_records(path: Path | None = None) -> list[Record]:
 def save_records(records: list[Record], path: Path | None = None) -> None:
     path = path or (DATA_DIR / "records.jsonl")
     path.parent.mkdir(parents=True, exist_ok=True)
-    # 按 published_at 降序，同 id 只保留一条
+    # 同 id 后写覆盖（上游 merge_records 已保证唯一）；输出按 published_at 降序
     merged: dict[str, Record] = {}
     for r in records:
         merged[r.id] = r

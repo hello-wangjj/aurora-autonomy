@@ -13,8 +13,18 @@ def _normalize(text: str) -> str:
 
 @lru_cache(maxsize=None)
 def _kw_pattern(keyword: str) -> re.Pattern:
-    """关键词 → 词边界正则（\b 防止 'eval' 误中 'retrieval'、'nio' 误中 'union'）。"""
-    return re.compile(rf"\b{re.escape(_normalize(keyword))}\b")
+    """关键词 → 单复数变体 + 词边界正则。
+
+    词边界防 'eval' 误中 'retrieval'；单复数变体（-s / -es / y→ies）保证
+    'world model' 命中 'world models'、'policy' 命中 'policies'——上一轮
+    收紧误报时曾把复数一起拦掉，这里补回调准。
+    """
+    kw = _normalize(keyword)
+    variants = {kw, kw + "s", kw + "es"}
+    if kw.endswith("y"):
+        variants.add(kw[:-1] + "ies")
+    body = "|".join(re.escape(v) for v in sorted(variants, key=len, reverse=True))
+    return re.compile(rf"\b(?:{body})\b")
 
 
 def matching_keywords(keywords: Iterable[str], text: str) -> list[str]:

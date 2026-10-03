@@ -1,0 +1,6 @@
+# 入库统一 LF：任何机器、任何 core.autocrlf 配置下，仓库对象与 diff 比较保持一致，
+# generate 在不同平台重写产物不会产生行尾假 diff（跨机器协作须知见 USAGE.md §1）。
+* text=auto
+
+# 二进制原件（精读版本固化，fetch 下载）：绝不作文本归一或 diff
+*.pdf binary

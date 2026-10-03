@@ -4,6 +4,14 @@
 
 发版三步：改 `__version__` → 在此补条目 → commit 后打 `git tag vX.Y.Z` 随提交推送。
 
+## [Unreleased]
+
+### 修复
+
+- 补 `.gitattributes`：入库统一 LF（`* text=auto`）、`*.pdf` 标记 binary——跨机器 / 跨
+  `core.autocrlf` 配置协作时，`generate` 重写产物不再产生行尾假 diff（A/B 实测：同条件下
+  无属性报 M、有属性干净）；USAGE 补多机器协作须知
+
 ## [1.1.0] - 2026-10-03
 
 P3 知识库与周报 + P4 整站与自动化：观测站四期（P0–P4）全部交付。

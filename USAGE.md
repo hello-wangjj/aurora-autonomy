@@ -7,6 +7,9 @@
 
 - Python 3.10+（CI 钉 3.12），**零第三方依赖**——全标准库，clone 即用，无需 pip install
 - Windows / macOS / Linux 均可；仓库含 `data/` 与 `site/`，clone 下来就有完整档案与站点
+- 多机器协作：行尾由 `.gitattributes` 统一（入库一律 LF、`*.pdf` 按 binary 处理），任何
+  `core.autocrlf` 配置下 `generate` 重写产物都不会有行尾假 diff；push 前先
+  `git pull --rebase`——CI bot 每周二 / 五会推进远端
 
 ## 2. 第一次跑通
 

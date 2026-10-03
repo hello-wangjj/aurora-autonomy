@@ -8,6 +8,7 @@
 
 | 想看 | 打开 |
 |------|------|
+| 怎么用（环境 / 节奏 / 精读 / 人工区 / 配置） | [USAGE.md](USAGE.md) |
 | 产品怎么拼、阶段怎么走 | [PLAN.md](PLAN.md) |
 | 数据模型与视觉方向 | [DESIGN.md](DESIGN.md) |
 | 工程规则 | [AGENTS.md](AGENTS.md) |

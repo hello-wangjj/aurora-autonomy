@@ -6,7 +6,7 @@
 |------|------|--------|
 | `topics/` | 四主题导读 | 生成骨架 + 人工导读 |
 | `papers/` | 精读工作区 | `fetch` 下载 PDF + paper-analyzer 精读产物 + 生成的 queue.md 与高分论文卡片 |
-| `industry/` | 行业速览 | 生成 + 人工评述 |
+| `industry/` | 行业速览 | 人工评述（自动行业动态流在 `site/industry/`） |
 | `digests/` | 周报 | 生成（本周文件；「编者按」人工区不碰） |
 
 `papers/` 的约定（与 paper-analyzer 的产物目录规则对齐）：

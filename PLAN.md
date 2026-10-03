@@ -41,7 +41,7 @@ flowchart TB
 | 产品面 | 是什么 | 从哪来 | 长什么样 |
 |--------|--------|--------|----------|
 | **情报站** | 定时抓取 + 去重归档的原始情报 | arXiv / papers.cool / HF Daily / HN / RSS 全自动 | `data/records.jsonl`，一条一行，带主题标签与 frontier 分数 |
-| **知识库** | 可沉淀、可精读的主题知识 | 情报站数据「生成目录」+ 人工/子智能体「写深内容」 | `content/topics/` 主题导读、`content/papers/` 精读笔记 |
+| **知识库** | 可沉淀、可精读的主题知识 | 情报站数据「生成目录」+ 人工/子智能体「写深内容」 | `content/topics/` 主题导读、`content/papers/` 论文卡片与精读笔记 |
 | **论文看板** | 可筛选排序的论文追踪页 | 纯从 `data/` 渲染，不手写 | `site/papers/`：主题筛选、时间排序、热度条 |
 | **精读队列** | 挑出值得精读的论文，按方向分组、跟踪状态 | 分诊 relevance（兴趣画像 60% × frontier 30% × 可复现性 10%）生成 | `content/papers/queue.md`：待精读/已下载/已完成 + 人工区 |
 
@@ -78,8 +78,8 @@ Record {
   published_at / collected_at
   frontier_score  0–100（时效 × 关键词 × 来源权重）
   meta          来源富信号与派生字段：
-                sources（见过它的源，canonical 合并追加）｜ upvotes（HF）｜ github_url/stars（alphaXiv）
-                ｜ venue/code_status/keywords（paper-insight）｜ relevance/read_domain/read_hits（精读分诊）
+                sources（见过它的源，canonical 合并追加）｜ upvotes（HF / HN）、comments（HN）｜ github_url/stars（alphaXiv）
+                ｜ venue/code_status/keywords（paper-insight）｜ feed（RSS）｜ relevance/read_domain/read_hits（精读分诊）
 }
 ```
 
@@ -118,7 +118,7 @@ scripts/         薄封装入口（可选）
 - [x] `README.md` 使用说明
 - [x] 本计划与 `DESIGN.md` 对齐
 
-### P1 · 情报站（已完成：五个论文源；HN/RSS 留 P1+）
+### P1 · 情报站（已完成：五个论文源；HN/RSS 于 P4 补齐）
 - [x] 实现 `collectors/arxiv.py`：官方 API 按查询拉论文（sortBy=submittedDate）
 - [x] 实现 `collectors/papers_cool.py`：主通道 search feed，按主题词定向；结果含旧文，入库前按 days_lookback 过滤
 - [x] 实现 `collectors/paper_insight.py`：`/search/papers?search=...` 按主题关键词拉取，`llm_response`/`code_status`/`venue` 保留到 meta；条目无 arXiv id，用站内 hash（`pi:xxx`）
@@ -153,7 +153,7 @@ scripts/         薄封装入口（可选）
 - [x] `generate/digest.py`：published_at（UTC）落在当前 ISO 周的条目 → `content/digests/YYYY-Wnn.md`（论文取前沿分前 12 + 行业条目 news/dataset；锚点内生成区可重建，「编者按」人工区不碰；旧周文件不回写。周界用发布时间——collected_at 会被幂等合并刷新，不能当周界）
 - [x] 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）
 - [x] 验收通过：generate 产出 4 主题页 + 50 张卡片 + 本周周报（frontier ≥ 60 阈值取自 sources.json → knowledge）；导读/笔记/编者按手工内容再跑流水线仍在；卡片二连跑 +0 new / 50 skipped；queue.md 收敛后字节级不变
-- [ ] 行业条目暂为空（库内 news/dataset 0 条）——HN/RSS 源（P1+）接入后自动变富
+- [x] 行业条目：曾因库内无 news/dataset 为空，HN/RSS 源（P4 补齐）接入后本周已有 11 条域内信号进周报
 
 ### P4 · 整站 + 自动化（已完成）
 - [x] 整站五页型 32 页：首页（雷达 Hero + 脉冲指标 + 本周前沿精选）、论文看板（P2 沿用，导航接通）、

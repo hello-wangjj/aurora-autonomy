@@ -6,7 +6,7 @@
 
 | 角色 | 载体 | 职责 |
 |------|------|------|
-| 结构化知识库 | `content/**/*.md` | 主题页、论文笔记、行业条目，可检索可增量沉淀 |
+| 结构化知识库 | `content/**/*.md` | 主题导读、高分论文卡片与笔记，可检索可增量沉淀 |
 | 自动化情报站 | `src/collectors/` + 定时任务 | 从 arXiv / papers.cool / paper-insight / alphaXiv / HF Daily 自动抓取并归档 |
 | 论文追踪看板 | 站点 `/papers/`（P2） | 筛选、排序、frontier 分数、主题分布 |
 | 精读工作流 | `content/papers/` + paper-analyzer | 队列分诊 → `fetch` PDF（版本固化）→ reviewer 级精读 → 产物沉淀 |
@@ -21,6 +21,8 @@ flowchart LR
   PI[paper-insight] --> C
   X[alphaXiv] --> C
   HF[HF Daily] --> C
+  HN[HN Algolia] --> C
+  R[行业 RSS] --> C
   C --> E[data/records.jsonl]
   E --> F[打标/评分/分诊/域闸]
   F --> G[content/ Markdown 含精读队列]
@@ -75,7 +77,10 @@ flowchart LR
   "planning" 是真信号）；零命中记录 topics 为空，不做 fallback 顶替——
   假标签会污染真实标签与筛选。归档域闸：collect 时打标为空的 paper
   不入库，被剔记录留在 git 历史，关键词扩充后 365 天 lookback 的源会重送
-- `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、`upvotes`/`github_url`/`github_stars`（HF / alphaXiv）、`venue`/`code_status`/`keywords`（paper-insight）、`relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
+- `meta`: 来源富信号与派生字段——`sources`（哪些源见过它，canonical 合并追加）、
+  `upvotes`（HF / HN）/`comments`（HN）、`github_url`/`github_stars`（alphaXiv）、
+  `venue`/`code_status`/`keywords`（paper-insight）、`feed`（RSS）、
+  `relevance`/`read_domain`/`read_hits`（精读分诊，由 `config/reading_profile.json` 驱动）
 
 ## 4. 自动化策略
 
@@ -140,6 +145,7 @@ python -m src.serve               # 本地预览 site/
 - 顶栏：品牌 + 导航（首页/论文/主题/周报/行业）+ 主题 chips
 - 首页 Hero 2 栏：文案 + 脉冲指标（本周新增论文 / 高分论文 / 行业信号）
 - 论文看板：筛选条（主题/时间/排序）+ 卡片列表（标题、作者、摘要截断、topics、score 热度条）
+- 主题 / 周报 / 行业页：行卡流（前沿分、来源徽章、▲/💬 热度、主题 chips），与看板同一套视觉语言
 - 密度：一页尽量一屏可扫完 6–8 张卡片，不做大图铺满
 
 **签名时刻**
@@ -189,9 +195,9 @@ aurora-autonomy/
 
 ## 7. 分层交付
 
-1. **L1 采集与分诊已交付**：配置 + 数据模型 + arXiv/papers.cool/paper-insight/alphaxiv/HF Daily 采集（canonical id 归一 + 限速 + 重试）+ 打标评分 + 精读分诊（relevance + `queue.md` 队列）+ `fetch` PDF（版本固化入库）
-2. **L2 可续**：HN/RSS 行业源、看板/知识库/周报（P2–P4）、GitHub Actions 定时采集、全文 PDF 解析、RSS 源扩容
-3. **L3 可续**：语义检索、个性化推送、与 paper-analyzer 联动生成精读（工作流已通，联动自动化待做）
+1. **L1 已交付**：配置 + 数据模型 + 七源采集（五论文源 + HN/RSS 行业信号；canonical id 归一 + 限速 + 重试）+ 打标评分 + 精读分诊（relevance + `queue.md` 队列）+ `fetch` PDF（版本固化入库）
+2. **L2 已交付（P2–P4）**：论文看板、知识库骨架（主题页 + 高分论文卡片）、周报、整站（首页/看板/主题/周报/行业）、GitHub Actions 定时采集回写
+3. **L3 可续**：全文 PDF 解析、RSS 源扩容、语义检索、个性化推送、与 paper-analyzer 联动生成精读（工作流已通，联动自动化待做）
 
 ## 8. 验收标准
 

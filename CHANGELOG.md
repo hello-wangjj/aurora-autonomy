@@ -29,6 +29,9 @@
 
 ### 修复（review 跟进）
 
+- CI 采集前先 `git pull --rebase --autostash` 同步远端基线：本地手动采集推送后，CI 不再
+  non-fast-forward、也不再漏并远端已入库记录（push 前才 pull 会与远端采集提交 rebase 冲突，
+  根因是采集底座过时）
 - CI 定时与手动触发加 concurrency 组（重叠时取消旧跑）与 30 分钟超时
 - 礼貌爬虫 User-Agent 版本号接 `__version__`（原先写死 0.1）
 - `fetch` 下载同样经按 host 限速（此前仅 collect 配置，批量精读会绕过 arXiv 礼节间隔）

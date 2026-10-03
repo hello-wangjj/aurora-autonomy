@@ -1,6 +1,9 @@
 """锚点区读写：<!-- aurora:begin --> … <!-- aurora:end --> 之间是生成区，
 每次 generate 整段重写；锚点外是人工区，生成器不碰。queue / topics /
 digest 共用同一套机制，保证「人工内容永不覆盖」在全库只有一种实现。
+
+约定每文件恰好一个锚点对：替换作用于文件内全部锚点对（重放为同一内容），
+第二个锚点对不会获得独立内容。
 """
 
 from __future__ import annotations

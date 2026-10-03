@@ -28,7 +28,13 @@ jobs:
           python-version: "3.12"
 
       - name: collect + generate
-        run: python -m src.pipeline
+        run: |
+          # 先同步远端再采集：本地常手动跑 collect/generate，CI 基线若过时，
+          # 本次增量会漏掉远端已并入的记录，push 也会 non-fast-forward。
+          # 同步后本次产物是远端数据的超集，push 天然 fast-forward；
+          # 若采集这几分钟内远端又前进，push 被拒即失败退出，下一轮补上。
+          git pull --rebase --autostash origin main
+          python -m src.pipeline
 
       - name: commit if changed
         run: |

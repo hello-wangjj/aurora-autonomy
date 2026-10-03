@@ -4,7 +4,9 @@
 
 发版三步：改 `__version__` → 在此补条目 → commit 后打 `git tag vX.Y.Z` 随提交推送。
 
-## [Unreleased]
+## [1.1.0] - 2026-10-03
+
+P3 知识库与周报 + P4 整站与自动化：观测站四期（P0–P4）全部交付。
 
 ### 整站 + 自动化（P4）
 
@@ -27,7 +29,7 @@
 - `content/digests/YYYY-Wnn.md` 周报：本周（ISO 周，UTC）发布条目按前沿分汇总（论文取前 12 + 行业条目），编者按人工区；旧周文件不回写
 - 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）；阈值与条数进 `config/sources.json` → `knowledge` / `digest`
 
-### 修复（review 跟进）
+### 修复（两轮 review 跟进）
 
 - CI 采集前先 `git pull --rebase --autostash` 同步远端基线：本地手动采集推送后，CI 不再
   non-fast-forward、也不再漏并远端已入库记录（push 前才 pull 会与远端采集提交 rebase 冲突，
@@ -37,6 +39,11 @@
 - `fetch` 下载同样经按 host 限速（此前仅 collect 配置，批量精读会绕过 arXiv 礼节间隔）
 - `queue.md` 头部不再烘焙 relevance 数值（改指向 config，调阈值后说明不过期）
 - 站点行卡渲染去重（`_title_link` / `_meta_bits`）、queue 死变量清理
+
+### 文档
+
+- 新增 `USAGE.md` 使用指南：环境 / 日常节奏 / 站点导览 / 精读工作流 / 人工区写法 / 配置速查 / 运维须知 / 发版流程
+- 全量文档对齐 P3/P4 落地现状：DESIGN 数据流补 HN/RSS 两源、meta 字段补 comments 与 feed、分层交付 L2 收官
 
 ## [1.0.0] - 2026-10-02
 

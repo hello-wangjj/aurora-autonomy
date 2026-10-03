@@ -1,7 +1,8 @@
 # 精读队列
 
-> 由 `src/generate/queue.py` 按 `config/reading_profile.json` 生成（relevance ≥ 60.0）。
-> 生成区夹在 aurora begin/end 两个 HTML 注释标记之间，可整段重建；标记之外是人工区，生成器不碰。
+> 由 `src/generate/queue.py` 按 `config/reading_profile.json` 生成，relevance 阈值见其 `min_relevance`
+> （头部骨架首建后冻结，故不写具体数值）。生成区夹在 aurora begin/end 两个 HTML 注释标记之间，
+> 可整段重建；标记之外是人工区，生成器不碰。
 
 <!-- aurora:begin -->
 

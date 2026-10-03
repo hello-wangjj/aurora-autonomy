@@ -14,8 +14,9 @@ from .anchor import render_generated, write_with_anchors
 
 _HEADER = """# 精读队列
 
-> 由 `src/generate/queue.py` 按 `config/reading_profile.json` 生成（relevance ≥ {threshold}）。
-> 生成区夹在 aurora begin/end 两个 HTML 注释标记之间，可整段重建；标记之外是人工区，生成器不碰。
+> 由 `src/generate/queue.py` 按 `config/reading_profile.json` 生成，relevance 阈值见其 `min_relevance`
+> （头部骨架首建后冻结，故不写具体数值）。生成区夹在 aurora begin/end 两个 HTML 注释标记之间，
+> 可整段重建；标记之外是人工区，生成器不碰。
 
 """
 
@@ -30,7 +31,6 @@ def _status(papers_dir: Path, arxiv_id: str) -> str:
 
 
 def _entry(rec: Record, papers_dir: Path) -> str:
-    aid = rec.id.removeprefix("arxiv:")
     hits = "、".join(rec.meta.get("read_hits") or []) or "—"
     repro = []
     if rec.meta.get("github_url"):
@@ -100,7 +100,7 @@ def render_queue(records: list[Record], content_dir: Path) -> Path:
     body = _render_body(candidates, papers_dir)
     generated = render_generated(body)
     skeleton = (
-        _HEADER.format(threshold=threshold)
+        _HEADER
         + generated
         + "\n\n## 我的精读顺序（人工维护，生成器不碰）\n\n1. \n"
     )

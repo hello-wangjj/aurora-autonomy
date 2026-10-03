@@ -27,6 +27,14 @@
 - `content/digests/YYYY-Wnn.md` 周报：本周（ISO 周，UTC）发布条目按前沿分汇总（论文取前 12 + 行业条目），编者按人工区；旧周文件不回写
 - 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）；阈值与条数进 `config/sources.json` → `knowledge` / `digest`
 
+### 修复（review 跟进）
+
+- CI 定时与手动触发加 concurrency 组（重叠时取消旧跑）与 30 分钟超时
+- 礼貌爬虫 User-Agent 版本号接 `__version__`（原先写死 0.1）
+- `fetch` 下载同样经按 host 限速（此前仅 collect 配置，批量精读会绕过 arXiv 礼节间隔）
+- `queue.md` 头部不再烘焙 relevance 数值（改指向 config，调阈值后说明不过期）
+- 站点行卡渲染去重（`_title_link` / `_meta_bits`）、queue 死变量清理
+
 ## [1.0.0] - 2026-10-02
 
 首个正式版本：自动驾驶前沿观测站的**论文追踪闭环**（P0 框架 + P1 情报站 + P2 论文看板）。

@@ -7,7 +7,10 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-USER_AGENT = "aurora-autonomy/0.1 (+https://github.com/hello-wangjj/aurora-autonomy; polite research tracker)"
+from .. import __version__
+
+# 礼貌爬虫 UA 带真实版本号（唯一真源 src/__init__.py，与站点页脚同源）
+USER_AGENT = f"aurora-autonomy/{__version__} (+https://github.com/hello-wangjj/aurora-autonomy; polite research tracker)"
 TIMEOUT = 25
 
 # 每个 host 的上次请求时间，保证串行采集时限速

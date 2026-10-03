@@ -151,6 +151,7 @@ scripts/         薄封装入口（可选）
 - [x] **精读分诊（提前交付）**：`src/triage.py` 按 `config/reading_profile.json` 兴趣画像算 relevance（兴趣命中 60% + frontier 30% + 可复现性 10%），collect 落库；`src/generate/queue.py` 生成 `content/papers/queue.md` 精读队列（按方向分组、状态流转、锚点重写保护人工区）
 - [x] `generate/knowledge.py`：每主题生成 `content/topics/<id>.md` 骨架（主题脉象 + 按前沿分前 24 条目索引 + 人工导读区）；每篇 frontier ≥ 60 论文生成 `content/papers/arXiv_<id>.md` 卡片（摘要/链接/标签/信号 + 空白笔记区），**已存在即跳过**——卡片是快照不随分数回写，人工笔记天然安全
 - [x] `generate/digest.py`：published_at（UTC）落在当前 ISO 周的条目 → `content/digests/YYYY-Wnn.md`（论文取前沿分前 12 + 行业条目 news/dataset；锚点内生成区可重建，「编者按」人工区不碰；旧周文件不回写。周界用发布时间——collected_at 会被幂等合并刷新，不能当周界）
+- 备注：周报 md 只写当周——某周没跑流水线该周文件即缺位（站点周报页不受影响，直接从数据渲染）；CI 每周二/五定时跑即无此问题
 - [x] 锚点机制抽到 `generate/anchor.py`，queue / topics / digest 共用（生成区整段重建、锚点独占一行防误配、缺锚点追加不覆盖）
 - [x] 验收通过：generate 产出 4 主题页 + 50 张卡片 + 本周周报（frontier ≥ 60 阈值取自 sources.json → knowledge）；导读/笔记/编者按手工内容再跑流水线仍在；卡片二连跑 +0 new / 50 skipped；queue.md 收敛后字节级不变
 - [x] 行业条目：曾因库内无 news/dataset 为空，HN/RSS 源（P4 补齐）接入后本周已有 11 条域内信号进周报

@@ -289,40 +289,37 @@ def _page(title: str, active: str, root: str, body: str, scripts: str = "") -> s
     )
 
 
-def _entry_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
-    title = (
-        f'<a href="{_esc(rec.url)}" target="_blank" rel="noopener">{_esc(rec.title)}</a>'
-        if rec.url
-        else _esc(rec.title)
-    )
+def _title_link(rec: Record) -> str:
+    if rec.url:
+        return f'<a href="{_esc(rec.url)}" target="_blank" rel="noopener">{_esc(rec.title)}</a>'
+    return _esc(rec.title)
+
+
+def _meta_bits(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
+    """行卡右端元数据：日期 + ▲/💬 热度 + 主题 chips（论文行卡与行业行卡共用）。"""
     bits = [f"<span>{rec.published_at[:10]}</span>"] if rec.published_at else []
     if rec.meta.get("upvotes"):
         bits.append(f"<span>▲ {rec.meta['upvotes']}</span>")
     if rec.meta.get("comments"):
         bits.append(f"<span>💬 {rec.meta['comments']}</span>")
     bits += [_chip(t, topic_names, topic_colors) for t in (rec.topics or [])]
+    return "".join(bits)
+
+
+def _entry_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
     return (
         f'<div class="row"><span class="score">{rec.frontier_score:.1f}</span>'
-        f'<span class="t">{title}</span><span class="meta">{"".join(bits)}</span></div>'
+        f'<span class="t">{_title_link(rec)}</span>'
+        f'<span class="meta">{_meta_bits(rec, topic_names, topic_colors)}</span></div>'
     )
 
 
 def _news_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
-    title = (
-        f'<a href="{_esc(rec.url)}" target="_blank" rel="noopener">{_esc(rec.title)}</a>'
-        if rec.url
-        else _esc(rec.title)
-    )
-    bits = [f"<span>{rec.published_at[:10]}</span>"] if rec.published_at else []
-    if rec.meta.get("upvotes"):
-        bits.append(f"<span>▲ {rec.meta['upvotes']}</span>")
-    if rec.meta.get("comments"):
-        bits.append(f"<span>💬 {rec.meta['comments']}</span>")
-    bits += [_chip(t, topic_names, topic_colors) for t in (rec.topics or [])]
     badge = rec.meta.get("feed") or rec.source or "news"
     return (
         f'<div class="row"><span class="badge">{_esc(badge)}</span>'
-        f'<span class="t">{title}</span><span class="meta">{"".join(bits)}</span></div>'
+        f'<span class="t">{_title_link(rec)}</span>'
+        f'<span class="meta">{_meta_bits(rec, topic_names, topic_colors)}</span></div>'
     )
 
 

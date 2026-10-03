@@ -39,10 +39,9 @@ _SOURCES = [
 ]
 
 
-def collect() -> None:
-    """采集 → 增量合并 → 打标 → 评分 → 写 data/records.jsonl。"""
-    cfg = load_sources_config()
-    rl = cfg.get("rate_limit", {})
+def _setup_rate_limit() -> None:
+    """collect / fetch 共用：把 config/sources.json → rate_limit 装进 http_util。"""
+    rl = load_sources_config().get("rate_limit", {})
     if rl.get("enabled"):
         configure_rate_limit(
             rl.get("min_interval_sec", {}),
@@ -50,6 +49,12 @@ def collect() -> None:
             max_retries=int(rl.get("max_retries", 2)),
             backoff_sec=float(rl.get("backoff_sec", 10.0)),
         )
+
+
+def collect() -> None:
+    """采集 → 增量合并 → 打标 → 评分 → 写 data/records.jsonl。"""
+    _setup_rate_limit()
+    cfg = load_sources_config()  # 源开关（节流配置已装进 http_util）
 
     incoming: list[Record] = []
     for name, fn in _SOURCES:
@@ -113,6 +118,7 @@ def fetch(paper_id: str) -> None:
         log.info("已存在，跳过：%s", target)
         return
     url = f"https://arxiv.org/pdf/{paper_id}"
+    _setup_rate_limit()  # 批量精读连发 fetch 时同样守 arXiv 的 6 秒礼节间隔
     try:
         raw = http_get(url)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:

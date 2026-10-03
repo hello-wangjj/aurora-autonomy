@@ -109,3 +109,13 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 - **某条记录是噪声**：打标为空的 paper 本就不入库；news 未命中关键词不上行业页 / 周报
 - **周报缺上周**：见 §8 第二条；需要补档可从站点周页对应周的数据重建
 - **看板能公开吗**：能。`site/` 静态零依赖，任何静态托管皆可；`data/`、`content/` 不必部署
+
+## 11. 换机器开发 checklist
+
+- **旧机器收尾**：`git status` 确认干净并 `git push`（本地与 `origin/main` 持平再离场）
+- **新机器就绪**：clone（tag 随行）；Python ≥ 3.10；跑一遍 `python -m src.pipeline generate`
+  秒级验证环境——数据（`data/`）与产物（`content/`、`site/`）都在库里，clone 即完整
+- **日常防撞**：开工先 `git pull --rebase`，push 前再 pull 一次——CI bot 每周二 / 五会推进远端
+- **行尾无需配置**：`.gitattributes` 已统一（入库一律 LF、PDF 按 binary），任何 autocrlf 设置都安全
+- **预期内的差异**：新网络环境首次 `collect` 部分源降级告警属正常；精读用的 `paper-analyzer`
+  是 ZCode 侧技能，需在新机器重配

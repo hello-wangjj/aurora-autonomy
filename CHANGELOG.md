@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 文档
+
+- PLAN 增「P4 之后」节：先真实使用一轮（CI 首跑 + 精读），可选项按触发条件排队（站点托管优先）
+- USAGE 增「换机器开发 checklist」（§11）：旧机收尾 / 新机就绪 / 防撞 rebase / 行尾保证 / 预期差异
+
 ### 修复
 
 - 补 `.gitattributes`：入库统一 LF（`* text=auto`）、`*.pdf` 标记 binary——跨机器 / 跨

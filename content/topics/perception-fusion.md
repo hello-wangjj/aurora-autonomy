@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 112 篇 ｜ 前沿分中位 33.9 ｜ 最高 75.4
+共 128 篇 ｜ 前沿分中位 33.9 ｜ 最高 88.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [Controllable and Photorealistic Pedestrian Risky Motion Generation for End-to-End Driving Safety Evaluation](https://arxiv.org/abs/2610.06171) — `arxiv:2610.06171` ｜ frontier 75.4 ｜ 2026-10-05
-- [Radar2Plan: Benchmarking 4D Radar for End-to-End Open-Loop Ego-Trajectory Planning](https://arxiv.org/abs/2610.06121) — `arxiv:2610.06121` ｜ frontier 75.2 ｜ 2026-10-05
-- [MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens](https://arxiv.org/abs/2610.01905) — `arxiv:2610.01905` ｜ frontier 67.7 ｜ 2026-10-01
-- [Building A Multi-Sensor Platform For Autonomous Driving Research: Challenges and Lessons Learned](https://arxiv.org/abs/2610.05604) — `arxiv:2610.05604` ｜ frontier 64.8 ｜ 2026-10-04
-- [RCVLA: 4D Radar-Grounded Semantic Reasoning and Trajectory Arbitration for Autonomous Driving](https://arxiv.org/abs/2609.32681) — `arxiv:2609.32681` ｜ frontier 64.8 ｜ 2026-09-26
-- [SelectOccFlow: Selective Spatiotemporal Aggregation for 3D Occupancy and Scene Flow Prediction](https://arxiv.org/abs/2610.04356) — `arxiv:2610.04356` ｜ frontier 63.2 ｜ 2026-10-03
-- [Autoware in Construction: Gap Analysis and LiDAR Perception Toward Off-Road Autonomous Driving](https://arxiv.org/abs/2610.04187) — `arxiv:2610.04187` ｜ frontier 62.9 ｜ 2026-10-03
-- [ForeDrive: Foresight-Guided End-to-End Autonomous Driving with a Planning-Relevant Latent World Model](https://arxiv.org/abs/2609.26299) — `arxiv:2609.26299` ｜ frontier 62.2 ｜ 2026-09-22
-- [V2X-WAM: A Cooperative World Action Model for End-to-End Autonomous Driving](https://arxiv.org/abs/2609.37098) — `arxiv:2609.37098` ｜ frontier 61.9 ｜ 2026-09-29
-- [Difference Feature Map Distillation: Transferring Inter-Sample Relational Knowledge Towards Efficient Transformer-Based Tracking](https://arxiv.org/abs/2610.05707) — `arxiv:2610.05707` ｜ frontier 59.7 ｜ 2026-10-05
-- [From Fragments to Global Maps: Learning Vectorized Map Aggregation with Large Language Models](https://arxiv.org/abs/2610.02513) — `arxiv:2610.02513` ｜ frontier 59.6 ｜ 2026-10-01
-- [Autonomous Receptor Tuning via Integral Feedback for Adaptive Molecular Communication Receivers](https://arxiv.org/abs/2610.05628) — `arxiv:2610.05628` ｜ frontier 59.2 ｜ 2026-10-04
-- [PhysWAM: Physically Consistent World Action Model for Autonomous Driving](https://arxiv.org/abs/2609.37970) — `arxiv:2609.37970` ｜ frontier 58.3 ｜ 2026-09-29
-- [PointWAM: 3D World Action Modeling for Dexterous Robotic Manipulation](https://arxiv.org/abs/2610.02840) — `arxiv:2610.02840` ｜ frontier 57.8 ｜ 2026-10-05 ｜ ▲29
-- [NIDAR: NIR-Guided Intrinsic Decomposition for Scalable Scene-Agnostic LiDAR Intensity Reconstruction](https://arxiv.org/abs/2609.36878) — `arxiv:2609.36878` ｜ frontier 57.4 ｜ 2026-09-29
-- [Reflection-Robust 6DoF Object Tracking with Light Fields](https://arxiv.org/abs/2610.04883) — `arxiv:2610.04883` ｜ frontier 56.9 ｜ 2026-10-04
-- [A Survey on End-to-End Autonomous Driving Training from the Perspectives of Data, Strategy, and Platform](https://arxiv.org/abs/2610.00926) — `arxiv:2610.00926` ｜ frontier 56.8 ｜ 2026-10-01
-- [Lang3DSeg: Annotation-Free Open-Vocabulary 3D Segmentation with Point Transformers](https://arxiv.org/abs/2610.00855) — `arxiv:2610.00855` ｜ frontier 56.6 ｜ 2026-10-01
-- [Probability-Based Collision Risk Evaluation of Trajectories for Optimal Control Problems with Moving Obstacles](https://arxiv.org/abs/2609.38534) — `arxiv:2609.38534` ｜ frontier 54.3 ｜ 2026-09-29
-- [CamAgent: An LLM-Agent Framework for Multi-Species Camera-Trap Workflows](https://arxiv.org/abs/2609.39112) — `arxiv:2609.39112` ｜ frontier 54.1 ｜ 2026-09-30
-- [GA-EIRFS: A Geometry-Augmented Repeat-Factor Sampling Method for Long-Tailed LiDAR 3D Object Detection](https://arxiv.org/abs/2609.38116) — `arxiv:2609.38116` ｜ frontier 53.4 ｜ 2026-09-29
-- [DyRAD: Radar Novel View Synthesis for Dynamic Driving Scenes](https://arxiv.org/abs/2609.39841) — `arxiv:2609.39841` ｜ frontier 51.2 ｜ 2026-09-30 ｜ ▲12
-- [Planning-Aligned Pretraining of BEV Representations with Sparse Action-Conditioned Targets for End-to-End Autonomous Driving](https://arxiv.org/abs/2609.22868) — `arxiv:2609.22868` ｜ frontier 49.4 ｜ 2026-09-19
-- [Driving on Registers, Reasoning on Risk: Risk-Aware Occupancy for Register-Based End-to-End Autonomous Driving](https://arxiv.org/abs/2609.21486) — `arxiv:2609.21486` ｜ frontier 48.2 ｜ 2026-09-18
+- [SDPAD: A Fully Spike-Driven Pipeline for End-to-End Autonomous Driving](https://arxiv.org/abs/2610.11583) — `arxiv:2610.11583` ｜ frontier 88.1 ｜ 2026-10-08
+- [CRISP: Fixing Flying Pixels in Latent LiDAR Generation via Diffusion Decoding](https://arxiv.org/abs/2610.11376) — `arxiv:2610.11376` ｜ frontier 79.0 ｜ 2026-10-08
+- [Beyond Waypoint Regression: Query-Based Cost Learning over Reachable Ego Futures for End-to-End Driving](https://arxiv.org/abs/2610.08123) — `arxiv:2610.08123` ｜ frontier 77.3 ｜ 2026-10-06
+- [The Operator Mismatch Problem: Deploying BEV Perception with Portable GPU Compute](https://arxiv.org/abs/2610.11504) — `arxiv:2610.11504` ｜ frontier 74.2 ｜ 2026-10-08
+- [LiDAR Resolution Recovery via Foundation-Model-Guided Diffusion](https://arxiv.org/abs/2610.08620) — `arxiv:2610.08620` ｜ frontier 68.6 ｜ 2026-10-06
+- [LighTROcc: Lightweight 4D Occupancy Forecasting via Instance-Centric 3D Gaussians](https://arxiv.org/abs/2610.09444) — `arxiv:2610.09444` ｜ frontier 65.9 ｜ 2026-10-07
+- [SearchWorld: Spatial Value-Grounded Imagination for UAV Object Search via World Models](https://arxiv.org/abs/2610.09335) — `arxiv:2610.09335` ｜ frontier 65.6 ｜ 2026-10-07
+- [Controllable and Photorealistic Pedestrian Risky Motion Generation for End-to-End Driving Safety Evaluation](https://arxiv.org/abs/2610.06171) — `arxiv:2610.06171` ｜ frontier 65.6 ｜ 2026-10-05
+- [Radar2Plan: Benchmarking 4D Radar for End-to-End Open-Loop Ego-Trajectory Planning](https://arxiv.org/abs/2610.06121) — `arxiv:2610.06121` ｜ frontier 65.5 ｜ 2026-10-05
+- [Patient, Place, Prior (P$^3$): What Counts as Personalization in Medical World Models?](https://arxiv.org/abs/2610.09194) — `arxiv:2610.09194` ｜ frontier 65.1 ｜ 2026-10-06
+- [CoCam4D: Geometry-Aware Cooperative 4D Perception for Camera-Only Autonomous Driving](https://arxiv.org/abs/2610.11577) — `arxiv:2610.11577` ｜ frontier 61.2 ｜ 2026-10-08
+- [MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens](https://arxiv.org/abs/2610.01905) — `arxiv:2610.01905` ｜ frontier 60.2 ｜ 2026-10-01
+- [RCVLA: 4D Radar-Grounded Semantic Reasoning and Trajectory Arbitration for Autonomous Driving](https://arxiv.org/abs/2609.32681) — `arxiv:2609.32681` ｜ frontier 59.5 ｜ 2026-09-26
+- [From Laboratory to Road: Evaluating Wearable Gaze Accuracy for Driving](https://arxiv.org/abs/2610.07783) — `arxiv:2610.07783` ｜ frontier 58.4 ｜ 2026-10-06
+- [ForeDrive: Foresight-Guided End-to-End Autonomous Driving with a Planning-Relevant Latent World Model](https://arxiv.org/abs/2609.26299) — `arxiv:2609.26299` ｜ frontier 58.3 ｜ 2026-09-22
+- [Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models](https://arxiv.org/abs/2610.12355) — `arxiv:2610.12355` ｜ frontier 56.5 ｜ 2026-10-09 ｜ ▲1
+- [LEGO: A Lifting-Free Approach for Exocentric-to-Egocentric Video Generation](https://arxiv.org/abs/2610.12442) — `arxiv:2610.12442` ｜ frontier 56.5 ｜ 2026-10-09 ｜ ▲16
+- [V2X-WAM: A Cooperative World Action Model for End-to-End Autonomous Driving](https://arxiv.org/abs/2609.37098) — `arxiv:2609.37098` ｜ frontier 55.6 ｜ 2026-09-29
+- [Sparse2comm: Towards Robust Cooperative 3D Object Detection](https://arxiv.org/abs/2610.08573) — `arxiv:2610.08573` ｜ frontier 55.4 ｜ 2026-10-06
+- [Building A Multi-Sensor Platform For Autonomous Driving Research: Challenges and Lessons Learned](https://arxiv.org/abs/2610.05604) — `arxiv:2610.05604` ｜ frontier 55.4 ｜ 2026-10-04
+- [SelectOccFlow: Selective Spatiotemporal Aggregation for 3D Occupancy and Scene Flow Prediction](https://arxiv.org/abs/2610.04356) — `arxiv:2610.04356` ｜ frontier 54.8 ｜ 2026-10-03
+- [Autoware in Construction: Gap Analysis and LiDAR Perception Toward Off-Road Autonomous Driving](https://arxiv.org/abs/2610.04187) — `arxiv:2610.04187` ｜ frontier 54.7 ｜ 2026-10-03
+- [Enhancing Robotic Perception and Adaptability through Sensor Fusion and Origami-Inspired Designs](https://arxiv.org/abs/2610.09828) — `arxiv:2610.09828` ｜ frontier 54.5 ｜ 2026-10-07
+- [From Fragments to Global Maps: Learning Vectorized Map Aggregation with Large Language Models](https://arxiv.org/abs/2610.02513) — `arxiv:2610.02513` ｜ frontier 52.0 ｜ 2026-10-01
 
 <!-- aurora:end -->

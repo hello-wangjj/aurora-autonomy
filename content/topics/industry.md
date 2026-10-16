@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 79 篇 ｜ 前沿分中位 24.9 ｜ 最高 61.9
+共 104 篇 ｜ 前沿分中位 25.8 ｜ 最高 85.3
 
 ## 近期条目（按前沿分，前 24）
 
-- [The Operator Mismatch Problem: Deploying BEV Perception with Portable GPU Compute](https://arxiv.org/abs/2610.11504) — `arxiv:2610.11504` ｜ frontier 61.9 ｜ 2026-10-08
-- [MemReg: Streaming Outdoor LiDAR Point Cloud Registration with Hybrid Memory Buffers](https://arxiv.org/abs/2610.12624) — `arxiv:2610.12624` ｜ frontier 59.2 ｜ 2026-10-08
-- [Tight Guarantees for Static Policies in Vehicle Sharing Networks](https://arxiv.org/abs/2610.13089) — `arxiv:2610.13089` ｜ frontier 50.6 ｜ 2026-10-09
-- [Human Behavior-Informed Crash Scenario Generation with Real-World Crash Priors for Autonomous Vehicle Safety Evaluation](https://arxiv.org/abs/2610.04366) — `arxiv:2610.04366` ｜ frontier 50.5 ｜ 2026-10-03
-- [CoCam4D: Geometry-Aware Cooperative 4D Perception for Camera-Only Autonomous Driving](https://arxiv.org/abs/2610.11577) — `arxiv:2610.11577` ｜ frontier 48.8 ｜ 2026-10-08
-- [MomWorld: Momentum-Aware Latent World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2609.33737) — `arxiv:2609.33737` ｜ frontier 46.6 ｜ 2026-09-27
-- [VGGT-Bridge: Beyond Sequential Pose Graphs via Coarse-Stride Skip Edges](https://arxiv.org/abs/2610.06594) — `arxiv:2610.06594` ｜ frontier 46.5 ｜ 2026-10-05
-- [Building A Multi-Sensor Platform For Autonomous Driving Research: Challenges and Lessons Learned](https://arxiv.org/abs/2610.05604) — `arxiv:2610.05604` ｜ frontier 45.6 ｜ 2026-10-04
-- [OneFixer: High-Quality and Consistent One-Step Autoregressive 3DGS Refinement for Driving Scenes](https://arxiv.org/abs/2609.32175) — `arxiv:2609.32175` ｜ frontier 44.7 ｜ 2026-09-26
-- [NIDAR: NIR-Guided Intrinsic Decomposition for Scalable Scene-Agnostic LiDAR Intensity Reconstruction](https://arxiv.org/abs/2609.36878) — `arxiv:2609.36878` ｜ frontier 44.4 ｜ 2026-09-29
-- [How corner is a corner case? Percentile control for highway scenario generation](https://arxiv.org/abs/2610.05003) — `arxiv:2610.05003` ｜ frontier 43.6 ｜ 2026-10-04
+- [GeoState: Learning View-Decoupled Geometry States for 3D World Modeling](https://arxiv.org/abs/2610.22343) — `arxiv:2610.22343` ｜ frontier 85.3 ｜ 2026-10-15
+- [FutureLift: Lifting Trajectory Proposals into Bidirectional Future Graphs for Motion Forecasting](https://arxiv.org/abs/2610.22215) — `arxiv:2610.22215` ｜ frontier 76.4 ｜ 2026-10-15
+- [End-to-End Vision-Language-Action Policies for Autonomous Lunar Rover Docking](https://arxiv.org/abs/2610.19224) — `arxiv:2610.19224` ｜ frontier 74.6 ｜ 2026-10-13
+- [SpaceCache: Intermediate Feature Reuse for Efficient Semantic Segmentation on Point Cloud Streams](https://arxiv.org/abs/2610.21207) — `arxiv:2610.21207` ｜ frontier 74.5 ｜ 2026-10-15
+- [Investigating Behavior Cloning from Few Demonstrations for Autonomous Driving based on Bird's-Eye View in Simulated Cities](https://arxiv.org/abs/2610.20203) — `arxiv:2610.20203` ｜ frontier 72.4 ｜ 2026-10-14
+- [Resource-Efficient 3D Shape and Orientation Estimation of Road Users using Roadside RGB Camera and 3D Radar](https://arxiv.org/abs/2610.18417) — `arxiv:2610.18417` ｜ frontier 69.2 ｜ 2026-10-13
+- [SHRED: Self-Play for Heterogeneous Road-Users without Expert Demonstrations](https://arxiv.org/abs/2610.20866) — `arxiv:2610.20866` ｜ frontier 68.3 ｜ 2026-10-14
+- [Mining Cross-Modal Perception Gaps in Autonomous Driving: When Camera and LiDAR Disagree](https://arxiv.org/abs/2610.16906) — `arxiv:2610.16906` ｜ frontier 66.3 ｜ 2026-10-12
+- [Drive3R: Block-wise Streaming Geometric Foundation Models for Autonomous Driving](https://arxiv.org/abs/2610.15112) — `arxiv:2610.15112` ｜ frontier 64.9 ｜ 2026-10-10
+- [GNFormer: Gaussian Neural Field Transformer for Efficient Camera-based Occupancy Prediction](https://arxiv.org/abs/2610.15522) — `arxiv:2610.15522` ｜ frontier 62.9 ｜ 2026-10-11
+- [Race to Recovery: Designing Advanced Safety Systems for Autonomous Driving via Learning Autonomous Racing](https://arxiv.org/abs/2610.20873) — `arxiv:2610.20873` ｜ frontier 59.6 ｜ 2026-10-14
+- [The Operator Mismatch Problem: Deploying BEV Perception with Portable GPU Compute](https://arxiv.org/abs/2610.11504) — `arxiv:2610.11504` ｜ frontier 54.8 ｜ 2026-10-08
+- [Mobility Helps Learning: Unsupervised Model Adaptation for Object Recognition via Movement](https://arxiv.org/abs/2610.15846) — `arxiv:2610.15846` ｜ frontier 54.5 ｜ 2026-10-11
+- [Comprehensive Comparisons of Reinforcement Learning Algorithms in Autonomous Driving](https://arxiv.org/abs/2610.19429) — `arxiv:2610.19429` ｜ frontier 52.1 ｜ 2026-10-14
+- [MemReg: Streaming Outdoor LiDAR Point Cloud Registration with Hybrid Memory Buffers](https://arxiv.org/abs/2610.12624) — `arxiv:2610.12624` ｜ frontier 52.0 ｜ 2026-10-08
+- [Human Behavior-Informed Crash Scenario Generation with Real-World Crash Priors for Autonomous Vehicle Safety Evaluation](https://arxiv.org/abs/2610.04366) — `arxiv:2610.04366` ｜ frontier 45.5 ｜ 2026-10-03
+- [MomWorld: Momentum-Aware Latent World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2609.33737) — `arxiv:2609.33737` ｜ frontier 43.2 ｜ 2026-09-27
+- [Tight Guarantees for Static Policies in Vehicle Sharing Networks](https://arxiv.org/abs/2610.13089) — `arxiv:2610.13089` ｜ frontier 43.1 ｜ 2026-10-09
 - AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning — `pi:28qUA2bSe5` ｜ frontier 42.0 ｜ 2026-03-02 ｜ NeurIPS 2025 poster
-- [Probability-Based Collision Risk Evaluation of Trajectories for Optimal Control Problems with Moving Obstacles](https://arxiv.org/abs/2609.38534) — `arxiv:2609.38534` ｜ frontier 40.9 ｜ 2026-09-29
-- [Deterministic Stackelberg Strategies in Robotaxi Assignment Games](https://arxiv.org/abs/2610.04030) — `arxiv:2610.04030` ｜ frontier 40.8 ｜ 2026-10-02
-- [Case for Vehicle-Edge Collaborative Multi-Sensor Data Fusion for Autonomous Vehicle Teleoperation](https://arxiv.org/abs/2609.25304) — `arxiv:2609.25304` ｜ frontier 40.4 ｜ 2026-09-21
-- [Mitigating Concept Drift in QoS Prediction for Teleoperation of Autonomous Vehicles Using Historic Data](https://arxiv.org/abs/2610.08297) — `arxiv:2610.08297` ｜ frontier 39.1 ｜ 2026-10-06
-- [Differentiable Dynamics for Autonomous Micro-Mobility Navigation](https://arxiv.org/abs/2609.31885) — `arxiv:2609.31885` ｜ frontier 37.9 ｜ 2026-09-25
-- [doPlan: A Variable-Horizon Dataset for Multi-Stage Language-Conditioned Planning in Autonomous Driving](https://arxiv.org/abs/2609.38028) — `arxiv:2609.38028` ｜ frontier 36.3 ｜ 2026-09-29
-- [Waymo locks in $5B loan from Blackstone, PIMCO to fuel robotaxi expansion](https://techcrunch.com/2026/10/08/waymo-locks-in-5b-loan-from-blackstone-pimco-to-fuel-robotaxi-expansion/) — `rss:d21a14893826` ｜ frontier 36.1 ｜ 2026-10-08
-- [Hard-Region Supervision: #1 on the Waymo Open Dataset 2D Video Panoptic Segmentation Leaderboard](https://arxiv.org/abs/2609.38714) — `arxiv:2609.38714` ｜ frontier 36.1 ｜ 2026-09-30
-- [Safety-Critical Scenanrio Emerges from Initial Scene](https://arxiv.org/abs/2609.20103) — `arxiv:2609.20103` ｜ frontier 35.4 ｜ 2026-09-17
-- [TerrainForge: Physics-Grounded road geometry Editing for Counterfactual Autonomous Driving](https://arxiv.org/abs/2610.02825) — `arxiv:2610.02825` ｜ frontier 34.7 ｜ 2026-10-02
-- [Uber and China’s Pony.ai plan to launch robotaxis in London](https://techcrunch.com/2026/10/08/uber-and-chinas-pony-ai-plan-to-launch-robotaxis-in-london/) — `rss:078af6edd3f6` ｜ frontier 33.0 ｜ 2026-10-08
-- [Worst-Case Hidden-Vehicle Trajectory Search in Spatiotemporal Occlusion Regions](https://arxiv.org/abs/2609.20480) — `arxiv:2609.20480` ｜ frontier 32.9 ｜ 2026-09-17
+- [CoCam4D: Geometry-Aware Cooperative 4D Perception for Camera-Only Autonomous Driving](https://arxiv.org/abs/2610.11577) — `arxiv:2610.11577` ｜ frontier 41.7 ｜ 2026-10-08
+- [OneFixer: High-Quality and Consistent One-Step Autoregressive 3DGS Refinement for Driving Scenes](https://arxiv.org/abs/2609.32175) — `arxiv:2609.32175` ｜ frontier 41.7 ｜ 2026-09-26
+- [VGGT-Bridge: Beyond Sequential Pose Graphs via Coarse-Stride Skip Edges](https://arxiv.org/abs/2610.06594) — `arxiv:2610.06594` ｜ frontier 40.6 ｜ 2026-10-05
+- [NIDAR: NIR-Guided Intrinsic Decomposition for Scalable Scene-Agnostic LiDAR Intensity Reconstruction](https://arxiv.org/abs/2609.36878) — `arxiv:2609.36878` ｜ frontier 40.6 ｜ 2026-09-29
+- [Tesla reveals SpaceX-powered Roadster that flies and falls with style](https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/) — `rss:568aa47c4bd8` ｜ frontier 40.1 ｜ 2026-10-16
 
 <!-- aurora:end -->

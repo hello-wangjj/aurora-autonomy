@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 385 篇 ｜ 前沿分中位 30.4 ｜ 最高 81.8
+共 406 篇 ｜ 前沿分中位 28.9 ｜ 最高 83.9
 
 ## 近期条目（按前沿分，前 24）
 
-- [Foundation4D: Towards a unified perception and reconstruction model for autonomous vehicles](https://arxiv.org/abs/2610.30340) — `arxiv:2610.30340` ｜ frontier 81.8 ｜ 2026-10-23 ｜ ▲2
-- [PCLA-Bridge: A Framework for Cross-Domain Deployment of CARLA Agents](https://arxiv.org/abs/2610.28696) — `arxiv:2610.28696` ｜ frontier 77.4 ｜ 2026-10-20
-- [TerraTransfer++: Demonstration-Free End-to-End Planner](https://arxiv.org/abs/2610.30319) — `arxiv:2610.30319` ｜ frontier 76.8 ｜ 2026-10-21
-- [Physical AI: Concepts, Techniques, and Challenges](https://arxiv.org/abs/2610.27045) — `arxiv:2610.27045` ｜ frontier 70.3 ｜ 2026-10-19
-- [Measuring the Reasoning-Action Coupling in Driving Vision-Language-Action Models through Counterfactuals](https://arxiv.org/abs/2610.30953) — `arxiv:2610.30953` ｜ frontier 70.2 ｜ 2026-10-22
-- [Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reasoning Driving VLAs](https://arxiv.org/abs/2610.28184) — `arxiv:2610.28184` ｜ frontier 68.5 ｜ 2026-10-20
-- [GeoV2V: Geometry-Grounded Video Diffusion Model for Driving Scene Generation](https://arxiv.org/abs/2610.25245) — `arxiv:2610.25245` ｜ frontier 67.6 ｜ 2026-10-18
-- [DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving](https://arxiv.org/abs/2610.29676) — `arxiv:2610.29676` ｜ frontier 67.3 ｜ 2026-10-21
-- [RadioDreamer: A World Model for Radio Map Forecasting and Imagination-Based Optimization](https://arxiv.org/abs/2610.29382) — `arxiv:2610.29382` ｜ frontier 66.6 ｜ 2026-10-21
-- [SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving](https://arxiv.org/abs/2610.20609) — `arxiv:2610.20609` ｜ frontier 66.6 ｜ 2026-10-14
-- [RaSFNet: Ray-aligned and Scan-aware Fusion Network for LiDAR Semantic Segmentation](https://arxiv.org/abs/2610.31186) — `arxiv:2610.31186` ｜ frontier 66.3 ｜ 2026-10-22
-- [LAST-V2X: Language-Driven Adaptive Scenario Synthesis and Testing for Communication-Induced Failures in V2X Safety Applications](https://arxiv.org/abs/2610.30979) — `arxiv:2610.30979` ｜ frontier 65.2 ｜ 2026-10-22
-- [GeoState: Learning View-Decoupled Geometry States for 3D World Modeling](https://arxiv.org/abs/2610.22343) — `arxiv:2610.22343` ｜ frontier 65.0 ｜ 2026-10-15
-- [Decision Making and Ride Comfort Evaluation Based on Lane-Change Prediction for Autonomous Vehicles](https://arxiv.org/abs/2610.30528) — `arxiv:2610.30528` ｜ frontier 64.4 ｜ 2026-10-21
-- [Think Densely, Act Sparsely: Latent Expert Cognitive Chains for Vision-Language-Action Autonomous Driving](https://arxiv.org/abs/2610.25734) — `arxiv:2610.25734` ｜ frontier 64.2 ｜ 2026-10-19
-- [PointForward V2: Point-Aligned Interaction for Feedforward Driving Reconstruction](https://arxiv.org/abs/2610.28120) — `arxiv:2610.28120` ｜ frontier 64.0 ｜ 2026-10-20
-- [Scene-Adaptive VLA: Efficient Autonomous Driving via Dynamic Layer Routing](https://arxiv.org/abs/2610.24590) — `arxiv:2610.24590` ｜ frontier 64.0 ｜ 2026-10-17
-- [OccWAM: Occupancy World-Action Models with Joint Scene-to-Ego Flow Matching](https://arxiv.org/abs/2610.17688) — `arxiv:2610.17688` ｜ frontier 64.0 ｜ 2026-10-13
-- [AQUAACT: A Joystick-Level Underwater Teleoperation Dataset and Closed-Loop Benchmark](https://arxiv.org/abs/2610.25534) — `arxiv:2610.25534` ｜ frontier 63.5 ｜ 2026-10-18
-- [GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives](https://arxiv.org/abs/2609.39601) — `arxiv:2609.39601` ｜ frontier 63.1 ｜ 2026-10-13 ｜ ▲118
-- [FaultGene: LLM-Assisted Fault-Augmented Test Generation for Hardware-in-the-Loop Validation of Autonomous Driving Systems](https://arxiv.org/abs/2610.29969) — `arxiv:2610.29969` ｜ frontier 62.8 ｜ 2026-10-21
-- [Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model](https://arxiv.org/abs/2610.29139) — `arxiv:2610.29139` ｜ frontier 62.7 ｜ 2026-10-21
-- [TILDE: Teacher-in-the-Loop Distillation from Embodied Foundation Models](https://arxiv.org/abs/2610.25376) — `arxiv:2610.25376` ｜ frontier 60.7 ｜ 2026-10-23 ｜ ▲2
-- [DriveWorld3D Evidence Constrained 3D World Modeling and Generative Simulation for Real-World Autonomous Driving](https://arxiv.org/abs/2610.22450) — `arxiv:2610.22450` ｜ frontier 60.4 ｜ 2026-10-15
+- [DriveUniTok: A Unified Multimodal Tokenizer for Driving World-Action Models](https://arxiv.org/abs/2610.35044) — `arxiv:2610.35044` ｜ frontier 83.9 ｜ 2026-10-26
+- [Model-Aware Generation of Safety-Critical Scenes for Robust End-to-End Driving via Distilled Planner Surrogates](https://arxiv.org/abs/2610.35448) — `arxiv:2610.35448` ｜ frontier 80.2 ｜ 2026-10-26
+- [Revisiting Direct Control: A Field Evaluation of Sensor Fusion Efficacy in Teleoperating Full-Scale Autonomous Vehicles via Bird's Eye View](https://arxiv.org/abs/2610.35630) — `arxiv:2610.35630` ｜ frontier 76.1 ｜ 2026-10-26
+- [Adaptive Probe Design for Auditing AI Agents](https://arxiv.org/abs/2610.34751) — `arxiv:2610.34751` ｜ frontier 74.2 ｜ 2026-10-26
+- [Adapt for Planning, Not just Prediction: Optimistic Test-Time World Model Adaptation](https://arxiv.org/abs/2610.35636) — `arxiv:2610.35636` ｜ frontier 71.1 ｜ 2026-10-26
+- [Sparse Recovery Bird's-Eye View Model Soup for Robust Camera-Based 3D Object Detection](https://arxiv.org/abs/2610.34976) — `arxiv:2610.34976` ｜ frontier 69.9 ｜ 2026-10-26
+- [Dream to Assist: Intent-Conditioned World Models for Shared Vehicle Control](https://arxiv.org/abs/2610.34650) — `arxiv:2610.34650` ｜ frontier 68.9 ｜ 2026-10-26
+- [Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model](https://arxiv.org/abs/2610.29139) — `arxiv:2610.29139` ｜ frontier 68.8 ｜ 2026-10-27 ｜ ▲2
+- [PCLA-Bridge: A Framework for Cross-Domain Deployment of CARLA Agents](https://arxiv.org/abs/2610.28696) — `arxiv:2610.28696` ｜ frontier 66.5 ｜ 2026-10-20
+- [DiscoDemo: Discovering Efficient and Diverse Robot Demonstrations for Imitation Learning](https://arxiv.org/abs/2610.32093) — `arxiv:2610.32093` ｜ frontier 65.9 ｜ 2026-10-26 ｜ ▲17
+- [Uncertainty Evaluation to Support Safety of the Intended Functionality Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection](https://arxiv.org/abs/2610.35092) — `arxiv:2610.35092` ｜ frontier 65.8 ｜ 2026-10-26
+- [Foundation4D: Towards a unified perception and reconstruction model for autonomous vehicles](https://arxiv.org/abs/2610.30340) — `arxiv:2610.30340` ｜ frontier 65.5 ｜ 2026-10-21 ｜ ▲2
+- [Road Infrastructure Perception for Autonomous Driving: Taxonomy, Representations, Tasks, and Challenges](https://arxiv.org/abs/2610.33758) — `arxiv:2610.33758` ｜ frontier 65.0 ｜ 2026-10-24
+- [Power-of-Two Leaky Integrate-and-Fire Neurons for Event-Driven Vision-Language-Action Inference](https://arxiv.org/abs/2610.33658) — `arxiv:2610.33658` ｜ frontier 65.0 ｜ 2026-10-24
+- [TerraTransfer++: Demonstration-Free End-to-End Planner](https://arxiv.org/abs/2610.30319) — `arxiv:2610.30319` ｜ frontier 64.8 ｜ 2026-10-21
+- [DriveOSS: Dataset and Benchmark for 3D Anomaly Segmentation and Open-set Semantic Segmentation in Autonomous Driving](https://arxiv.org/abs/2610.32612) — `arxiv:2610.32612` ｜ frontier 61.6 ｜ 2026-10-23
+- [InteractiveWorld: A Verifiable Human-Centric Environment for Building Better Interactive MLLM Assistants](https://arxiv.org/abs/2610.33966) — `arxiv:2610.33966` ｜ frontier 60.6 ｜ 2026-10-27 ｜ ▲78
+- [Physical AI: Concepts, Techniques, and Challenges](https://arxiv.org/abs/2610.27045) — `arxiv:2610.27045` ｜ frontier 59.9 ｜ 2026-10-19
+- [DriveMind: Mind-Evolving Belief Tracking for Closed-Loop Autonomous Driving](https://arxiv.org/abs/2610.32069) — `arxiv:2610.32069` ｜ frontier 59.7 ｜ 2026-10-23
+- [SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving](https://arxiv.org/abs/2610.20609) — `arxiv:2610.20609` ｜ frontier 59.2 ｜ 2026-10-14
+- [Semantic-Coupled Perception Framework for Autonomous Laparoscope Control](https://arxiv.org/abs/2610.34128) — `arxiv:2610.34128` ｜ frontier 58.5 ｜ 2026-10-25
+- [GeoV2V: Geometry-Grounded Video Diffusion Model for Driving Scene Generation](https://arxiv.org/abs/2610.25245) — `arxiv:2610.25245` ｜ frontier 58.0 ｜ 2026-10-18
+- [Measuring the Reasoning-Action Coupling in Driving Vision-Language-Action Models through Counterfactuals](https://arxiv.org/abs/2610.30953) — `arxiv:2610.30953` ｜ frontier 57.7 ｜ 2026-10-22
+- [Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reasoning Driving VLAs](https://arxiv.org/abs/2610.28184) — `arxiv:2610.28184` ｜ frontier 57.4 ｜ 2026-10-20
 
 <!-- aurora:end -->

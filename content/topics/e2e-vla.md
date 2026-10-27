@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 433 篇 ｜ 前沿分中位 30.2 ｜ 最高 77.4
+共 452 篇 ｜ 前沿分中位 28.2 ｜ 最高 83.9
 
 ## 近期条目（按前沿分，前 24）
 
-- [PCLA-Bridge: A Framework for Cross-Domain Deployment of CARLA Agents](https://arxiv.org/abs/2610.28696) — `arxiv:2610.28696` ｜ frontier 77.4 ｜ 2026-10-20
-- [TerraTransfer++: Demonstration-Free End-to-End Planner](https://arxiv.org/abs/2610.30319) — `arxiv:2610.30319` ｜ frontier 76.8 ｜ 2026-10-21
-- [Physical AI: Concepts, Techniques, and Challenges](https://arxiv.org/abs/2610.27045) — `arxiv:2610.27045` ｜ frontier 70.3 ｜ 2026-10-19
-- [Measuring the Reasoning-Action Coupling in Driving Vision-Language-Action Models through Counterfactuals](https://arxiv.org/abs/2610.30953) — `arxiv:2610.30953` ｜ frontier 70.2 ｜ 2026-10-22
-- [Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reasoning Driving VLAs](https://arxiv.org/abs/2610.28184) — `arxiv:2610.28184` ｜ frontier 68.5 ｜ 2026-10-20
-- [RoboCasa-Shift: Stage-Aware Robustness Evaluation of Vision-Language-Action Policies in Long-Horizon Household Manipulation](https://arxiv.org/abs/2610.27861) — `arxiv:2610.27861` ｜ frontier 68.2 ｜ 2026-10-22 ｜ ▲3
-- [Progress Probes $P^2$: Lightweight Runtime Monitoring for Vision-Language-Action Models](https://arxiv.org/abs/2610.31613) — `arxiv:2610.31613` ｜ frontier 67.3 ｜ 2026-10-22
-- [DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving](https://arxiv.org/abs/2610.29676) — `arxiv:2610.29676` ｜ frontier 67.3 ｜ 2026-10-21
-- [RadioDreamer: A World Model for Radio Map Forecasting and Imagination-Based Optimization](https://arxiv.org/abs/2610.29382) — `arxiv:2610.29382` ｜ frontier 66.6 ｜ 2026-10-21
-- [SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving](https://arxiv.org/abs/2610.20609) — `arxiv:2610.20609` ｜ frontier 66.6 ｜ 2026-10-14
-- [GeoState: Learning View-Decoupled Geometry States for 3D World Modeling](https://arxiv.org/abs/2610.22343) — `arxiv:2610.22343` ｜ frontier 65.0 ｜ 2026-10-15
-- [Think Densely, Act Sparsely: Latent Expert Cognitive Chains for Vision-Language-Action Autonomous Driving](https://arxiv.org/abs/2610.25734) — `arxiv:2610.25734` ｜ frontier 64.2 ｜ 2026-10-19
-- [Scene-Adaptive VLA: Efficient Autonomous Driving via Dynamic Layer Routing](https://arxiv.org/abs/2610.24590) — `arxiv:2610.24590` ｜ frontier 64.0 ｜ 2026-10-17
-- [OccWAM: Occupancy World-Action Models with Joint Scene-to-Ego Flow Matching](https://arxiv.org/abs/2610.17688) — `arxiv:2610.17688` ｜ frontier 64.0 ｜ 2026-10-13
-- [AQUAACT: A Joystick-Level Underwater Teleoperation Dataset and Closed-Loop Benchmark](https://arxiv.org/abs/2610.25534) — `arxiv:2610.25534` ｜ frontier 63.5 ｜ 2026-10-18
-- [Tactile-Based Robotic Manipulation: From Mechanics-Driven to Data-Driven Perspectives](https://arxiv.org/abs/2610.30438) — `arxiv:2610.30438` ｜ frontier 63.4 ｜ 2026-10-21
-- [GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives](https://arxiv.org/abs/2609.39601) — `arxiv:2609.39601` ｜ frontier 63.1 ｜ 2026-10-13 ｜ ▲118
-- [FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models](https://arxiv.org/abs/2610.31423) — `arxiv:2610.31423` ｜ frontier 62.8 ｜ 2026-10-22
-- [Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model](https://arxiv.org/abs/2610.29139) — `arxiv:2610.29139` ｜ frontier 62.7 ｜ 2026-10-21
-- [From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation](https://arxiv.org/abs/2610.29560) — `arxiv:2610.29560` ｜ frontier 62.0 ｜ 2026-10-21
-- [Language Models Learn to Improve Language Models](https://arxiv.org/abs/2610.23344) — `arxiv:2610.23344` ｜ frontier 61.4 ｜ 2026-10-22 ｜ ▲6
-- [Reading, Writing, Sharing, and Interacting with the World through Video](https://arxiv.org/abs/2610.31668) — `arxiv:2610.31668` ｜ frontier 60.7 ｜ 2026-10-23 ｜ ▲7
-- [DriveWorld3D Evidence Constrained 3D World Modeling and Generative Simulation for Real-World Autonomous Driving](https://arxiv.org/abs/2610.22450) — `arxiv:2610.22450` ｜ frontier 60.4 ｜ 2026-10-15
-- [DriveWLA: Unifying Future Dynamics and Scene Semantics through World-Language-Action Modeling for Autonomous Driving](https://arxiv.org/abs/2610.17903) — `arxiv:2610.17903` ｜ frontier 59.3 ｜ 2026-10-13
+- [DriveUniTok: A Unified Multimodal Tokenizer for Driving World-Action Models](https://arxiv.org/abs/2610.35044) — `arxiv:2610.35044` ｜ frontier 83.9 ｜ 2026-10-26
+- [Model-Aware Generation of Safety-Critical Scenes for Robust End-to-End Driving via Distilled Planner Surrogates](https://arxiv.org/abs/2610.35448) — `arxiv:2610.35448` ｜ frontier 80.2 ｜ 2026-10-26
+- [Adapt for Planning, Not just Prediction: Optimistic Test-Time World Model Adaptation](https://arxiv.org/abs/2610.35636) — `arxiv:2610.35636` ｜ frontier 71.1 ｜ 2026-10-26
+- [Dream to Assist: Intent-Conditioned World Models for Shared Vehicle Control](https://arxiv.org/abs/2610.34650) — `arxiv:2610.34650` ｜ frontier 68.9 ｜ 2026-10-26
+- [Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model](https://arxiv.org/abs/2610.29139) — `arxiv:2610.29139` ｜ frontier 68.8 ｜ 2026-10-27 ｜ ▲2
+- [PCLA-Bridge: A Framework for Cross-Domain Deployment of CARLA Agents](https://arxiv.org/abs/2610.28696) — `arxiv:2610.28696` ｜ frontier 66.5 ｜ 2026-10-20
+- [DiscoDemo: Discovering Efficient and Diverse Robot Demonstrations for Imitation Learning](https://arxiv.org/abs/2610.32093) — `arxiv:2610.32093` ｜ frontier 65.9 ｜ 2026-10-26 ｜ ▲17
+- [Road Infrastructure Perception for Autonomous Driving: Taxonomy, Representations, Tasks, and Challenges](https://arxiv.org/abs/2610.33758) — `arxiv:2610.33758` ｜ frontier 65.0 ｜ 2026-10-24
+- [Power-of-Two Leaky Integrate-and-Fire Neurons for Event-Driven Vision-Language-Action Inference](https://arxiv.org/abs/2610.33658) — `arxiv:2610.33658` ｜ frontier 65.0 ｜ 2026-10-24
+- [TerraTransfer++: Demonstration-Free End-to-End Planner](https://arxiv.org/abs/2610.30319) — `arxiv:2610.30319` ｜ frontier 64.8 ｜ 2026-10-21
+- [RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions](https://arxiv.org/abs/2610.34356) — `arxiv:2610.34356` ｜ frontier 64.6 ｜ 2026-10-27 ｜ ▲9
+- [TRIAGE: Efficient Vision-Language-Action Inference Needs Both Reuse and Pruning](https://arxiv.org/abs/2610.34519) — `arxiv:2610.34519` ｜ frontier 64.1 ｜ 2026-10-25
+- [RobotAgentBench: Towards Open-world Robot Autonomy](https://arxiv.org/abs/2610.34649) — `arxiv:2610.34649` ｜ frontier 63.9 ｜ 2026-10-26
+- [Variational Cognitive Memory Abstraction for Long-Horizon Vision-Language-Action Models](https://arxiv.org/abs/2610.34251) — `arxiv:2610.34251` ｜ frontier 63.2 ｜ 2026-10-25
+- [JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies](https://arxiv.org/abs/2610.35010) — `arxiv:2610.35010` ｜ frontier 61.8 ｜ 2026-10-26
+- [FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models](https://arxiv.org/abs/2610.31423) — `arxiv:2610.31423` ｜ frontier 60.6 ｜ 2026-10-26 ｜ ▲2
+- [Physical AI: Concepts, Techniques, and Challenges](https://arxiv.org/abs/2610.27045) — `arxiv:2610.27045` ｜ frontier 59.9 ｜ 2026-10-19
+- [RSKD: Grounding Semantic Consistency in Driving VLMs via Distillation](https://arxiv.org/abs/2610.34689) — `arxiv:2610.34689` ｜ frontier 59.6 ｜ 2026-10-26
+- [SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving](https://arxiv.org/abs/2610.20609) — `arxiv:2610.20609` ｜ frontier 59.2 ｜ 2026-10-14
+- [Measuring the Reasoning-Action Coupling in Driving Vision-Language-Action Models through Counterfactuals](https://arxiv.org/abs/2610.30953) — `arxiv:2610.30953` ｜ frontier 57.7 ｜ 2026-10-22
+- [Reading, Writing, Sharing, and Interacting with the World through Video](https://arxiv.org/abs/2610.31668) — `arxiv:2610.31668` ｜ frontier 57.4 ｜ 2026-10-26 ｜ ▲275
+- [RoboJudge: Multimodal Language Models as Judges for Embodied Video Generation](https://arxiv.org/abs/2610.27782) — `arxiv:2610.27782` ｜ frontier 57.4 ｜ 2026-10-26 ｜ ▲4
+- [Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reasoning Driving VLAs](https://arxiv.org/abs/2610.28184) — `arxiv:2610.28184` ｜ frontier 57.4 ｜ 2026-10-20
+- [OccWAM: Occupancy World-Action Models with Joint Scene-to-Ego Flow Matching](https://arxiv.org/abs/2610.17688) — `arxiv:2610.17688` ｜ frontier 57.4 ｜ 2026-10-13
 
 <!-- aurora:end -->

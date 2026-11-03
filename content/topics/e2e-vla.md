@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 476 篇 ｜ 前沿分中位 26.7 ｜ 最高 84.4
+共 506 篇 ｜ 前沿分中位 25.9 ｜ 最高 90.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function](https://arxiv.org/abs/2610.40002) — `arxiv:2610.40002` ｜ frontier 84.4 ｜ 2026-10-29
-- [Assuring Learning-Enabled Cyber-Physical Systems with Foundation Models: A Neuro-Symbolic Agenda for Testing, Verification, and Runtime Assurance](https://arxiv.org/abs/2610.39547) — `arxiv:2610.39547` ｜ frontier 74.8 ｜ 2026-10-29
-- [DriveUniTok: A Unified Multimodal Tokenizer for Driving World-Action Models](https://arxiv.org/abs/2610.35044) — `arxiv:2610.35044` ｜ frontier 74.1 ｜ 2026-10-26
-- [OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation](https://arxiv.org/abs/2610.39287) — `arxiv:2610.39287` ｜ frontier 72.8 ｜ 2026-10-30 ｜ ▲1
-- [Model-Aware Generation of Safety-Critical Scenes for Robust End-to-End Driving via Distilled Planner Surrogates](https://arxiv.org/abs/2610.35448) — `arxiv:2610.35448` ｜ frontier 70.3 ｜ 2026-10-26
-- [Closed-Loop Aware Planning via Imitation-Free Speed Scoring for End-to-End Autonomous Driving](https://arxiv.org/abs/2610.36079) — `arxiv:2610.36079` ｜ frontier 70.2 ｜ 2026-10-26
-- [Sensorimotor Alignment: A Platonic Proxy for Embodied Policy Success](https://arxiv.org/abs/2610.31670) — `arxiv:2610.31670` ｜ frontier 69.7 ｜ 2026-10-29 ｜ ▲21
-- [Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement](https://arxiv.org/abs/2610.40191) — `arxiv:2610.40191` ｜ frontier 65.8 ｜ 2026-10-29
-- [L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory](https://arxiv.org/abs/2610.40614) — `arxiv:2610.40614` ｜ frontier 64.5 ｜ 2026-10-30 ｜ ▲26
-- [Making Self-Driving Laboratories Auditable:A Unified Framework for Hybrid Actions,Measurements, and Safe Execution](https://arxiv.org/abs/2610.36761) — `arxiv:2610.36761` ｜ frontier 63.1 ｜ 2026-10-27
-- [HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model](https://arxiv.org/abs/2610.40373) — `arxiv:2610.40373` ｜ frontier 62.8 ｜ 2026-10-29
-- [RoboSeed: Multidimensional Evaluation of Vision-Language-Action and World-Action Models: Capability, Resource Affordability, and Research Evidence](https://arxiv.org/abs/2610.40026) — `arxiv:2610.40026` ｜ frontier 62.4 ｜ 2026-10-29
-- [From Reasoning to Action: Consequence-Grounded Alignment for Vision-Language-Action Models](https://arxiv.org/abs/2610.39543) — `arxiv:2610.39543` ｜ frontier 61.5 ｜ 2026-10-29
-- [Predict the Reward, Not the World: World Reward Models for ML Agents](https://arxiv.org/abs/2610.38439) — `arxiv:2610.38439` ｜ frontier 61.4 ｜ 2026-10-28
-- [Adapt for Planning, Not just Prediction: Optimistic Test-Time World Model Adaptation](https://arxiv.org/abs/2610.35636) — `arxiv:2610.35636` ｜ frontier 61.2 ｜ 2026-10-26
-- [SO-101 Bench: Accessible Spatial Manipulation](https://arxiv.org/abs/2610.36420) — `arxiv:2610.36420` ｜ frontier 60.5 ｜ 2026-10-30 ｜ ▲5
-- [PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations](https://arxiv.org/abs/2610.37381) — `arxiv:2610.37381` ｜ frontier 60.3 ｜ 2026-10-27
-- [PCLA-Bridge: A Framework for Cross-Domain Deployment of CARLA Agents](https://arxiv.org/abs/2610.28696) — `arxiv:2610.28696` ｜ frontier 60.0 ｜ 2026-10-20
-- [Dream to Assist: Intent-Conditioned World Models for Shared Vehicle Control](https://arxiv.org/abs/2610.34650) — `arxiv:2610.34650` ｜ frontier 59.3 ｜ 2026-10-26
-- [TerraTransfer++: Demonstration-Free End-to-End Planner](https://arxiv.org/abs/2610.30319) — `arxiv:2610.30319` ｜ frontier 57.7 ｜ 2026-10-21
-- [HuGe: Scaling Humanoid Generalist Vision-Language-Action Models with Egocentric Experience](https://arxiv.org/abs/2610.34186) — `arxiv:2610.34186` ｜ frontier 57.3 ｜ 2026-10-29 ｜ ▲2
-- [DiscoDemo: Discovering Efficient and Diverse Robot Demonstrations for Imitation Learning](https://arxiv.org/abs/2610.32093) — `arxiv:2610.32093` ｜ frontier 57.3 ｜ 2026-10-26 ｜ ▲17
-- [Power-of-Two Leaky Integrate-and-Fire Neurons for Event-Driven Vision-Language-Action Inference](https://arxiv.org/abs/2610.33658) — `arxiv:2610.33658` ｜ frontier 56.8 ｜ 2026-10-24
-- [Road Infrastructure Perception for Autonomous Driving: Taxonomy, Representations, Tasks, and Challenges](https://arxiv.org/abs/2610.33758) — `arxiv:2610.33758` ｜ frontier 56.3 ｜ 2026-10-24
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 90.1 ｜ 2026-11-01
+- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 87.4 ｜ 2026-11-02
+- [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) — `arxiv:2610.40947` ｜ frontier 76.9 ｜ 2026-10-29
+- [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) — `arxiv:2610.40935` ｜ frontier 72.5 ｜ 2026-10-29
+- [How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function](https://arxiv.org/abs/2610.40002) — `arxiv:2610.40002` ｜ frontier 71.7 ｜ 2026-10-29
+- [GatedVLA with Camera-Based Emergency Braking: AlpaSim E2E Closed Loop Challenge Technical Report](https://arxiv.org/abs/2611.01663) — `arxiv:2611.01663` ｜ frontier 70.6 ｜ 2026-11-01
+- [PlanContext: Benchmarking In-Context Driving Decision-Making](https://arxiv.org/abs/2611.03067) — `arxiv:2611.03067` ｜ frontier 70.4 ｜ 2026-11-02
+- [Scaling Action-Free Video Latent Prediction for Transferable Representations in End-to-End Autonomous Driving](https://arxiv.org/abs/2611.02853) — `arxiv:2611.02853` ｜ frontier 70.0 ｜ 2026-11-02
+- [DriftingPlanner: Drifting Generative Models for One-Step Trajectory Planning in End-to-End Autonomous Driving](https://arxiv.org/abs/2611.01283) — `arxiv:2611.01283` ｜ frontier 69.2 ｜ 2026-10-31
+- [STEER: Route-Aware Adaptive Reasoning for Autonomous Driving](https://arxiv.org/abs/2611.00718) — `arxiv:2611.00718` ｜ frontier 67.4 ｜ 2026-10-31
+- [Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement](https://arxiv.org/abs/2610.40191) — `arxiv:2610.40191` ｜ frontier 67.1 ｜ 2026-11-03 ｜ ▲58
+- [X-World 1.6: Building Controllable Virtual Cities with World Models](https://arxiv.org/abs/2611.00596) — `arxiv:2611.00596` ｜ frontier 66.9 ｜ 2026-10-31
+- [Xiaomi Auto World Model 2.0: Causal World Models for Real-World Driving and Embodied Intelligence](https://arxiv.org/abs/2611.01677) — `arxiv:2611.01677` ｜ frontier 66.3 ｜ 2026-11-01
+- [ObjectGuidedMap: An Object-Aware Model for Robust Bird's Eye View Map Prediction in High-Occlusion Scenarios](https://arxiv.org/abs/2610.41834) — `arxiv:2610.41834` ｜ frontier 66.0 ｜ 2026-10-30
+- [WorkIng: A Real-World and Synthetic Highway Work-Zone Benchmark Dataset for Autonomous Navigation](https://arxiv.org/abs/2610.41772) — `arxiv:2610.41772` ｜ frontier 65.9 ｜ 2026-10-30
+- [Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation](https://arxiv.org/abs/2611.02807) — `arxiv:2611.02807` ｜ frontier 64.9 ｜ 2026-11-02
+- [Vision-Language Models Are Joint Denoisers in Robotic Action Generation](https://arxiv.org/abs/2611.01215) — `arxiv:2611.01215` ｜ frontier 64.9 ｜ 2026-10-31
+- [Fast-Slow Evolutionary Occupancy Prediction via Controlled Dynamics](https://arxiv.org/abs/2611.02499) — `arxiv:2611.02499` ｜ frontier 64.8 ｜ 2026-11-02
+- [DriveUniTok: A Unified Multimodal Tokenizer for Driving World-Action Models](https://arxiv.org/abs/2610.35044) — `arxiv:2610.35044` ｜ frontier 63.9 ｜ 2026-10-26
+- [Assuring Learning-Enabled Cyber-Physical Systems with Foundation Models: A Neuro-Symbolic Agenda for Testing, Verification, and Runtime Assurance](https://arxiv.org/abs/2610.39547) — `arxiv:2610.39547` ｜ frontier 62.3 ｜ 2026-10-29
+- [Beyond Policy Patches: Distilling RL Specialists into Vision-Language-Action Policies](https://arxiv.org/abs/2611.02777) — `arxiv:2611.02777` ｜ frontier 61.6 ｜ 2026-11-02
+- [An intelligent satellite must do nothing well](https://arxiv.org/abs/2611.02922) — `arxiv:2611.02922` ｜ frontier 60.7 ｜ 2026-11-02
+- [Right Ranking, Wrong Scale: Reproducing the Robotic World Model's Dynamics Model and Testing the Uncertainty of Its Follow-up](https://arxiv.org/abs/2611.02699) — `arxiv:2611.02699` ｜ frontier 60.3 ｜ 2026-11-02
+- [Model-Aware Generation of Safety-Critical Scenes for Robust End-to-End Driving via Distilled Planner Surrogates](https://arxiv.org/abs/2610.35448) — `arxiv:2610.35448` ｜ frontier 60.0 ｜ 2026-10-26
 
 <!-- aurora:end -->

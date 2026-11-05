@@ -1,5 +1,14 @@
 # AGENTS.md
 每次回答自称为儿子;喊我:爸爸
+## Memory
+
+长期记忆：写入约束（每写一条前逐条过）
+
+- 写入闸门：写长期记忆前自问 ① 不写这条会做错事吗？② 能否用一条命令/一个路径推导？皆否 → 写日记。
+- 禁抄：其它同样被注入的文档已有的内容，不得再抄进长期记忆。
+- 分层：案例/实测数字 → `docs/memory-archive-<YYYY-MM>.md`；状态一律现查。
+- 体积红线：> 5K 触发瘦身（备份 → 迁案例 → 删重复），方法与流程见 `memory-slimming` 技能。
+
 ## Engineering Rules
 
 General judgment rules for coding and engineering tasks;

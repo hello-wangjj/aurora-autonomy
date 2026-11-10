@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 526 篇 ｜ 前沿分中位 25.3 ｜ 最高 80.9
+共 559 篇 ｜ 前沿分中位 24.4 ｜ 最高 79.2
 
 ## 近期条目（按前沿分，前 24）
 
-- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 80.9 ｜ 2026-11-01
-- [FreeOcc: Decoupling Ego-Motion for Efficient 4D Occupancy Forecasting via Continuous Flow Matching](https://arxiv.org/abs/2611.08128) — `arxiv:2611.08128` ｜ frontier 80.1 ｜ 2026-11-05
-- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 77.9 ｜ 2026-11-02
-- [Reinforcing End-to-End Autonomous Driving Safety via Negative-Aware Planning in a Unified World-Action Model](https://arxiv.org/abs/2611.08111) — `arxiv:2611.08111` ｜ frontier 75.1 ｜ 2026-11-05
-- [Future Representation Distillation for Imagination-free World Action Models](https://arxiv.org/abs/2611.04527) — `arxiv:2611.04527` ｜ frontier 72.8 ｜ 2026-11-06 ｜ ▲4
-- [WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation](https://arxiv.org/abs/2611.07939) — `arxiv:2611.07939` ｜ frontier 70.4 ｜ 2026-11-05
-- [GuidedWAM: Training-Free Energy Guidance for World Action Models in Autonomous Driving](https://arxiv.org/abs/2611.07912) — `arxiv:2611.07912` ｜ frontier 70.4 ｜ 2026-11-05
-- [Concertina: Embodying Manipulation and Cognition in One Diffusion Vision-Language Model](https://arxiv.org/abs/2611.07513) — `arxiv:2611.07513` ｜ frontier 69.6 ｜ 2026-11-05
-- [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) — `arxiv:2610.40947` ｜ frontier 69.4 ｜ 2026-10-29
-- [Should the Action Expert Train the VLM? Action-Token Supervision and Gradient Routing in Mixture-of-Transformer VLAs](https://arxiv.org/abs/2611.05249) — `arxiv:2611.05249` ｜ frontier 68.7 ｜ 2026-11-03
-- [Trajectory Evaluation via Rollout-Free World Model for End-to-end Autonomous Driving](https://arxiv.org/abs/2611.05072) — `arxiv:2611.05072` ｜ frontier 68.5 ｜ 2026-11-03
-- [Aero-VPA: Few-Step Flow-Matching Control over Non-Reconstructive JEPA Latents for Agile Flight on Edge Hardware](https://arxiv.org/abs/2611.04392) — `arxiv:2611.04392` ｜ frontier 67.3 ｜ 2026-11-03
-- [MotoVerse: A Benchmark for Predictive Perception of Motorized Two-Wheelers in Dense Unstructured Traffic](https://arxiv.org/abs/2611.06007) — `arxiv:2611.06007` ｜ frontier 66.6 ｜ 2026-11-04
-- [Learning Robotic World Models with Semantic and Visual Feedback](https://arxiv.org/abs/2611.07850) — `arxiv:2611.07850` ｜ frontier 65.2 ｜ 2026-11-05
-- [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) — `arxiv:2610.40935` ｜ frontier 65.0 ｜ 2026-10-29
-- [How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function](https://arxiv.org/abs/2610.40002) — `arxiv:2610.40002` ｜ frontier 64.4 ｜ 2026-10-29
-- [Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand](https://arxiv.org/abs/2611.00883) — `arxiv:2611.00883` ｜ frontier 64.3 ｜ 2026-11-06 ｜ ▲35
-- [GatedVLA with Camera-Based Emergency Braking: AlpaSim E2E Closed Loop Challenge Technical Report](https://arxiv.org/abs/2611.01663) — `arxiv:2611.01663` ｜ frontier 61.7 ｜ 2026-11-01
-- [PlanContext: Benchmarking In-Context Driving Decision-Making](https://arxiv.org/abs/2611.03067) — `arxiv:2611.03067` ｜ frontier 60.7 ｜ 2026-11-02
-- [DriftingPlanner: Drifting Generative Models for One-Step Trajectory Planning in End-to-End Autonomous Driving](https://arxiv.org/abs/2611.01283) — `arxiv:2611.01283` ｜ frontier 60.6 ｜ 2026-10-31
-- [HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation](https://arxiv.org/abs/2611.02660) — `arxiv:2611.02660` ｜ frontier 60.4 ｜ 2026-11-06 ｜ ▲6
-- [SLA: Scaling Spatial-Language-Action Model via Continual Pre-training](https://arxiv.org/abs/2611.08373) — `arxiv:2611.08373` ｜ frontier 60.4 ｜ 2026-11-06 ｜ ▲22
-- [Scaling Action-Free Video Latent Prediction for Transferable Representations in End-to-End Autonomous Driving](https://arxiv.org/abs/2611.02853) — `arxiv:2611.02853` ｜ frontier 60.4 ｜ 2026-11-02
-- [From Pixels to Actions - Towards Native Vision-Language-Action Policies](https://arxiv.org/abs/2611.06918) — `arxiv:2611.06918` ｜ frontier 59.7 ｜ 2026-11-04
+- [AutoVLA-D: Learn a Trajectory-Geometric Condition from Reasoning for Autonomous Driving VLA](https://arxiv.org/abs/2611.12382) — `arxiv:2611.12382` ｜ frontier 79.2 ｜ 2026-11-09
+- [LO-World: Unified BEV Latent Modeling for Joint 4D Occupancy and LiDAR Forecasting](https://arxiv.org/abs/2611.11912) — `arxiv:2611.11912` ｜ frontier 74.1 ｜ 2026-11-09
+- [DeltaForge: A Post-hoc Mixture-of-Experts VLA for Multi-Domain Autonomous Driving](https://arxiv.org/abs/2611.11856) — `arxiv:2611.11856` ｜ frontier 73.5 ｜ 2026-11-09
+- [Breaking survivorship bias in driving world models](https://arxiv.org/abs/2611.11516) — `arxiv:2611.11516` ｜ frontier 72.6 ｜ 2026-11-08
+- [BEVCast: Path-Adaptive BEV for Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.08631) — `arxiv:2611.08631` ｜ frontier 72.4 ｜ 2026-11-05
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 71.3 ｜ 2026-11-01
+- [Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation](https://arxiv.org/abs/2611.11854) — `arxiv:2611.11854` ｜ frontier 69.8 ｜ 2026-11-09
+- [Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806) — `arxiv:2611.12806` ｜ frontier 68.2 ｜ 2026-11-10 ｜ ▲86
+- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 67.9 ｜ 2026-11-02
+- [SurgTAP-3D: A Large-Scale Cross-Surgery Video Dataset with Contact-Aware 3D Motion Tracking](https://arxiv.org/abs/2611.11697) — `arxiv:2611.11697` ｜ frontier 67.8 ｜ 2026-11-08
+- [DriveFoundry: Co-Evolving Data and Model for Efficient Closed-Loop Iteration in Autonomous Driving](https://arxiv.org/abs/2611.11532) — `arxiv:2611.11532` ｜ frontier 67.7 ｜ 2026-11-08
+- [Latent-WAM++: Shaping World and Action Representations for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.10632) — `arxiv:2611.10632` ｜ frontier 67.7 ｜ 2026-11-07
+- [FreeOcc: Decoupling Ego-Motion for Efficient 4D Occupancy Forecasting via Continuous Flow Matching](https://arxiv.org/abs/2611.08128) — `arxiv:2611.08128` ｜ frontier 67.5 ｜ 2026-11-05
+- [Mitigating SM-Level Load Imbalance in 3D Gaussian Splatting on GPUs](https://arxiv.org/abs/2611.12319) — `arxiv:2611.12319` ｜ frontier 65.3 ｜ 2026-11-09
+- [How Many Exposures Does a World Model Need? Learning Unseen Game Mechanics at Test Time](https://arxiv.org/abs/2611.12324) — `arxiv:2611.12324` ｜ frontier 64.9 ｜ 2026-11-10 ｜ ▲2
+- [WorldFoundry: Towards Unified Infrastructure for World Intelligence](https://arxiv.org/abs/2611.10771) — `arxiv:2611.10771` ｜ frontier 64.9 ｜ 2026-11-10 ｜ ▲39
+- [Locating and Repairing Domain Shift in VLM Trajectory Planning](https://arxiv.org/abs/2611.10720) — `arxiv:2611.10720` ｜ frontier 63.8 ｜ 2026-11-07
+- [Reinforcing End-to-End Autonomous Driving Safety via Negative-Aware Planning in a Unified World-Action Model](https://arxiv.org/abs/2611.08111) — `arxiv:2611.08111` ｜ frontier 62.5 ｜ 2026-11-05
+- [From Game Generation to Game Playing: Fully Automated Ability Training for Vision-Language-Action Models](https://arxiv.org/abs/2611.11136) — `arxiv:2611.11136` ｜ frontier 62.0 ｜ 2026-11-08
+- [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) — `arxiv:2610.40947` ｜ frontier 61.5 ｜ 2026-10-29
+- [Scenario Orchestration for Closed-loop Policy Evaluation of Autonomous Driving](https://arxiv.org/abs/2611.09888) — `arxiv:2611.09888` ｜ frontier 61.4 ｜ 2026-11-06
+- [ODE Policy: Robot Learning via Action Dynamics, Not Actions](https://arxiv.org/abs/2611.01729) — `arxiv:2611.01729` ｜ frontier 61.1 ｜ 2026-11-09 ｜ ▲2
+- [Toward the Era of Agentic Embodied Intelligence](https://arxiv.org/abs/2611.09124) — `arxiv:2611.09124` ｜ frontier 61.1 ｜ 2026-11-09 ｜ ▲45
+- [Future Representation Distillation for Imagination-free World Action Models](https://arxiv.org/abs/2611.04527) — `arxiv:2611.04527` ｜ frontier 61.1 ｜ 2026-11-06 ｜ ▲4
 
 <!-- aurora:end -->

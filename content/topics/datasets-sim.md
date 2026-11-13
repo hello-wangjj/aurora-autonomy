@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 512 篇 ｜ 前沿分中位 26.0 ｜ 最高 79.5
+共 535 篇 ｜ 前沿分中位 25.9 ｜ 最高 85.8
 
 ## 近期条目（按前沿分，前 24）
 
-- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 79.5 ｜ 2026-11-08
-- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 79.3 ｜ 2026-11-06
-- [AutoVLA-D: Learn a Trajectory-Geometric Condition from Reasoning for Autonomous Driving VLA](https://arxiv.org/abs/2611.12382) — `arxiv:2611.12382` ｜ frontier 79.2 ｜ 2026-11-09
-- [DeltaForge: A Post-hoc Mixture-of-Experts VLA for Multi-Domain Autonomous Driving](https://arxiv.org/abs/2611.11856) — `arxiv:2611.11856` ｜ frontier 73.5 ｜ 2026-11-09
-- [AmodalBox: Automated 3D Bounding Box Annotation under Partial Visibility](https://arxiv.org/abs/2611.10821) — `arxiv:2611.10821` ｜ frontier 73.5 ｜ 2026-11-07
-- [Breaking survivorship bias in driving world models](https://arxiv.org/abs/2611.11516) — `arxiv:2611.11516` ｜ frontier 72.6 ｜ 2026-11-08
-- [BEVCast: Path-Adaptive BEV for Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.08631) — `arxiv:2611.08631` ｜ frontier 72.4 ｜ 2026-11-05
-- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 71.3 ｜ 2026-11-01
-- [Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation](https://arxiv.org/abs/2611.11854) — `arxiv:2611.11854` ｜ frontier 69.8 ｜ 2026-11-09
-- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 67.9 ｜ 2026-11-02
-- [DriveFoundry: Co-Evolving Data and Model for Efficient Closed-Loop Iteration in Autonomous Driving](https://arxiv.org/abs/2611.11532) — `arxiv:2611.11532` ｜ frontier 67.7 ｜ 2026-11-08
-- [Latent-WAM++: Shaping World and Action Representations for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.10632) — `arxiv:2611.10632` ｜ frontier 67.7 ｜ 2026-11-07
-- [FreeOcc: Decoupling Ego-Motion for Efficient 4D Occupancy Forecasting via Continuous Flow Matching](https://arxiv.org/abs/2611.08128) — `arxiv:2611.08128` ｜ frontier 67.5 ｜ 2026-11-05
-- [IGSW: Multi-Weather Urban Scene Reconstruction with Intrinsic-Decoupled Gaussian Splatting](https://arxiv.org/abs/2611.04374) — `arxiv:2611.04374` ｜ frontier 65.3 ｜ 2026-11-03
-- [How Many Exposures Does a World Model Need? Learning Unseen Game Mechanics at Test Time](https://arxiv.org/abs/2611.12324) — `arxiv:2611.12324` ｜ frontier 64.9 ｜ 2026-11-10 ｜ ▲2
-- [WorldFoundry: Towards Unified Infrastructure for World Intelligence](https://arxiv.org/abs/2611.10771) — `arxiv:2611.10771` ｜ frontier 64.9 ｜ 2026-11-10 ｜ ▲39
-- [Locating and Repairing Domain Shift in VLM Trajectory Planning](https://arxiv.org/abs/2611.10720) — `arxiv:2611.10720` ｜ frontier 63.8 ｜ 2026-11-07
-- [MoT3DVG: A Benchmark for Outdoor 3D Visual Grounding with Motion-Aware Descriptions and Temporal Cues](https://arxiv.org/abs/2611.11334) — `arxiv:2611.11334` ｜ frontier 62.5 ｜ 2026-11-08
-- [Reinforcing End-to-End Autonomous Driving Safety via Negative-Aware Planning in a Unified World-Action Model](https://arxiv.org/abs/2611.08111) — `arxiv:2611.08111` ｜ frontier 62.5 ｜ 2026-11-05
-- [Scenario-aware Adaptive Neuromorphic Intelligence for multimodal sensor fusion](https://arxiv.org/abs/2611.07830) — `arxiv:2611.07830` ｜ frontier 62.1 ｜ 2026-11-05
-- [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) — `arxiv:2610.40947` ｜ frontier 61.5 ｜ 2026-10-29
-- [Scenario Orchestration for Closed-loop Policy Evaluation of Autonomous Driving](https://arxiv.org/abs/2611.09888) — `arxiv:2611.09888` ｜ frontier 61.4 ｜ 2026-11-06
-- [Video2Asset: Online Construction of Persistent 3D Street-Scene Assets](https://arxiv.org/abs/2611.09661) — `arxiv:2611.09661` ｜ frontier 61.1 ｜ 2026-11-06
-- [Future Representation Distillation for Imagination-free World Action Models](https://arxiv.org/abs/2611.04527) — `arxiv:2611.04527` ｜ frontier 61.1 ｜ 2026-11-06 ｜ ▲4
+- [BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model](https://arxiv.org/abs/2611.14815) — `arxiv:2611.14815` ｜ frontier 85.8 ｜ 2026-11-13 ｜ ▲39
+- [CARE-Drive: Coupled Alternating Refinement for Ego-trajectories](https://arxiv.org/abs/2611.15360) — `arxiv:2611.15360` ｜ frontier 84.3 ｜ 2026-11-11
+- [ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.16579) — `arxiv:2611.16579` ｜ frontier 78.8 ｜ 2026-11-12
+- [Route-Time Conflict Maps for Cooperative End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13494) — `arxiv:2611.13494` ｜ frontier 76.2 ｜ 2026-11-10
+- [From Foundation VLM to Versatile Driving VLM: A Triplet Incremental Training Approach](https://arxiv.org/abs/2611.16727) — `arxiv:2611.16727` ｜ frontier 74.8 ｜ 2026-11-12
+- [FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching](https://arxiv.org/abs/2611.15488) — `arxiv:2611.15488` ｜ frontier 72.1 ｜ 2026-11-11
+- [Driving World Models Move the Camera, Not the Scene](https://arxiv.org/abs/2611.15260) — `arxiv:2611.15260` ｜ frontier 71.5 ｜ 2026-11-11
+- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 71.2 ｜ 2026-11-06
+- [Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model](https://arxiv.org/abs/2611.15238) — `arxiv:2611.15238` ｜ frontier 70.9 ｜ 2026-11-11
+- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 70.7 ｜ 2026-11-08
+- [AutoVLA-D: Learn a Trajectory-Geometric Condition from Reasoning for Autonomous Driving VLA](https://arxiv.org/abs/2611.12382) — `arxiv:2611.12382` ｜ frontier 69.5 ｜ 2026-11-09
+- [ForeseeDrive: Future-Token Conditioning for Anticipatory Generative Driving](https://arxiv.org/abs/2611.14286) — `arxiv:2611.14286` ｜ frontier 68.6 ｜ 2026-11-10
+- [RiSE-Drive: Risk-Sensitive Long-Horizon Candidate Evaluation for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13790) — `arxiv:2611.13790` ｜ frontier 67.6 ｜ 2026-11-10
+- [CGOcc: Learning Cross-Gaussian Dependencies for 3D Semantic Occupancy Prediction](https://arxiv.org/abs/2611.15692) — `arxiv:2611.15692` ｜ frontier 67.5 ｜ 2026-11-11
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 65.7 ｜ 2026-11-01
+- [The Posterior-Prior Epistemic Gap: When World Model Imagination Fails to Carry Task-Relevant Signals](https://arxiv.org/abs/2611.14955) — `arxiv:2611.14955` ｜ frontier 65.6 ｜ 2026-11-11
+- [AmodalBox: Automated 3D Bounding Box Annotation under Partial Visibility](https://arxiv.org/abs/2611.10821) — `arxiv:2611.10821` ｜ frontier 65.0 ｜ 2026-11-07
+- [BEVCast: Path-Adaptive BEV for Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.08631) — `arxiv:2611.08631` ｜ frontier 64.9 ｜ 2026-11-05
+- [OnlyAct: Extracting Action Representations from Foundation Models for World Models](https://arxiv.org/abs/2611.14420) — `arxiv:2611.14420` ｜ frontier 64.4 ｜ 2026-11-10
+- [DeltaForge: A Post-hoc Mixture-of-Experts VLA for Multi-Domain Autonomous Driving](https://arxiv.org/abs/2611.11856) — `arxiv:2611.11856` ｜ frontier 64.1 ｜ 2026-11-09
+- [Breaking survivorship bias in driving world models](https://arxiv.org/abs/2611.11516) — `arxiv:2611.11516` ｜ frontier 63.5 ｜ 2026-11-08
+- [AFTER: A World Model with Adaptive Fast--Slow Timescales for Error-Driven Retention](https://arxiv.org/abs/2611.15215) — `arxiv:2611.15215` ｜ frontier 62.1 ｜ 2026-11-11
+- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 62.1 ｜ 2026-11-02
+- [Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects](https://arxiv.org/abs/2611.16742) — `arxiv:2611.16742` ｜ frontier 61.7 ｜ 2026-11-12
 
 <!-- aurora:end -->

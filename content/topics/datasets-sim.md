@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 535 篇 ｜ 前沿分中位 25.9 ｜ 最高 85.8
+共 561 篇 ｜ 前沿分中位 25.3 ｜ 最高 81.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model](https://arxiv.org/abs/2611.14815) — `arxiv:2611.14815` ｜ frontier 85.8 ｜ 2026-11-13 ｜ ▲39
-- [CARE-Drive: Coupled Alternating Refinement for Ego-trajectories](https://arxiv.org/abs/2611.15360) — `arxiv:2611.15360` ｜ frontier 84.3 ｜ 2026-11-11
-- [ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.16579) — `arxiv:2611.16579` ｜ frontier 78.8 ｜ 2026-11-12
-- [Route-Time Conflict Maps for Cooperative End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13494) — `arxiv:2611.13494` ｜ frontier 76.2 ｜ 2026-11-10
-- [From Foundation VLM to Versatile Driving VLM: A Triplet Incremental Training Approach](https://arxiv.org/abs/2611.16727) — `arxiv:2611.16727` ｜ frontier 74.8 ｜ 2026-11-12
-- [FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching](https://arxiv.org/abs/2611.15488) — `arxiv:2611.15488` ｜ frontier 72.1 ｜ 2026-11-11
-- [Driving World Models Move the Camera, Not the Scene](https://arxiv.org/abs/2611.15260) — `arxiv:2611.15260` ｜ frontier 71.5 ｜ 2026-11-11
-- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 71.2 ｜ 2026-11-06
-- [Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model](https://arxiv.org/abs/2611.15238) — `arxiv:2611.15238` ｜ frontier 70.9 ｜ 2026-11-11
-- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 70.7 ｜ 2026-11-08
-- [AutoVLA-D: Learn a Trajectory-Geometric Condition from Reasoning for Autonomous Driving VLA](https://arxiv.org/abs/2611.12382) — `arxiv:2611.12382` ｜ frontier 69.5 ｜ 2026-11-09
-- [ForeseeDrive: Future-Token Conditioning for Anticipatory Generative Driving](https://arxiv.org/abs/2611.14286) — `arxiv:2611.14286` ｜ frontier 68.6 ｜ 2026-11-10
-- [RiSE-Drive: Risk-Sensitive Long-Horizon Candidate Evaluation for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13790) — `arxiv:2611.13790` ｜ frontier 67.6 ｜ 2026-11-10
-- [CGOcc: Learning Cross-Gaussian Dependencies for 3D Semantic Occupancy Prediction](https://arxiv.org/abs/2611.15692) — `arxiv:2611.15692` ｜ frontier 67.5 ｜ 2026-11-11
-- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 65.7 ｜ 2026-11-01
-- [The Posterior-Prior Epistemic Gap: When World Model Imagination Fails to Carry Task-Relevant Signals](https://arxiv.org/abs/2611.14955) — `arxiv:2611.14955` ｜ frontier 65.6 ｜ 2026-11-11
-- [AmodalBox: Automated 3D Bounding Box Annotation under Partial Visibility](https://arxiv.org/abs/2611.10821) — `arxiv:2611.10821` ｜ frontier 65.0 ｜ 2026-11-07
-- [BEVCast: Path-Adaptive BEV for Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.08631) — `arxiv:2611.08631` ｜ frontier 64.9 ｜ 2026-11-05
-- [OnlyAct: Extracting Action Representations from Foundation Models for World Models](https://arxiv.org/abs/2611.14420) — `arxiv:2611.14420` ｜ frontier 64.4 ｜ 2026-11-10
-- [DeltaForge: A Post-hoc Mixture-of-Experts VLA for Multi-Domain Autonomous Driving](https://arxiv.org/abs/2611.11856) — `arxiv:2611.11856` ｜ frontier 64.1 ｜ 2026-11-09
-- [Breaking survivorship bias in driving world models](https://arxiv.org/abs/2611.11516) — `arxiv:2611.11516` ｜ frontier 63.5 ｜ 2026-11-08
-- [AFTER: A World Model with Adaptive Fast--Slow Timescales for Error-Driven Retention](https://arxiv.org/abs/2611.15215) — `arxiv:2611.15215` ｜ frontier 62.1 ｜ 2026-11-11
-- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 62.1 ｜ 2026-11-02
-- [Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects](https://arxiv.org/abs/2611.16742) — `arxiv:2611.16742` ｜ frontier 61.7 ｜ 2026-11-12
+- [SAFER: Navigating the Exploration-Exploitation Dilemma in World-Model-Based Planning for Autonomous Driving](https://arxiv.org/abs/2611.20107) — `arxiv:2611.20107` ｜ frontier 81.1 ｜ 2026-11-15
+- [IGRecon4D: Dynamic-Object-Aware Feed-Forward Reconstruction of Driving Scenes](https://arxiv.org/abs/2611.21126) — `arxiv:2611.21126` ｜ frontier 75.5 ｜ 2026-11-16
+- [Competent Autonomous Driving Through Fine Tuning Vision Language Action Models with Symbolic Traffic Rules](https://arxiv.org/abs/2611.20648) — `arxiv:2611.20648` ｜ frontier 73.8 ｜ 2026-11-16
+- [CARE-Drive: Coupled Alternating Refinement for Ego-trajectories](https://arxiv.org/abs/2611.15360) — `arxiv:2611.15360` ｜ frontier 72.5 ｜ 2026-11-11
+- [GHySSeg: Real-Time Geometric Ground and Road Segmentation for Hybrid Solid-State LiDAR](https://arxiv.org/abs/2611.21507) — `arxiv:2611.21507` ｜ frontier 71.7 ｜ 2026-11-16
+- [ReactBench-AD: Do Driving VLAs and World-Action Models React to Imminent Hazards in Their Path?](https://arxiv.org/abs/2611.20011) — `arxiv:2611.20011` ｜ frontier 71.3 ｜ 2026-11-15
+- [Lao Siji: Adapting openpilot to Closed-Loop End-to-End Driving in Neural Reconstruction](https://arxiv.org/abs/2611.19922) — `arxiv:2611.19922` ｜ frontier 70.9 ｜ 2026-11-15
+- [STA: A Split Temporal Adversary Method for Evaluating Robustness of Multimodal RL-based Driving Policies](https://arxiv.org/abs/2611.20765) — `arxiv:2611.20765` ｜ frontier 69.7 ｜ 2026-11-16
+- [WTR-Drive: World-Task Decomposition with Structured Risk Supervision for End-to-End Driving](https://arxiv.org/abs/2611.20510) — `arxiv:2611.20510` ｜ frontier 69.0 ｜ 2026-11-16
+- [NF-VLA: A Normalizing-Flow Baseline for Vision-Language-Action Learning](https://arxiv.org/abs/2611.20314) — `arxiv:2611.20314` ｜ frontier 69.0 ｜ 2026-11-15
+- [BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model](https://arxiv.org/abs/2611.14815) — `arxiv:2611.14815` ｜ frontier 67.5 ｜ 2026-11-10 ｜ ▲39
+- [SuperGlance: Driving at a Glance with a Vision-Language Model](https://arxiv.org/abs/2611.19138) — `arxiv:2611.19138` ｜ frontier 66.8 ｜ 2026-11-14
+- [ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.16579) — `arxiv:2611.16579` ｜ frontier 66.2 ｜ 2026-11-12
+- [Reversal of dynamical backaction and cooling below the quantum backaction limit in Floquet-driven multimode optomechanical resonators](https://arxiv.org/abs/2611.21110) — `arxiv:2611.21110` ｜ frontier 66.1 ｜ 2026-11-16
+- [PanDWM: Panoramic 4D Driving World Models](https://arxiv.org/abs/2611.19857) — `arxiv:2611.19857` ｜ frontier 66.1 ｜ 2026-11-15
+- [Route-Time Conflict Maps for Cooperative End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13494) — `arxiv:2611.13494` ｜ frontier 65.5 ｜ 2026-11-10
+- [VoxSAOR: Semantic-Aware Occupancy Robustification via Aleatoric Uncertainty Modeling](https://arxiv.org/abs/2611.20507) — `arxiv:2611.20507` ｜ frontier 64.6 ｜ 2026-11-16
+- [Ego2Flow: Benchmarking the Traffic-System Impact of Autonomous Driving on Maps Distilled from Real-World Roads](https://arxiv.org/abs/2611.17720) — `arxiv:2611.17720` ｜ frontier 63.9 ｜ 2026-11-13
+- [EvoMem3D: Adaptive-Depth Temporal Representation Memory for Multi-Camera 3D Detection](https://arxiv.org/abs/2611.20241) — `arxiv:2611.20241` ｜ frontier 62.9 ｜ 2026-11-15
+- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 62.7 ｜ 2026-11-06
+- [Agentic-Teacher: An Agentic Data Engine for Failure-Driven VLA Post-Training](https://arxiv.org/abs/2611.17394) — `arxiv:2611.17394` ｜ frontier 62.5 ｜ 2026-11-12
+- [Real-Time Diffusion Relighting as a Neural Sensor: Closing the Low-Light Domain Gap for Robotic Perception](https://arxiv.org/abs/2611.17438) — `arxiv:2611.17438` ｜ frontier 62.3 ｜ 2026-11-12
+- [From Foundation VLM to Versatile Driving VLM: A Triplet Incremental Training Approach](https://arxiv.org/abs/2611.16727) — `arxiv:2611.16727` ｜ frontier 62.1 ｜ 2026-11-12
+- [D'BEAST: Logged Bad Experiences as Explanation for Autonomous Driving Agents](https://arxiv.org/abs/2611.20019) — `arxiv:2611.20019` ｜ frontier 62.0 ｜ 2026-11-15
 
 <!-- aurora:end -->

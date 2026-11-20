@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 294 篇 ｜ 前沿分中位 23.0 ｜ 最高 75.5
+共 309 篇 ｜ 前沿分中位 23.1 ｜ 最高 81.2
 
 ## 近期条目（按前沿分，前 24）
 
-- [IGRecon4D: Dynamic-Object-Aware Feed-Forward Reconstruction of Driving Scenes](https://arxiv.org/abs/2611.21126) — `arxiv:2611.21126` ｜ frontier 75.5 ｜ 2026-11-16
-- [GHySSeg: Real-Time Geometric Ground and Road Segmentation for Hybrid Solid-State LiDAR](https://arxiv.org/abs/2611.21507) — `arxiv:2611.21507` ｜ frontier 71.7 ｜ 2026-11-16
-- [BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model](https://arxiv.org/abs/2611.14815) — `arxiv:2611.14815` ｜ frontier 67.5 ｜ 2026-11-10 ｜ ▲39
-- [Reversal of dynamical backaction and cooling below the quantum backaction limit in Floquet-driven multimode optomechanical resonators](https://arxiv.org/abs/2611.21110) — `arxiv:2611.21110` ｜ frontier 66.1 ｜ 2026-11-16
-- [Route-Time Conflict Maps for Cooperative End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13494) — `arxiv:2611.13494` ｜ frontier 65.5 ｜ 2026-11-10
-- [VoxSAOR: Semantic-Aware Occupancy Robustification via Aleatoric Uncertainty Modeling](https://arxiv.org/abs/2611.20507) — `arxiv:2611.20507` ｜ frontier 64.6 ｜ 2026-11-16
-- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 62.7 ｜ 2026-11-06
-- [Basic introduction to Freidlin-Wentzell theory](https://arxiv.org/abs/2611.19916) — `arxiv:2611.19916` ｜ frontier 61.4 ｜ 2026-11-15
-- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 61.4 ｜ 2026-11-08
-- [AVD: A Multi-Sensor Teleoperated Wheelchair Platform with Safety-Aware Control](https://arxiv.org/abs/2611.20720) — `arxiv:2611.20720` ｜ frontier 60.9 ｜ 2026-11-16
-- [FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching](https://arxiv.org/abs/2611.15488) — `arxiv:2611.15488` ｜ frontier 60.3 ｜ 2026-11-11
-- [Driving World Models Move the Camera, Not the Scene](https://arxiv.org/abs/2611.15260) — `arxiv:2611.15260` ｜ frontier 59.9 ｜ 2026-11-11
-- [Adversarial Tracking: Attacks on Image Sensors for Object Tracking in Autonomous Vehicles](https://arxiv.org/abs/2611.17505) — `arxiv:2611.17505` ｜ frontier 59.3 ｜ 2026-11-12
-- [AcousticBEV: Acoustic BEV Object Localization for Intelligent Vehicles](https://arxiv.org/abs/2611.19381) — `arxiv:2611.19381` ｜ frontier 59.2 ｜ 2026-11-14
-- [ForeseeDrive: Future-Token Conditioning for Anticipatory Generative Driving](https://arxiv.org/abs/2611.14286) — `arxiv:2611.14286` ｜ frontier 57.5 ｜ 2026-11-10
-- [BEVCast: Path-Adaptive BEV for Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.08631) — `arxiv:2611.08631` ｜ frontier 57.0 ｜ 2026-11-05
-- [AmodalBox: Automated 3D Bounding Box Annotation under Partial Visibility](https://arxiv.org/abs/2611.10821) — `arxiv:2611.10821` ｜ frontier 56.0 ｜ 2026-11-07
-- [INTERACT: Learning Interaction-Aware World Dynamics from Driving Videos for Autonomous Driving](https://arxiv.org/abs/2611.02526) — `arxiv:2611.02526` ｜ frontier 56.0 ｜ 2026-11-02
-- [CGOcc: Learning Cross-Gaussian Dependencies for 3D Semantic Occupancy Prediction](https://arxiv.org/abs/2611.15692) — `arxiv:2611.15692` ｜ frontier 55.6 ｜ 2026-11-11
-- [LO-World: Unified BEV Latent Modeling for Joint 4D Occupancy and LiDAR Forecasting](https://arxiv.org/abs/2611.11912) — `arxiv:2611.11912` ｜ frontier 55.6 ｜ 2026-11-09 ｜ ▲1
-- [ERA: Error-Resistant Autonomous Object Navigation with Predicted Depth](https://arxiv.org/abs/2611.17730) — `arxiv:2611.17730` ｜ frontier 54.6 ｜ 2026-11-13
-- [DRaGAN: Dynamic Graph Attention Network for Multi-Radar Point Cloud Encoding in Automotive Radar Perception](https://arxiv.org/abs/2611.21162) — `arxiv:2611.21162` ｜ frontier 53.9 ｜ 2026-11-16
-- [OneSteer: Unlocking Steerable General Humanoid Motion Tracking via One-Step Diffusion Whole-Body Control](https://arxiv.org/abs/2610.41354) — `arxiv:2610.41354` ｜ frontier 53.1 ｜ 2026-11-16 ｜ ▲13
-- [FreeOcc: Decoupling Ego-Motion for Efficient 4D Occupancy Forecasting via Continuous Flow Matching](https://arxiv.org/abs/2611.08128) — `arxiv:2611.08128` ｜ frontier 52.3 ｜ 2026-11-05
+- [AutoE2E: Don't speak - Language free end-to-end autonomy A Real-Time Driving Model for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 81.2 ｜ 2026-11-17
+- [ShoWorld: Shape-Faithful Multi-Hypothesis Occupancy World Model](https://arxiv.org/abs/2611.24457) — `arxiv:2611.24457` ｜ frontier 76.4 ｜ 2026-11-18
+- [GridDriver: On-Board BEV-Based Language Planning and Reasoning](https://arxiv.org/abs/2611.21924) — `arxiv:2611.21924` ｜ frontier 75.5 ｜ 2026-11-16
+- [GeoPillars: A Large-Kernel Pillar Detector for Single-Sweep LiDAR Under Point Sparsity, and a Decomposition of Its Gain](https://arxiv.org/abs/2611.25787) — `arxiv:2611.25787` ｜ frontier 74.2 ｜ 2026-11-19
+- [Old-School Planners Drive (Sometimes) Better Than Learned Ones](https://arxiv.org/abs/2611.25138) — `arxiv:2611.25138` ｜ frontier 72.9 ｜ 2026-11-18
+- [Freeforward4d: Annotation-free feed-forward 4d reconstruction of driving scenes](https://arxiv.org/abs/2611.24007) — `arxiv:2611.24007` ｜ frontier 71.2 ｜ 2026-11-18
+- [IGRecon4D: Dynamic-Object-Aware Feed-Forward Reconstruction of Driving Scenes](https://arxiv.org/abs/2611.21126) — `arxiv:2611.21126` ｜ frontier 65.8 ｜ 2026-11-16
+- [QFT-Based Hybrid PointNet-Quantum Neural Networks for LiDAR Point-Cloud Classification](https://arxiv.org/abs/2611.25578) — `arxiv:2611.25578` ｜ frontier 65.0 ｜ 2026-11-19
+- [GaussianMamba: Geometric and Relational State Space Scanning of 3D Gaussian Primitives](https://arxiv.org/abs/2611.22742) — `arxiv:2611.22742` ｜ frontier 63.7 ｜ 2026-11-17
+- [Plan4D: Generative Plannable 4D Worlds](https://arxiv.org/abs/2611.26516) — `arxiv:2611.26516` ｜ frontier 63.4 ｜ 2026-11-19
+- [TrajWAM: Trajectory-Conditioned Future Learning for Vision-Language Driving](https://arxiv.org/abs/2611.24192) — `arxiv:2611.24192` ｜ frontier 62.2 ｜ 2026-11-18
+- [GHySSeg: Real-Time Geometric Ground and Road Segmentation for Hybrid Solid-State LiDAR](https://arxiv.org/abs/2611.21507) — `arxiv:2611.21507` ｜ frontier 61.9 ｜ 2026-11-16
+- [BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model](https://arxiv.org/abs/2611.14815) — `arxiv:2611.14815` ｜ frontier 61.0 ｜ 2026-11-10 ｜ ▲39
+- [Route-Time Conflict Maps for Cooperative End-to-End Autonomous Driving](https://arxiv.org/abs/2611.13494) — `arxiv:2611.13494` ｜ frontier 59.4 ｜ 2026-11-10
+- [Beyond the Camera: A Tri-Modal Driving World Model for Future RGB, Thermal, and LiDAR Forecasting in Adverse Weather](https://arxiv.org/abs/2611.22669) — `arxiv:2611.22669` ｜ frontier 59.2 ｜ 2026-11-17
+- [Look Only Where You Plan for Real-Time End-to-End Urban Driving](https://arxiv.org/abs/2611.10264) — `arxiv:2611.10264` ｜ frontier 57.8 ｜ 2026-11-06
+- [KeyMem: Temporal Occupancy Control for Robust Streaming VideoLLM Memory](https://arxiv.org/abs/2611.25649) — `arxiv:2611.25649` ｜ frontier 57.2 ｜ 2026-11-19
+- [Reversal of dynamical backaction and cooling below the quantum backaction limit in Floquet-driven multimode optomechanical resonators](https://arxiv.org/abs/2611.21110) — `arxiv:2611.21110` ｜ frontier 56.4 ｜ 2026-11-16
+- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 56.0 ｜ 2026-11-08
+- [VoxSAOR: Semantic-Aware Occupancy Robustification via Aleatoric Uncertainty Modeling](https://arxiv.org/abs/2611.20507) — `arxiv:2611.20507` ｜ frontier 55.3 ｜ 2026-11-16
+- [Decision Age: Information Freshness under Fusion Rules in Multi-Sensor Command and Control](https://arxiv.org/abs/2611.26512) — `arxiv:2611.26512` ｜ frontier 54.5 ｜ 2026-11-19
+- [FloCOS: Predicting Compact Forward Occupancy Sets of Surrounding Vehicles via Conditional Flow Matching](https://arxiv.org/abs/2611.15488) — `arxiv:2611.15488` ｜ frontier 53.5 ｜ 2026-11-11
+- [Driving World Models Move the Camera, Not the Scene](https://arxiv.org/abs/2611.15260) — `arxiv:2611.15260` ｜ frontier 53.1 ｜ 2026-11-11
+- [Basic introduction to Freidlin-Wentzell theory](https://arxiv.org/abs/2611.19916) — `arxiv:2611.19916` ｜ frontier 52.6 ｜ 2026-11-15
 
 <!-- aurora:end -->

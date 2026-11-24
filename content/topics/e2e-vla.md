@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 646 篇 ｜ 前沿分中位 23.3 ｜ 最高 83.8
+共 682 篇 ｜ 前沿分中位 22.9 ｜ 最高 78.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [SWIFT: Slow World, Instant Freshness, and Timely Action for Asynchronous Autonomous Driving](https://arxiv.org/abs/2611.23813) — `arxiv:2611.23813` ｜ frontier 83.8 ｜ 2026-11-18
-- [AutoE2E: Don't speak - Language free end-to-end autonomy A Real-Time Driving Model for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 81.2 ｜ 2026-11-17
-- [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](https://arxiv.org/abs/2611.22880) — `arxiv:2611.22880` ｜ frontier 77.1 ｜ 2026-11-17
-- [WEVO: World Model-Enabled VLA Optimization for Whole-Body Loco-Manipulation](https://arxiv.org/abs/2611.25251) — `arxiv:2611.25251` ｜ frontier 77.0 ｜ 2026-11-18
-- [Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444) — `arxiv:2611.26444` ｜ frontier 76.6 ｜ 2026-11-20 ｜ ▲40
-- [ShoWorld: Shape-Faithful Multi-Hypothesis Occupancy World Model](https://arxiv.org/abs/2611.24457) — `arxiv:2611.24457` ｜ frontier 76.4 ｜ 2026-11-18
-- [FIRE-Drive: Feasibility-Informed Risk Evaluation for End-to-End Diffusion Planning](https://arxiv.org/abs/2611.22297) — `arxiv:2611.22297` ｜ frontier 76.0 ｜ 2026-11-17
-- [PhyDEX: A Benchmark for Physical Reasoning in Vision-Language-Action Models via Dynamic Extrinsic Dexterity](https://arxiv.org/abs/2611.26565) — `arxiv:2611.26565` ｜ frontier 75.6 ｜ 2026-11-19
-- [GridDriver: On-Board BEV-Based Language Planning and Reasoning](https://arxiv.org/abs/2611.21924) — `arxiv:2611.21924` ｜ frontier 75.5 ｜ 2026-11-16
-- [FastRoverVLA: Fast Vision-Language-Action Execution for Off-Road Autonomous Driving](https://arxiv.org/abs/2611.26242) — `arxiv:2611.26242` ｜ frontier 75.1 ｜ 2026-11-19
-- [CausalDrive: Causal Decomposition for Data-Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.24080) — `arxiv:2611.24080` ｜ frontier 75.1 ｜ 2026-11-18
-- [TuringPAI: A Foundation for On-Device Physical AI](https://arxiv.org/abs/2611.25474) — `arxiv:2611.25474` ｜ frontier 74.1 ｜ 2026-11-19
-- [From Self-Play RL to Constrained Control: Distilling DiffMPC Students with DAgger](https://arxiv.org/abs/2611.25197) — `arxiv:2611.25197` ｜ frontier 73.1 ｜ 2026-11-18
-- [Old-School Planners Drive (Sometimes) Better Than Learned Ones](https://arxiv.org/abs/2611.25138) — `arxiv:2611.25138` ｜ frontier 72.9 ｜ 2026-11-18
-- [SAFER: Navigating the Exploration-Exploitation Dilemma in World-Model-Based Planning for Autonomous Driving](https://arxiv.org/abs/2611.20107) — `arxiv:2611.20107` ｜ frontier 72.0 ｜ 2026-11-15
-- [DRIFT: Detachable Reasoning for Runtime-Flexible and Efficient End-to-End Driving](https://arxiv.org/abs/2611.24719) — `arxiv:2611.24719` ｜ frontier 71.8 ｜ 2026-11-18
-- [Hardware Acceleration of Vision-Language-Action Models with Weight Precision Rising over the Flow Steps](https://arxiv.org/abs/2611.24234) — `arxiv:2611.24234` ｜ frontier 71.6 ｜ 2026-11-18
-- [Improving While Deployed: Learning Proactive End-to-End Driving from Imperfect Human Takeover Data](https://arxiv.org/abs/2611.23719) — `arxiv:2611.23719` ｜ frontier 69.8 ｜ 2026-11-18
-- [PAD: Policy-Aware Data Valuation for Autonomous Driving](https://arxiv.org/abs/2611.25604) — `arxiv:2611.25604` ｜ frontier 69.5 ｜ 2026-11-19
-- [RefCloth: Transferable Adversarial Tablecloths for Vision-Language-Action Models](https://arxiv.org/abs/2611.22736) — `arxiv:2611.22736` ｜ frontier 68.1 ｜ 2026-11-17
-- [Making the World React Realistically: A Closed-Loop Interactive World Model for Autonomous Driving](https://arxiv.org/abs/2611.22691) — `arxiv:2611.22691` ｜ frontier 68.0 ｜ 2026-11-17
-- [FedE2E: One-Shot Federated Learning for End-to-End Autonomous Driving with Closed-Loop Evaluation](https://arxiv.org/abs/2611.24254) — `arxiv:2611.24254` ｜ frontier 66.7 ｜ 2026-11-18
-- [Efficient World-Model Planning via Physics-Guided Search Distillation](https://arxiv.org/abs/2611.24171) — `arxiv:2611.24171` ｜ frontier 66.5 ｜ 2026-11-18
-- [Risk-Controlled Test-Time Adaptation for Vision-Language-Action Models](https://arxiv.org/abs/2611.26438) — `arxiv:2611.26438` ｜ frontier 66.0 ｜ 2026-11-19
+- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 78.1 ｜ 2026-11-18
+- [Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting](https://arxiv.org/abs/2611.30573) — `arxiv:2611.30573` ｜ frontier 77.0 ｜ 2026-11-24 ｜ ▲3
+- [Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action](https://arxiv.org/abs/2611.31240) — `arxiv:2611.31240` ｜ frontier 75.7 ｜ 2026-11-23
+- [World Models as Native Latent Action Models](https://arxiv.org/abs/2611.30898) — `arxiv:2611.30898` ｜ frontier 72.4 ｜ 2026-11-24 ｜ ▲22
+- [SWIFT: Slow World, Instant Freshness, and Timely Action for Asynchronous Autonomous Driving](https://arxiv.org/abs/2611.23813) — `arxiv:2611.23813` ｜ frontier 72.2 ｜ 2026-11-18
+- [GeoMerge-OPD: Balanced Skill Integration in Vision-Language-Action Models](https://arxiv.org/abs/2611.30632) — `arxiv:2611.30632` ｜ frontier 70.7 ｜ 2026-11-23
+- [AutoE2E: Don't speak - Language free end-to-end autonomy A Real-Time Driving Model for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 70.3 ｜ 2026-11-17
+- [AgentMoT: An Agentic Mixture-of-Transformers for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.30389) — `arxiv:2611.30389` ｜ frontier 70.2 ｜ 2026-11-23
+- [SilentWAM: Planning in the Masked State of a Diffusion World Model](https://arxiv.org/abs/2611.29125) — `arxiv:2611.29125` ｜ frontier 70.0 ｜ 2026-11-22
+- [AlpaSafe: Risk-Aware Trajectory Selection for Vision-Language-Action Models in Autonomous Driving](https://arxiv.org/abs/2611.28509) — `arxiv:2611.28509` ｜ frontier 67.3 ｜ 2026-11-21
+- [CoSel: Cooperation as Selection for End-to-End Driving](https://arxiv.org/abs/2611.30918) — `arxiv:2611.30918` ｜ frontier 67.0 ｜ 2026-11-23
+- [Can Multimodal Fusion MakeSense for Embodied Vision in Degraded Sensing?](https://arxiv.org/abs/2611.30836) — `arxiv:2611.30836` ｜ frontier 66.8 ｜ 2026-11-23
+- [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](https://arxiv.org/abs/2611.22880) — `arxiv:2611.22880` ｜ frontier 65.9 ｜ 2026-11-17
+- [Beyond a Single Human Demonstration: Learning from Scored Trajectory Alternatives for End-to-End Driving](https://arxiv.org/abs/2611.27515) — `arxiv:2611.27515` ｜ frontier 65.6 ｜ 2026-11-20
+- [FIRE-Drive: Feasibility-Informed Risk Evaluation for End-to-End Diffusion Planning](https://arxiv.org/abs/2611.22297) — `arxiv:2611.22297` ｜ frontier 65.1 ｜ 2026-11-17
+- [GridDriver: On-Board BEV-Based Language Planning and Reasoning](https://arxiv.org/abs/2611.21924) — `arxiv:2611.21924` ｜ frontier 64.9 ｜ 2026-11-16
+- [Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444) — `arxiv:2611.26444` ｜ frontier 64.8 ｜ 2026-11-20 ｜ ▲40
+- [WEVO: World Model-Enabled VLA Optimization for Whole-Body Loco-Manipulation](https://arxiv.org/abs/2611.25251) — `arxiv:2611.25251` ｜ frontier 64.8 ｜ 2026-11-18
+- [ShoWorld: Shape-Faithful Multi-Hypothesis Occupancy World Model](https://arxiv.org/abs/2611.24457) — `arxiv:2611.24457` ｜ frontier 64.5 ｜ 2026-11-18
+- [Hierarchical Reasoning Action Head for Tiny Vision-Language-Action Models](https://arxiv.org/abs/2611.29813) — `arxiv:2611.29813` ｜ frontier 64.0 ｜ 2026-11-22
+- [WeaveVLA: 3D Relational Grounding for Vision-Language-Action Models](https://arxiv.org/abs/2611.31126) — `arxiv:2611.31126` ｜ frontier 63.3 ｜ 2026-11-24 ｜ ▲7
+- [CausalDrive: Causal Decomposition for Data-Efficient End-to-End Autonomous Driving](https://arxiv.org/abs/2611.24080) — `arxiv:2611.24080` ｜ frontier 63.3 ｜ 2026-11-18
+- [PhyDEX: A Benchmark for Physical Reasoning in Vision-Language-Action Models via Dynamic Extrinsic Dexterity](https://arxiv.org/abs/2611.26565) — `arxiv:2611.26565` ｜ frontier 62.6 ｜ 2026-11-19
+- [FastRoverVLA: Fast Vision-Language-Action Execution for Off-Road Autonomous Driving](https://arxiv.org/abs/2611.26242) — `arxiv:2611.26242` ｜ frontier 62.2 ｜ 2026-11-19
 
 <!-- aurora:end -->

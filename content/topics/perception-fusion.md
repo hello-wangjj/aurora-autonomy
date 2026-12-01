@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 340 篇 ｜ 前沿分中位 22.1 ｜ 最高 75.3
+共 373 篇 ｜ 前沿分中位 22.6 ｜ 最高 77.8
 
 ## 近期条目（按前沿分，前 24）
 
-- [Off the Driven Path: Transferable Road Understanding in Driving VLAs](https://arxiv.org/abs/2611.33878) — `arxiv:2611.33878` ｜ frontier 75.3 ｜ 2026-11-25
-- [AXE: AlpaSim E2E Closed Loop Challenge Technical Report](https://arxiv.org/abs/2611.30511) — `arxiv:2611.30511` ｜ frontier 74.1 ｜ 2026-11-23
-- [MemAnchorWorld: A Sparse World Model with Horizon-Conditioned Memory Retrieval for Autonomous Driving](https://arxiv.org/abs/2611.32745) — `arxiv:2611.32745` ｜ frontier 73.2 ｜ 2026-11-24
-- [Do Occupancy World Models Really Follow Actions?](https://arxiv.org/abs/2611.32029) — `arxiv:2611.32029` ｜ frontier 72.1 ｜ 2026-11-24
-- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 71.7 ｜ 2026-11-18
-- [GeoTex: Geometry-as-Texture Encoding and History-Grounded 4D Occupancy Forecasting](https://arxiv.org/abs/2611.33693) — `arxiv:2611.33693` ｜ frontier 70.4 ｜ 2026-11-25
-- [One Latent World for Heterogeneous LiDARs: A Scan Pattern Agnostic 4D World Model via Direct Ray Decoding](https://arxiv.org/abs/2611.30007) — `arxiv:2611.30007` ｜ frontier 68.9 ｜ 2026-11-23
-- [Instant LiDAR: Feed-Forward Gaussian Reconstruction for LiDAR Simulation](https://arxiv.org/abs/2611.32042) — `arxiv:2611.32042` ｜ frontier 67.7 ｜ 2026-11-24
-- [Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting](https://arxiv.org/abs/2611.30573) — `arxiv:2611.30573` ｜ frontier 66.4 ｜ 2026-11-23 ｜ ▲3
-- [AdvMTO: Multimodal and Temporal Adversarial Object Attacks via 2D Gaussian Splatting for BEV-Based 3D Object Detection](https://arxiv.org/abs/2611.30283) — `arxiv:2611.30283` ｜ frontier 64.4 ｜ 2026-11-23
-- [MirrorGuard: Defending LiDAR Perception against Passive Mirror Attacks](https://arxiv.org/abs/2611.30292) — `arxiv:2611.30292` ｜ frontier 60.1 ｜ 2026-11-23
-- [AutoE2E: Don't speak - Language free end-to-end autonomy for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 59.7 ｜ 2026-11-17
-- [GridDriver: On-Board BEV-Based Language Planning and Reasoning](https://arxiv.org/abs/2611.21924) — `arxiv:2611.21924` ｜ frontier 58.9 ｜ 2026-11-16
-- [CoReQ: Condition-Aware Cross-Modal Repair and Quality-Guided Robust Collaborative Perception](https://arxiv.org/abs/2611.32588) — `arxiv:2611.32588` ｜ frontier 58.6 ｜ 2026-11-24
-- [RSLaA: Self-Reconfiguring Roadside LiDARs as Agents for 3D Traffic Perception](https://arxiv.org/abs/2611.29294) — `arxiv:2611.29294` ｜ frontier 57.8 ｜ 2026-11-22
-- [ShoWorld: Shape-Faithful Multi-Hypothesis Occupancy World Model](https://arxiv.org/abs/2611.24457) — `arxiv:2611.24457` ｜ frontier 57.8 ｜ 2026-11-18
-- [DynaRC: Dynamics-Robust 4-D Radar Relocalization with Rate-Adaptive Sequence Matching](https://arxiv.org/abs/2611.34453) — `arxiv:2611.34453` ｜ frontier 57.6 ｜ 2026-11-25
-- [3D Open-Vocabulary Detection via Visual Alignment and Generative Captions](https://arxiv.org/abs/2611.26842) — `arxiv:2611.26842` ｜ frontier 57.6 ｜ 2026-11-19
-- [BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction](https://arxiv.org/abs/2611.28191) — `arxiv:2611.28191` ｜ frontier 57.2 ｜ 2026-11-20
-- [GeoPillars: A Large-Kernel Pillar Detector for Single-Sweep LiDAR Under Point Sparsity, and a Decomposition of Its Gain](https://arxiv.org/abs/2611.25787) — `arxiv:2611.25787` ｜ frontier 54.5 ｜ 2026-11-19
-- [Old-School Planners Drive (Sometimes) Better Than Learned Ones](https://arxiv.org/abs/2611.25138) — `arxiv:2611.25138` ｜ frontier 54.0 ｜ 2026-11-18
-- [Freeforward4d: Annotation-free feed-forward 4d reconstruction of driving scenes](https://arxiv.org/abs/2611.24007) — `arxiv:2611.24007` ｜ frontier 52.9 ｜ 2026-11-18
-- [CoopOcc: Cooperative 3D Semantic Occupancy Perception via Multi-Agent and Cross-Modal Fusion](https://arxiv.org/abs/2611.28710) — `arxiv:2611.28710` ｜ frontier 52.1 ｜ 2026-11-21
-- [QSRadar: Query-Conditioned Sparse Radar-Camera Fusion for Efficient 3D Object Detection](https://arxiv.org/abs/2611.30023) — `arxiv:2611.30023` ｜ frontier 51.8 ｜ 2026-11-23
+- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 77.8 ｜ 2026-11-27
+- [Bench2Drive-Plan: Bridging Privileged Planner and End-to-End Autonomous Driving under Shared Protocols](https://arxiv.org/abs/2611.38920) — `arxiv:2611.38920` ｜ frontier 76.6 ｜ 2026-11-28
+- [InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving](https://arxiv.org/abs/2611.38619) — `arxiv:2611.38619` ｜ frontier 75.6 ｜ 2026-11-28
+- [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2611.36334) — `arxiv:2611.36334` ｜ frontier 75.3 ｜ 2026-11-26
+- [IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) — `arxiv:2611.41178` ｜ frontier 74.1 ｜ 2026-11-30
+- [LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture](https://arxiv.org/abs/2611.38945) — `arxiv:2611.38945` ｜ frontier 72.3 ｜ 2026-11-28
+- [WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors](https://arxiv.org/abs/2611.36881) — `arxiv:2611.36881` ｜ frontier 72.3 ｜ 2026-11-27
+- [Apollo World: Building Driveable Worlds at Scale](https://arxiv.org/abs/2611.36445) — `arxiv:2611.36445` ｜ frontier 71.1 ｜ 2026-11-26
+- [Cross-Layer Reliability Assessment of Learning-Enabled UAV Navigation through Adversarial Edge-Case Discovery](https://arxiv.org/abs/2611.40986) — `arxiv:2611.40986` ｜ frontier 68.8 ｜ 2026-11-30
+- [AETHER: An Autonomous-driving Evaluation Testbed with High-fidelity Environment Reconstruction](https://arxiv.org/abs/2611.37062) — `arxiv:2611.37062` ｜ frontier 68.4 ｜ 2026-11-27
+- [GAMMA: Gaussian Mixture Model Autoencoder for LiDAR Reconstruction](https://arxiv.org/abs/2611.40139) — `arxiv:2611.40139` ｜ frontier 66.4 ｜ 2026-11-29
+- [Face in the Beam: Exposing and Quantifying Identity Leakage from Automotive LiDAR Scans](https://arxiv.org/abs/2611.41205) — `arxiv:2611.41205` ｜ frontier 65.3 ｜ 2026-11-30
+- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 64.3 ｜ 2026-11-18
+- [AXE: AlpaSim E2E Closed Loop Challenge Technical Report](https://arxiv.org/abs/2611.30511) — `arxiv:2611.30511` ｜ frontier 63.3 ｜ 2026-11-23
+- [Off the Driven Path: Transferable Road Understanding in Driving VLAs](https://arxiv.org/abs/2611.33878) — `arxiv:2611.33878` ｜ frontier 63.0 ｜ 2026-11-25
+- [MemAnchorWorld: A Sparse World Model with Horizon-Conditioned Memory Retrieval for Autonomous Driving](https://arxiv.org/abs/2611.32745) — `arxiv:2611.32745` ｜ frontier 61.4 ｜ 2026-11-24
+- [The Spindle Lidar Codec: Point Cloud Compression for Spinning Lidars](https://arxiv.org/abs/2611.37689) — `arxiv:2611.37689` ｜ frontier 60.6 ｜ 2026-11-27
+- [Do Occupancy World Models Really Follow Actions?](https://arxiv.org/abs/2611.32029) — `arxiv:2611.32029` ｜ frontier 60.6 ｜ 2026-11-24
+- [DhakaSense: A Multimodal Driving Dataset and Benchmark for Dense, Heterogeneous Traffic in Dhaka](https://arxiv.org/abs/2611.35184) — `arxiv:2611.35184` ｜ frontier 60.0 ｜ 2026-11-25
+- [HESTIA: Temporally Consistent 3D Annotation of Dense Urban Traffic with Vision Language Verification](https://arxiv.org/abs/2611.35146) — `arxiv:2611.35146` ｜ frontier 59.9 ｜ 2026-11-25
+- [One Latent World for Heterogeneous LiDARs: A Scan Pattern Agnostic 4D World Model via Direct Ray Decoding](https://arxiv.org/abs/2611.30007) — `arxiv:2611.30007` ｜ frontier 58.3 ｜ 2026-11-23
+- [GeoTex: Geometry-as-Texture Encoding and History-Grounded 4D Occupancy Forecasting](https://arxiv.org/abs/2611.33693) — `arxiv:2611.33693` ｜ frontier 58.2 ｜ 2026-11-25
+- [Semantically Disentangled Attention for Multi-Camera Road Segmentation under Missing Camera Conditions](https://arxiv.org/abs/2611.39878) — `arxiv:2611.39878` ｜ frontier 56.8 ｜ 2026-11-29
+- [A Semantic Agent Architecture for Sensor Fusion in Multi-Sensor Space Debris Tracking](https://arxiv.org/abs/2611.35964) — `arxiv:2611.35964` ｜ frontier 56.7 ｜ 2026-11-26
 
 <!-- aurora:end -->

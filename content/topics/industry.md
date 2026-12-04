@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 272 篇 ｜ 前沿分中位 17.2 ｜ 最高 77.8
+共 287 篇 ｜ 前沿分中位 17.4 ｜ 最高 73.3
 
 ## 近期条目（按前沿分，前 24）
 
-- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 77.8 ｜ 2026-11-27
-- [IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) — `arxiv:2611.41178` ｜ frontier 74.1 ｜ 2026-11-30
-- [Apollo World: Building Driveable Worlds at Scale](https://arxiv.org/abs/2611.36445) — `arxiv:2611.36445` ｜ frontier 71.1 ｜ 2026-11-26
-- [Supervised End-to-End Driving on Public Roads: Data, Reproducible Validation, and Human Supervision](https://arxiv.org/abs/2611.40178) — `arxiv:2611.40178` ｜ frontier 67.7 ｜ 2026-11-29
-- [Face in the Beam: Exposing and Quantifying Identity Leakage from Automotive LiDAR Scans](https://arxiv.org/abs/2611.41205) — `arxiv:2611.41205` ｜ frontier 65.3 ｜ 2026-11-30
-- [GeoSCope: Grounded, Stable and Controllable Driving World Models](https://arxiv.org/abs/2611.41463) — `arxiv:2611.41463` ｜ frontier 64.6 ｜ 2026-11-25
-- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 64.3 ｜ 2026-11-18
-- [The Spindle Lidar Codec: Point Cloud Compression for Spinning Lidars](https://arxiv.org/abs/2611.37689) — `arxiv:2611.37689` ｜ frontier 60.6 ｜ 2026-11-27
-- [HESTIA: Temporally Consistent 3D Annotation of Dense Urban Traffic with Vision Language Verification](https://arxiv.org/abs/2611.35146) — `arxiv:2611.35146` ｜ frontier 59.9 ｜ 2026-11-25
-- [SWIFT: Slow World, Instant Freshness, and Timely Action for Asynchronous Autonomous Driving](https://arxiv.org/abs/2611.23813) — `arxiv:2611.23813` ｜ frontier 58.2 ｜ 2026-11-18
-- [Exploring the Temporal Design of Olfactory-Auditory Takeover Reminders in SAE Level 3 Automated Driving](https://arxiv.org/abs/2611.35994) — `arxiv:2611.35994` ｜ frontier 56.7 ｜ 2026-11-26
-- [Instant LiDAR: Feed-Forward Gaussian Reconstruction for LiDAR Simulation](https://arxiv.org/abs/2611.32042) — `arxiv:2611.32042` ｜ frontier 56.3 ｜ 2026-11-24
-- [GLANCE-LT: Human Planning-Aware Modelling for Long-Term Pedestrian Crossing Prediction](https://arxiv.org/abs/2611.37512) — `arxiv:2611.37512` ｜ frontier 56.0 ｜ 2026-11-27
-- [AutoE2E: Don't speak - Language free end-to-end autonomy for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 52.6 ｜ 2026-11-17
-- [SAFER: Navigating the Exploration-Exploitation Dilemma in World-Model-Based Planning for Autonomous Driving](https://arxiv.org/abs/2611.20107) — `arxiv:2611.20107` ｜ frontier 50.4 ｜ 2026-11-15
-- [3D Open-Vocabulary Detection via Visual Alignment and Generative Captions](https://arxiv.org/abs/2611.26842) — `arxiv:2611.26842` ｜ frontier 49.6 ｜ 2026-11-19
-- [OnCue: Generating Safety-Critical Driving Scenarios under Occlusion with Temporal Control](https://arxiv.org/abs/2611.33439) — `arxiv:2611.33439` ｜ frontier 48.3 ｜ 2026-11-24
-- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 48.1 ｜ 2026-11-01
-- [RSLaA: Self-Reconfiguring Roadside LiDARs as Agents for 3D Traffic Perception](https://arxiv.org/abs/2611.29294) — `arxiv:2611.29294` ｜ frontier 47.8 ｜ 2026-11-22
-- [TuringPAI: A Foundation for On-Device Physical AI](https://arxiv.org/abs/2611.25474) — `arxiv:2611.25474` ｜ frontier 46.6 ｜ 2026-11-19
-- [From Self-Play RL to Constrained Control: Distilling DiffMPC Students with DAgger](https://arxiv.org/abs/2611.25197) — `arxiv:2611.25197` ｜ frontier 46.1 ｜ 2026-11-18
-- [Freeforward4d: Annotation-free feed-forward 4d reconstruction of driving scenes](https://arxiv.org/abs/2611.24007) — `arxiv:2611.24007` ｜ frontier 45.3 ｜ 2026-11-18
-- [CrossLiDAR: Controllable Multi-Sensor LiDAR Sequence Generation](https://arxiv.org/abs/2611.11131) — `arxiv:2611.11131` ｜ frontier 43.2 ｜ 2026-11-08
-- [Scent for Vent: Exploring Traditional Chinese Medicine Scents on Driving Fatigue in Autonomous Vehicles](https://arxiv.org/abs/2611.35887) — `arxiv:2611.35887` ｜ frontier 42.8 ｜ 2026-11-26
+- [CAMEO: Context-Aware Multimodal End-to-End Optimal Control](https://arxiv.org/abs/2612.05069) — `arxiv:2612.05069` ｜ frontier 73.3 ｜ 2026-12-03
+- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 70.7 ｜ 2026-11-27
+- [Beyond Joint Generation: Learning Visual--Action Consistency in World Action Models for Cross-Embodiment Navigation](https://arxiv.org/abs/2612.05977) — `arxiv:2612.05977` ｜ frontier 70.4 ｜ 2026-12-03
+- [CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models](https://arxiv.org/abs/2612.03058) — `arxiv:2612.03058` ｜ frontier 70.2 ｜ 2026-12-02
+- [TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction](https://arxiv.org/abs/2612.04347) — `arxiv:2612.04347` ｜ frontier 67.3 ｜ 2026-12-02
+- [StealthDrift: Stealthy Physical Mislocation Attack against Vision-based Autonomous Driving Systems](https://arxiv.org/abs/2612.00358) — `arxiv:2612.00358` ｜ frontier 65.7 ｜ 2026-11-30
+- [IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) — `arxiv:2611.41178` ｜ frontier 65.4 ｜ 2026-11-30
+- [Apollo World: Building Driveable Worlds at Scale](https://arxiv.org/abs/2611.36445) — `arxiv:2611.36445` ｜ frontier 64.4 ｜ 2026-11-26
+- [AI-Driven ADAS in Software-Defined Vehicles: Architectures, Safety Assurance, and Lifecycle Challenges](https://arxiv.org/abs/2612.04397) — `arxiv:2612.04397` ｜ frontier 61.9 ｜ 2026-12-01
+- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 60.7 ｜ 2026-11-18
+- [Velocity Re-estimation Amplifies Motion Forecasting Errors under Tracking Noise](https://arxiv.org/abs/2612.02303) — `arxiv:2612.02303` ｜ frontier 59.6 ｜ 2026-12-01
+- [Supervised End-to-End Driving on Public Roads: Data, Reproducible Validation, and Human Supervision](https://arxiv.org/abs/2611.40178) — `arxiv:2611.40178` ｜ frontier 59.4 ｜ 2026-11-29
+- [One 4RROW, Every Target: Unified 4D Reconstruction and Recognition](https://arxiv.org/abs/2612.01686) — `arxiv:2612.01686` ｜ frontier 58.9 ｜ 2026-12-01
+- [GeoSCope: Grounded, Stable and Controllable Driving World Models](https://arxiv.org/abs/2611.41463) — `arxiv:2611.41463` ｜ frontier 58.4 ｜ 2026-11-25
+- [Face in the Beam: Exposing and Quantifying Identity Leakage from Automotive LiDAR Scans](https://arxiv.org/abs/2611.41205) — `arxiv:2611.41205` ｜ frontier 56.7 ｜ 2026-11-30
+- [SWIFT: Slow World, Instant Freshness, and Timely Action for Asynchronous Autonomous Driving](https://arxiv.org/abs/2611.23813) — `arxiv:2611.23813` ｜ frontier 54.5 ｜ 2026-11-18
+- [HESTIA: Temporally Consistent 3D Annotation of Dense Urban Traffic with Vision Language Verification](https://arxiv.org/abs/2611.35146) — `arxiv:2611.35146` ｜ frontier 53.7 ｜ 2026-11-25
+- [The Spindle Lidar Codec: Point Cloud Compression for Spinning Lidars](https://arxiv.org/abs/2611.37689) — `arxiv:2611.37689` ｜ frontier 53.5 ｜ 2026-11-27
+- [Instant LiDAR: Feed-Forward Gaussian Reconstruction for LiDAR Simulation](https://arxiv.org/abs/2611.32042) — `arxiv:2611.32042` ｜ frontier 50.7 ｜ 2026-11-24
+- [Exploring the Temporal Design of Olfactory-Auditory Takeover Reminders in SAE Level 3 Automated Driving](https://arxiv.org/abs/2611.35994) — `arxiv:2611.35994` ｜ frontier 50.2 ｜ 2026-11-26
+- [AutoE2E: Don't speak - Language free end-to-end autonomy for L2++ ADAS and L4 Robotaxis](https://arxiv.org/abs/2611.22374) — `arxiv:2611.22374` ｜ frontier 49.2 ｜ 2026-11-17
+- [GLANCE-LT: Human Planning-Aware Modelling for Long-Term Pedestrian Crossing Prediction](https://arxiv.org/abs/2611.37512) — `arxiv:2611.37512` ｜ frontier 48.9 ｜ 2026-11-27
+- [SAFER: Navigating the Exploration-Exploitation Dilemma in World-Model-Based Planning for Autonomous Driving](https://arxiv.org/abs/2611.20107) — `arxiv:2611.20107` ｜ frontier 47.4 ｜ 2026-11-15
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 46.9 ｜ 2026-11-01
 
 <!-- aurora:end -->

@@ -1,0 +1,17 @@
+# WorldBind: Binding Intent and Consequence for Vision-Language-Action Policies
+
+> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ 60），生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。
+
+- **id**：`arxiv:2612.10297`
+- **前沿分**：60.4 ｜ **relevance**：63.1
+- **主题**：端到端 / VLA 自动驾驶
+- **发布**：2026-12-07 ｜ **来源**：papers_cool
+- **链接**：[摘要](https://arxiv.org/abs/2612.10297) ｜ [PDF](https://arxiv.org/pdf/2612.10297)
+
+## 摘要
+
+Robots increasingly understand what to do, yet they often fail to realize what their actions should physically change. Existing Vision-Language-Action (VLA) models extract strong semantic intent from visual observations and language instructions, enabling goal recognition, instruction following, and task-level planning. However, directly translating intent into actions can compress local geometry, contact evolution, and long-horizon execution details into a single control output. We present WorldBind, a VLA control framework that binds intent and consequence inside the action generation process. WorldBind follows a simple principle: Action = Intent + Consequence. A VLM planner produces semantic plan tokens, while a coupled generator forms action tokens together with latent world-transition tokens supervised by real future observations. Thus, the policy does not render an explicit future image or goal and then chase it; instead, action generation is trained with a consequence branch that predicts the latent transition the action should realize, without exposing future targets to the Action stream. We further introduce RAMP, a reliability-aware motion prior that initializes generation from a filtered mixture of action-state memory and Gaussian noise, preserving motion continuity while retaining freedom to correct stale history. Experiments validate these design choices: WorldBind achieves competitive performance on the LIBERO benchmark with a compact VLA backbone and is successfully deployed on UR5e real-robot drawing tasks. The results show that consequence-aware action generation improves not only task execution, but also the physical traces left by the robot.
+
+## 笔记（人工维护，生成器不碰）
+
+1. 

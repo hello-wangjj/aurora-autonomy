@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 395 篇 ｜ 前沿分中位 22.6 ｜ 最高 81.5
+共 419 篇 ｜ 前沿分中位 22.8 ｜ 最高 78.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 81.5 ｜ 2026-12-02
-- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 79.2 ｜ 2026-12-02
-- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 75.7 ｜ 2026-12-01
-- [StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting](https://arxiv.org/abs/2612.05243) — `arxiv:2612.05243` ｜ frontier 74.3 ｜ 2026-12-03
-- [AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling](https://arxiv.org/abs/2612.01672) — `arxiv:2612.01672` ｜ frontier 72.6 ｜ 2026-12-01
-- [RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine](https://arxiv.org/abs/2612.05501) — `arxiv:2612.05501` ｜ frontier 71.6 ｜ 2026-12-04 ｜ ▲9
-- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 70.7 ｜ 2026-11-27
-- [Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D)](https://arxiv.org/abs/2612.03469) — `arxiv:2612.03469` ｜ frontier 70.4 ｜ 2026-12-02
-- [A2O: Asset-to-Occupancy for Vision-Only Semantic 3D Occupancy Auto-Labeling](https://arxiv.org/abs/2612.05727) — `arxiv:2612.05727` ｜ frontier 70.1 ｜ 2026-12-03
-- [UniCORN: Unified Vision-Centric 4D Occupancy Forecasting and ReasoNing for Autonomous Driving](https://arxiv.org/abs/2612.05416) — `arxiv:2612.05416` ｜ frontier 69.6 ｜ 2026-12-03
-- [Bench2Drive-Plan: Bridging Privileged Planner and End-to-End Autonomous Driving under Shared Protocols](https://arxiv.org/abs/2611.38920) — `arxiv:2611.38920` ｜ frontier 69.0 ｜ 2026-11-28
-- [OWA-LAD: Open-World Agentic Component Modeling for Training-Free Logical Anomaly Detection](https://arxiv.org/abs/2612.04956) — `arxiv:2612.04956` ｜ frontier 68.7 ｜ 2026-12-03
-- [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2611.36334) — `arxiv:2611.36334` ｜ frontier 68.7 ｜ 2026-11-26
-- [InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving](https://arxiv.org/abs/2611.38619) — `arxiv:2611.38619` ｜ frontier 68.2 ｜ 2026-11-28
-- [Spike and Stop Early: Neuromorphic-Friendly End-to-End Driving with Risk-Aware Adaptive Ticks](https://arxiv.org/abs/2612.00943) — `arxiv:2612.00943` ｜ frontier 67.2 ｜ 2026-12-01
-- [WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors](https://arxiv.org/abs/2611.36881) — `arxiv:2611.36881` ｜ frontier 65.5 ｜ 2026-11-27
-- [Forecasting ROI-Local Sparse 3D Geometry with Rigid Annotation Proxies](https://arxiv.org/abs/2612.03161) — `arxiv:2612.03161` ｜ frontier 65.4 ｜ 2026-12-02
-- [IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction](https://arxiv.org/abs/2611.41178) — `arxiv:2611.41178` ｜ frontier 65.4 ｜ 2026-11-30
-- [LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture](https://arxiv.org/abs/2611.38945) — `arxiv:2611.38945` ｜ frontier 64.7 ｜ 2026-11-28
-- [Disentangling 3D Gestalt Completion and Dual-Uncertainty Blind-Spot Reasoning in Autonomous Driving](https://arxiv.org/abs/2612.05038) — `arxiv:2612.05038` ｜ frontier 64.5 ｜ 2026-12-03
-- [Apollo World: Building Driveable Worlds at Scale](https://arxiv.org/abs/2611.36445) — `arxiv:2611.36445` ｜ frontier 64.4 ｜ 2026-11-26
-- [ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments](https://arxiv.org/abs/2612.02599) — `arxiv:2612.02599` ｜ frontier 64.1 ｜ 2026-12-01
-- [STAR: Seeing Through Any Rig for Camera-to-LiDAR Rectification](https://arxiv.org/abs/2612.03675) — `arxiv:2612.03675` ｜ frontier 62.0 ｜ 2026-12-02
-- [AI-Driven ADAS in Software-Defined Vehicles: Architectures, Safety Assurance, and Lifecycle Challenges](https://arxiv.org/abs/2612.04397) — `arxiv:2612.04397` ｜ frontier 61.9 ｜ 2026-12-01
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 78.1 ｜ 2026-12-04
+- [Just Point Transformers](https://arxiv.org/abs/2612.11389) — `arxiv:2612.11389` ｜ frontier 75.4 ｜ 2026-12-07
+- [D2-OGM: Dual-Domain Occupancy Grid Mapping](https://arxiv.org/abs/2612.10783) — `arxiv:2612.10783` ｜ frontier 73.9 ｜ 2026-12-07
+- [Towards Zero-Trust Security in the Network Slicing for 6G Autonomous Vehicular Systems](https://arxiv.org/abs/2612.09923) — `arxiv:2612.09923` ｜ frontier 72.2 ｜ 2026-12-06
+- [Lord of the Rigs: One Tokenizer to Drive Them All](https://arxiv.org/abs/2612.09726) — `arxiv:2612.09726` ｜ frontier 71.6 ｜ 2026-12-06
+- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 69.6 ｜ 2026-12-02
+- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 67.9 ｜ 2026-12-02
+- [Cross-View Predictive Uncertainty Alignment for Bird's-Eye-View Segmentation from Multi-Camera Images](https://arxiv.org/abs/2612.08529) — `arxiv:2612.08529` ｜ frontier 66.5 ｜ 2026-12-05
+- [PRISM: Prompt-Queried Rotation-Equivariant Representations for Outdoor Point Cloud Registration under Large Rotations](https://arxiv.org/abs/2612.11085) — `arxiv:2612.11085` ｜ frontier 65.7 ｜ 2026-12-07
+- [X-MOS: A Heterogeneous Cross-LiDAR Generalization Framework for Moving Object Segmentation](https://arxiv.org/abs/2612.10540) — `arxiv:2612.10540` ｜ frontier 65.4 ｜ 2026-12-07
+- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 65.2 ｜ 2026-12-01
+- [RoadSplat: Feed-forward Road Surface Reconstruction with Meshgrid Gaussian](https://arxiv.org/abs/2612.10383) — `arxiv:2612.10383` ｜ frontier 64.5 ｜ 2026-12-07
+- [LoRa-MOS: Density-Decay-Robust LiDAR Moving Object Segmentation via Logarithmic Spatial Representation and Range-Balanced Learning](https://arxiv.org/abs/2612.10538) — `arxiv:2612.10538` ｜ frontier 64.2 ｜ 2026-12-07
+- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 62.5 ｜ 2026-11-27
+- [StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting](https://arxiv.org/abs/2612.05243) — `arxiv:2612.05243` ｜ frontier 62.0 ｜ 2026-12-03
+- [AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling](https://arxiv.org/abs/2612.01672) — `arxiv:2612.01672` ｜ frontier 61.8 ｜ 2026-12-01
+- [OccCopy: History-Anchored Token Copying for Occupancy World Models](https://arxiv.org/abs/2612.08146) — `arxiv:2612.08146` ｜ frontier 61.6 ｜ 2026-12-01
+- [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2611.36334) — `arxiv:2611.36334` ｜ frontier 61.0 ｜ 2026-11-26
+- [Bench2Drive-Plan: Bridging Privileged Planner and End-to-End Autonomous Driving under Shared Protocols](https://arxiv.org/abs/2611.38920) — `arxiv:2611.38920` ｜ frontier 60.1 ｜ 2026-11-28
+- [InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving](https://arxiv.org/abs/2611.38619) — `arxiv:2611.38619` ｜ frontier 59.5 ｜ 2026-11-28
+- [Echocabulary: Label-Free Text-Queried Localization in Raw Radar](https://arxiv.org/abs/2612.09178) — `arxiv:2612.09178` ｜ frontier 59.3 ｜ 2026-12-05
+- [Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV](https://arxiv.org/abs/2612.08574) — `arxiv:2612.08574` ｜ frontier 59.2 ｜ 2026-12-05
+- [PhyMulti3D: Physics-Guided Multimodal 3D Reconstruction via Explicit Radar-Camera Geometric Association](https://arxiv.org/abs/2612.06674) — `arxiv:2612.06674` ｜ frontier 58.9 ｜ 2026-12-04
+- [Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D)](https://arxiv.org/abs/2612.03469) — `arxiv:2612.03469` ｜ frontier 58.9 ｜ 2026-12-02
 
 <!-- aurora:end -->

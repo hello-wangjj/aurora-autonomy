@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 856 篇 ｜ 前沿分中位 24.9 ｜ 最高 81.7
+共 898 篇 ｜ 前沿分中位 24.8 ｜ 最高 78.8
 
 ## 近期条目（按前沿分，前 24）
 
-- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922) — `arxiv:2612.04922` ｜ frontier 81.7 ｜ 2026-12-03
-- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 81.5 ｜ 2026-12-02
-- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) — `arxiv:2612.06007` ｜ frontier 79.2 ｜ 2026-12-03
-- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 79.2 ｜ 2026-12-02
-- [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) — `arxiv:2612.05666` ｜ frontier 78.7 ｜ 2026-12-03
-- [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) — `arxiv:2612.05412` ｜ frontier 78.3 ｜ 2026-12-03
-- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806) — `arxiv:2612.01806` ｜ frontier 76.5 ｜ 2026-12-01
-- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 75.7 ｜ 2026-12-01
-- [StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting](https://arxiv.org/abs/2612.05243) — `arxiv:2612.05243` ｜ frontier 74.3 ｜ 2026-12-03
-- [GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.05215) — `arxiv:2612.05215` ｜ frontier 73.6 ｜ 2026-12-03
-- [Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching](https://arxiv.org/abs/2612.05187) — `arxiv:2612.05187` ｜ frontier 73.6 ｜ 2026-12-03
-- [Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation](https://arxiv.org/abs/2612.02878) — `arxiv:2612.02878` ｜ frontier 73.4 ｜ 2026-12-01
-- [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](https://arxiv.org/abs/2612.02720) — `arxiv:2612.02720` ｜ frontier 73.0 ｜ 2026-12-01
-- [AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling](https://arxiv.org/abs/2612.01672) — `arxiv:2612.01672` ｜ frontier 72.6 ｜ 2026-12-01
-- [Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores](https://arxiv.org/abs/2611.28177) — `arxiv:2611.28177` ｜ frontier 72.2 ｜ 2026-12-04
-- [S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models](https://arxiv.org/abs/2612.06133) — `arxiv:2612.06133` ｜ frontier 71.3 ｜ 2026-12-03
-- [DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation](https://arxiv.org/abs/2612.03708) — `arxiv:2612.03708` ｜ frontier 70.8 ｜ 2026-12-02
-- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 70.7 ｜ 2026-11-27
-- [CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models](https://arxiv.org/abs/2612.03058) — `arxiv:2612.03058` ｜ frontier 70.2 ｜ 2026-12-02
-- [MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs](https://arxiv.org/abs/2612.06157) — `arxiv:2612.06157` ｜ frontier 70.0 ｜ 2026-12-03
-- [Large Language and Vision-Language Models as World Models: A Survey](https://arxiv.org/abs/2612.00190) — `arxiv:2612.00190` ｜ frontier 69.8 ｜ 2026-11-30
-- [Bench2Drive-Plan: Bridging Privileged Planner and End-to-End Autonomous Driving under Shared Protocols](https://arxiv.org/abs/2611.38920) — `arxiv:2611.38920` ｜ frontier 69.0 ｜ 2026-11-28
-- [GWMDriveVLA: A Comprehensive Benchmark for Driving Vision-Language-Action Models](https://arxiv.org/abs/2611.40897) — `arxiv:2611.40897` ｜ frontier 68.8 ｜ 2026-11-30
-- [System-Level Pipeline Architectures for Eliminating Inference and Data Redundancy in Autonomous Robots](https://arxiv.org/abs/2612.04953) — `arxiv:2612.04953` ｜ frontier 68.7 ｜ 2026-12-03
+- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) — `arxiv:2612.11112` ｜ frontier 78.8 ｜ 2026-12-07
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 78.1 ｜ 2026-12-04
+- [Self-Regulated Online Adaptation for End-to-End Driving](https://arxiv.org/abs/2612.09568) — `arxiv:2612.09568` ｜ frontier 74.8 ｜ 2026-12-06
+- [Towards Zero-Trust Security in the Network Slicing for 6G Autonomous Vehicular Systems](https://arxiv.org/abs/2612.09923) — `arxiv:2612.09923` ｜ frontier 72.2 ｜ 2026-12-06
+- [Lord of the Rigs: One Tokenizer to Drive Them All](https://arxiv.org/abs/2612.09726) — `arxiv:2612.09726` ｜ frontier 71.6 ｜ 2026-12-06
+- [Learn to Drive, Then Drive to Learn: Re-Querying World-Model Experts for One Closed-Loop Policy](https://arxiv.org/abs/2612.11204) — `arxiv:2612.11204` ｜ frontier 70.2 ｜ 2026-12-07
+- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922) — `arxiv:2612.04922` ｜ frontier 69.6 ｜ 2026-12-03
+- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 69.6 ｜ 2026-12-02
+- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 67.9 ｜ 2026-12-02
+- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) — `arxiv:2612.06007` ｜ frontier 66.7 ｜ 2026-12-03
+- [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) — `arxiv:2612.11222` ｜ frontier 66.6 ｜ 2026-12-08 ｜ ▲96
+- [$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2612.06431) — `arxiv:2612.06431` ｜ frontier 66.3 ｜ 2026-12-03
+- [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) — `arxiv:2612.05666` ｜ frontier 66.3 ｜ 2026-12-03
+- [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) — `arxiv:2612.05412` ｜ frontier 66.0 ｜ 2026-12-03
+- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806) — `arxiv:2612.01806` ｜ frontier 65.7 ｜ 2026-12-01
+- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 65.2 ｜ 2026-12-01
+- [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290) — `arxiv:2612.02290` ｜ frontier 64.4 ｜ 2026-12-08 ｜ ▲28
+- [MemCWM: Memory for Revisits in Code World Models](https://arxiv.org/abs/2612.06486) — `arxiv:2612.06486` ｜ frontier 64.4 ｜ 2026-12-08
+- [NaviDrive: Navigation Reasoning with Intent-Specific Experts for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.07032) — `arxiv:2612.07032` ｜ frontier 64.1 ｜ 2026-12-04
+- [WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling](https://arxiv.org/abs/2612.11702) — `arxiv:2612.11702` ｜ frontier 63.9 ｜ 2026-12-08 ｜ ▲1
+- [Clutch: Reasoning by Consequence with Selective Chain-of-Thought for Driving VLAs](https://arxiv.org/abs/2612.06901) — `arxiv:2612.06901` ｜ frontier 63.8 ｜ 2026-12-04
+- [PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations](https://arxiv.org/abs/2612.09076) — `arxiv:2612.09076` ｜ frontier 63.3 ｜ 2026-12-05
+- [LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.08956) — `arxiv:2612.08956` ｜ frontier 62.9 ｜ 2026-12-05
+- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 62.5 ｜ 2026-11-27
 
 <!-- aurora:end -->

@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 811 篇 ｜ 前沿分中位 25.3 ｜ 最高 78.8
+共 853 篇 ｜ 前沿分中位 25.7 ｜ 最高 93.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) — `arxiv:2612.11112` ｜ frontier 78.8 ｜ 2026-12-07
-- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 78.1 ｜ 2026-12-04
-- [Just Point Transformers](https://arxiv.org/abs/2612.11389) — `arxiv:2612.11389` ｜ frontier 75.4 ｜ 2026-12-07
-- [Self-Regulated Online Adaptation for End-to-End Driving](https://arxiv.org/abs/2612.09568) — `arxiv:2612.09568` ｜ frontier 74.8 ｜ 2026-12-06
-- [D2-OGM: Dual-Domain Occupancy Grid Mapping](https://arxiv.org/abs/2612.10783) — `arxiv:2612.10783` ｜ frontier 73.9 ｜ 2026-12-07
-- [LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction](https://arxiv.org/abs/2612.11071) — `arxiv:2612.11071` ｜ frontier 71.7 ｜ 2026-12-08 ｜ ▲8
-- [Lord of the Rigs: One Tokenizer to Drive Them All](https://arxiv.org/abs/2612.09726) — `arxiv:2612.09726` ｜ frontier 71.6 ｜ 2026-12-06
-- [Learn to Drive, Then Drive to Learn: Re-Querying World-Model Experts for One Closed-Loop Policy](https://arxiv.org/abs/2612.11204) — `arxiv:2612.11204` ｜ frontier 70.2 ｜ 2026-12-07
-- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922) — `arxiv:2612.04922` ｜ frontier 69.6 ｜ 2026-12-03
-- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 69.6 ｜ 2026-12-02
-- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 67.9 ｜ 2026-12-02
-- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) — `arxiv:2612.06007` ｜ frontier 66.7 ｜ 2026-12-03
-- [Cross-View Predictive Uncertainty Alignment for Bird's-Eye-View Segmentation from Multi-Camera Images](https://arxiv.org/abs/2612.08529) — `arxiv:2612.08529` ｜ frontier 66.5 ｜ 2026-12-05
-- [TopoKin: Multi-agent traffic simulation via topology-guided attention and kinematics-constrained tokenization](https://arxiv.org/abs/2612.09675) — `arxiv:2612.09675` ｜ frontier 66.4 ｜ 2026-12-06
-- [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) — `arxiv:2612.05666` ｜ frontier 66.3 ｜ 2026-12-03
-- [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) — `arxiv:2612.05412` ｜ frontier 66.0 ｜ 2026-12-03
-- [PRISM: Prompt-Queried Rotation-Equivariant Representations for Outdoor Point Cloud Registration under Large Rotations](https://arxiv.org/abs/2612.11085) — `arxiv:2612.11085` ｜ frontier 65.7 ｜ 2026-12-07
-- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806) — `arxiv:2612.01806` ｜ frontier 65.7 ｜ 2026-12-01
-- [X-MOS: A Heterogeneous Cross-LiDAR Generalization Framework for Moving Object Segmentation](https://arxiv.org/abs/2612.10540) — `arxiv:2612.10540` ｜ frontier 65.4 ｜ 2026-12-07
-- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 65.2 ｜ 2026-12-01
-- [RoadSplat: Feed-forward Road Surface Reconstruction with Meshgrid Gaussian](https://arxiv.org/abs/2612.10383) — `arxiv:2612.10383` ｜ frontier 64.5 ｜ 2026-12-07
-- [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290) — `arxiv:2612.02290` ｜ frontier 64.4 ｜ 2026-12-08 ｜ ▲28
-- [MemCWM: Memory for Revisits in Code World Models](https://arxiv.org/abs/2612.06486) — `arxiv:2612.06486` ｜ frontier 64.4 ｜ 2026-12-08
-- [Position Matters in the Overlap: Analyzing Chunk Alignment for Long RGB Sequences](https://arxiv.org/abs/2612.10353) — `arxiv:2612.10353` ｜ frontier 64.4 ｜ 2026-12-07
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 93.1 ｜ 2026-12-09
+- [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) — `arxiv:2612.17071` ｜ frontier 79.1 ｜ 2026-12-10
+- [DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385) — `arxiv:2612.16385` ｜ frontier 77.4 ｜ 2026-12-10
+- [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) — `arxiv:2612.17126` ｜ frontier 74.8 ｜ 2026-12-10
+- [BATPriors: Learning Behavior-Aware Trajectory Priors for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.13257) — `arxiv:2612.13257` ｜ frontier 72.2 ｜ 2026-12-08
+- [OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering](https://arxiv.org/abs/2612.15629) — `arxiv:2612.15629` ｜ frontier 70.9 ｜ 2026-12-09
+- [RectifiedSF: Mamba-Fused Rectified Flow for Point Cloud Scene Flow Estimation](https://arxiv.org/abs/2612.14907) — `arxiv:2612.14907` ｜ frontier 70.8 ｜ 2026-12-09
+- [Data-Driven Predictive Control for Autonomous Driving](https://arxiv.org/abs/2612.14706) — `arxiv:2612.14706` ｜ frontier 70.4 ｜ 2026-12-09
+- [UMT-DD: Reliability-Guided Heterogeneous Teacher Distillation for Nighttime Monocular Depth Estimation](https://arxiv.org/abs/2612.16974) — `arxiv:2612.16974` ｜ frontier 70.2 ｜ 2026-12-10
+- [SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection](https://arxiv.org/abs/2612.14576) — `arxiv:2612.14576` ｜ frontier 70.2 ｜ 2026-12-09
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 69.9 ｜ 2026-12-04
+- [InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction](https://arxiv.org/abs/2612.14504) — `arxiv:2612.14504` ｜ frontier 69.5 ｜ 2026-12-09
+- [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009) — `arxiv:2612.12009` ｜ frontier 69.3 ｜ 2026-12-07
+- [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) — `arxiv:2612.16633` ｜ frontier 69.1 ｜ 2026-12-10
+- [PaDO: Bridging Sparse Detection and Dense Occupancy for 3D Panoptic Driving Scene Understanding](https://arxiv.org/abs/2612.16394) — `arxiv:2612.16394` ｜ frontier 68.6 ｜ 2026-12-10
+- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) — `arxiv:2612.11112` ｜ frontier 68.6 ｜ 2026-12-07
+- [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://arxiv.org/abs/2612.17181) — `arxiv:2612.17181` ｜ frontier 66.4 ｜ 2026-12-11 ｜ ▲109
+- [DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling](https://arxiv.org/abs/2612.12541) — `arxiv:2612.12541` ｜ frontier 66.2 ｜ 2026-12-08
+- [Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation](https://arxiv.org/abs/2612.14495) — `arxiv:2612.14495` ｜ frontier 66.0 ｜ 2026-12-09
+- [AGT: Amodal 4D Reconstruction from Obstructed Driving Videos](https://arxiv.org/abs/2612.12136) — `arxiv:2612.12136` ｜ frontier 65.8 ｜ 2026-12-07
+- [See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving](https://arxiv.org/abs/2612.14725) — `arxiv:2612.14725` ｜ frontier 65.4 ｜ 2026-12-09
+- [Self-Regulated Online Adaptation for End-to-End Driving](https://arxiv.org/abs/2612.09568) — `arxiv:2612.09568` ｜ frontier 65.4 ｜ 2026-12-06
+- [Just Point Transformers](https://arxiv.org/abs/2612.11389) — `arxiv:2612.11389` ｜ frontier 65.1 ｜ 2026-12-07
+- [Improving Obstacle Avoidance in NoMaD: Training-Free and Expert-Guided Fine-Tuning](https://arxiv.org/abs/2612.14329) — `arxiv:2612.14329` ｜ frontier 64.1 ｜ 2026-12-09
 
 <!-- aurora:end -->

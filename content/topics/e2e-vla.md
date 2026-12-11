@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 898 篇 ｜ 前沿分中位 24.8 ｜ 最高 78.8
+共 949 篇 ｜ 前沿分中位 24.5 ｜ 最高 93.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) — `arxiv:2612.11112` ｜ frontier 78.8 ｜ 2026-12-07
-- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 78.1 ｜ 2026-12-04
-- [Self-Regulated Online Adaptation for End-to-End Driving](https://arxiv.org/abs/2612.09568) — `arxiv:2612.09568` ｜ frontier 74.8 ｜ 2026-12-06
-- [Towards Zero-Trust Security in the Network Slicing for 6G Autonomous Vehicular Systems](https://arxiv.org/abs/2612.09923) — `arxiv:2612.09923` ｜ frontier 72.2 ｜ 2026-12-06
-- [Lord of the Rigs: One Tokenizer to Drive Them All](https://arxiv.org/abs/2612.09726) — `arxiv:2612.09726` ｜ frontier 71.6 ｜ 2026-12-06
-- [Learn to Drive, Then Drive to Learn: Re-Querying World-Model Experts for One Closed-Loop Policy](https://arxiv.org/abs/2612.11204) — `arxiv:2612.11204` ｜ frontier 70.2 ｜ 2026-12-07
-- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922) — `arxiv:2612.04922` ｜ frontier 69.6 ｜ 2026-12-03
-- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) — `arxiv:2612.04672` ｜ frontier 69.6 ｜ 2026-12-02
-- [PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving](https://arxiv.org/abs/2612.03194) — `arxiv:2612.03194` ｜ frontier 67.9 ｜ 2026-12-02
-- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) — `arxiv:2612.06007` ｜ frontier 66.7 ｜ 2026-12-03
-- [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) — `arxiv:2612.11222` ｜ frontier 66.6 ｜ 2026-12-08 ｜ ▲96
-- [$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2612.06431) — `arxiv:2612.06431` ｜ frontier 66.3 ｜ 2026-12-03
-- [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) — `arxiv:2612.05666` ｜ frontier 66.3 ｜ 2026-12-03
-- [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) — `arxiv:2612.05412` ｜ frontier 66.0 ｜ 2026-12-03
-- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806) — `arxiv:2612.01806` ｜ frontier 65.7 ｜ 2026-12-01
-- [EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning](https://arxiv.org/abs/2612.00716) — `arxiv:2612.00716` ｜ frontier 65.2 ｜ 2026-12-01
-- [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290) — `arxiv:2612.02290` ｜ frontier 64.4 ｜ 2026-12-08 ｜ ▲28
-- [MemCWM: Memory for Revisits in Code World Models](https://arxiv.org/abs/2612.06486) — `arxiv:2612.06486` ｜ frontier 64.4 ｜ 2026-12-08
-- [NaviDrive: Navigation Reasoning with Intent-Specific Experts for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.07032) — `arxiv:2612.07032` ｜ frontier 64.1 ｜ 2026-12-04
-- [WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling](https://arxiv.org/abs/2612.11702) — `arxiv:2612.11702` ｜ frontier 63.9 ｜ 2026-12-08 ｜ ▲1
-- [Clutch: Reasoning by Consequence with Selective Chain-of-Thought for Driving VLAs](https://arxiv.org/abs/2612.06901) — `arxiv:2612.06901` ｜ frontier 63.8 ｜ 2026-12-04
-- [PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations](https://arxiv.org/abs/2612.09076) — `arxiv:2612.09076` ｜ frontier 63.3 ｜ 2026-12-05
-- [LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.08956) — `arxiv:2612.08956` ｜ frontier 62.9 ｜ 2026-12-05
-- [PseudoWorld: 3D Pseudo-Supervision for Semantic Occupancy World Models](https://arxiv.org/abs/2611.37459) — `arxiv:2611.37459` ｜ frontier 62.5 ｜ 2026-11-27
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 93.1 ｜ 2026-12-09
+- [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) — `arxiv:2612.17071` ｜ frontier 79.1 ｜ 2026-12-10
+- [DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385) — `arxiv:2612.16385` ｜ frontier 77.4 ｜ 2026-12-10
+- [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132) — `arxiv:2612.17132` ｜ frontier 75.0 ｜ 2026-12-11 ｜ ▲18
+- [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) — `arxiv:2612.17126` ｜ frontier 74.8 ｜ 2026-12-10
+- [BATPriors: Learning Behavior-Aware Trajectory Priors for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.13257) — `arxiv:2612.13257` ｜ frontier 72.2 ｜ 2026-12-08
+- [OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering](https://arxiv.org/abs/2612.15629) — `arxiv:2612.15629` ｜ frontier 70.9 ｜ 2026-12-09
+- [SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection](https://arxiv.org/abs/2612.14576) — `arxiv:2612.14576` ｜ frontier 70.2 ｜ 2026-12-09
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 69.9 ｜ 2026-12-04
+- [InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction](https://arxiv.org/abs/2612.14504) — `arxiv:2612.14504` ｜ frontier 69.5 ｜ 2026-12-09
+- [Wireless World Model Toward AI-Native Air Interfaces: A Multimodal Foundation Model forGeneralizable Physical-Layer Intelligence](https://arxiv.org/abs/2612.14476) — `arxiv:2612.14476` ｜ frontier 69.4 ｜ 2026-12-09
+- [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009) — `arxiv:2612.12009` ｜ frontier 69.3 ｜ 2026-12-07
+- [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) — `arxiv:2612.16633` ｜ frontier 69.1 ｜ 2026-12-10
+- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) — `arxiv:2612.11112` ｜ frontier 68.6 ｜ 2026-12-07
+- [VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models](https://arxiv.org/abs/2612.13611) — `arxiv:2612.13611` ｜ frontier 67.1 ｜ 2026-12-11 ｜ ▲1
+- [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://arxiv.org/abs/2612.17181) — `arxiv:2612.17181` ｜ frontier 66.4 ｜ 2026-12-11 ｜ ▲109
+- [DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling](https://arxiv.org/abs/2612.12541) — `arxiv:2612.12541` ｜ frontier 66.2 ｜ 2026-12-08
+- [Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation](https://arxiv.org/abs/2612.14495) — `arxiv:2612.14495` ｜ frontier 66.0 ｜ 2026-12-09
+- [AGT: Amodal 4D Reconstruction from Obstructed Driving Videos](https://arxiv.org/abs/2612.12136) — `arxiv:2612.12136` ｜ frontier 65.8 ｜ 2026-12-07
+- [See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving](https://arxiv.org/abs/2612.14725) — `arxiv:2612.14725` ｜ frontier 65.4 ｜ 2026-12-09
+- [Self-Regulated Online Adaptation for End-to-End Driving](https://arxiv.org/abs/2612.09568) — `arxiv:2612.09568` ｜ frontier 65.4 ｜ 2026-12-06
+- [Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models](https://arxiv.org/abs/2612.12304) — `arxiv:2612.12304` ｜ frontier 65.0 ｜ 2026-12-08
+- [How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies](https://arxiv.org/abs/2612.16123) — `arxiv:2612.16123` ｜ frontier 63.0 ｜ 2026-12-10
+- [VectorReLoc: Reliable Vectorized SD Map Visual Re-localization with Contrastive Feature Alignment](https://arxiv.org/abs/2612.12930) — `arxiv:2612.12930` ｜ frontier 63.0 ｜ 2026-12-08
 
 <!-- aurora:end -->

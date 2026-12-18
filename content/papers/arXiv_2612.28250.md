@@ -1,0 +1,17 @@
+# PhotoDAgger: On-Policy Distillation of Self-Play Driving Policies into End-to-End Planners via Render-to-Photo Feature Translation
+
+> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ 60），生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。
+
+- **id**：`arxiv:2612.28250`
+- **前沿分**：70.8 ｜ **relevance**：66.2
+- **主题**：数据集 / 仿真 / 评测、端到端 / VLA 自动驾驶
+- **发布**：2026-12-17 ｜ **来源**：papers_cool
+- **链接**：[摘要](https://arxiv.org/abs/2612.28250) ｜ [PDF](https://arxiv.org/pdf/2612.28250)
+
+## 摘要
+
+Self-play reinforcement learning on vectorised state yields driving policies that are robust in closed loop, but it needs far more simulator steps than can be rendered at scale, so end-to-end models that drive from camera images cannot practically be trained this way. Distillation needs far fewer: the self-play teacher can be distilled into an image-based student with DAgger on rendered states; the open problem is to make the resulting skill survive the move from schematic renders to photographs. The closest prior work keeps the planner trained on renders frozen and aligns the image encoder to it, so that at deployment the teacher's skill reaches photographs only through a mapping fitted on logged pairs. We instead move the mapping out of the deployed model and into training: PhotoDAgger adapts the planner itself to the photo domain by DAgger on photo-domain features. A feature translator, fitted on logged states where a photograph and a render are paired, maps the rendered features of the student's own states into the photo domain, so that the planner learns the teacher's labels there alongside photographs of logged states. A source token tells the planner whether a label comes from the teacher or from a human; deployed with the human token, the policy gains the teacher's closed-loop skill while keeping the human driving style. In a controlled comparison, PhotoDAgger improves over behaviour cloning and alignment-based transfer on the HUGSIM closed-loop benchmark while matching them on NAVSIM navhard.
+
+## 笔记（人工维护，生成器不碰）
+
+1. 

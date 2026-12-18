@@ -1,0 +1,17 @@
+# Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle
+
+> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ 60），生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。
+
+- **id**：`arxiv:2612.24753`
+- **前沿分**：64.3 ｜ **relevance**：64.3
+- **主题**：数据集 / 仿真 / 评测、端到端 / VLA 自动驾驶
+- **发布**：2026-12-15 ｜ **来源**：arxiv（多源：arxiv、papers_cool）
+- **链接**：[摘要](https://arxiv.org/abs/2612.24753) ｜ [PDF](https://arxiv.org/pdf/2612.24753)
+
+## 摘要
+
+In closed-loop driving, end-to-end systems shape not only their future observations but also the behavior of surrounding traffic. Yet existing benchmarks focus primarily on ego-centric measures of task completion, safety, and comfort, leaving their effects on traffic efficiency, kinematic fluctuations, and disturbance evolution insufficiently characterized. We present Scene2Flow, a traffic-aware closed-loop evaluation framework that connects visual policy execution with multiscale traffic-impact analysis. Built on a high-fidelity 3D Gaussian Splatting simulator, it combines operationally validated reactive background traffic, unified execution of heterogeneous end-to-end systems, and a matched, phase-aware analysis protocol. This protocol aligns background-vehicle identities and observation windows to quantify local following responses, fleet dynamics, exposure-normalized speed oscillations, and post-collision traffic burden. We evaluate five end-to-end systems across ten scenes spanning five road classes, three traffic-pressure levels, and two longitudinal response models, with additional controlled experiments involving background lane changes. In the main longitudinal-reactor experiments, the tested policies exhibit higher joint ego-change/follower-response rates, larger background acceleration and jerk fluctuations, and higher exposure-normalized speed-oscillation candidate rates than matched rule-based references. Post-collision analysis further reveals excess low-speed and stop time accumulated by surrounding vehicles. Scene2Flow extends closed-loop evaluation beyond ego-centric outcomes, enabling systematic diagnosis of the traffic effects induced by end-to-end autonomous driving systems.
+
+## 笔记（人工维护，生成器不碰）
+
+1. 

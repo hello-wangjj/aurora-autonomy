@@ -1,0 +1,17 @@
+# Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution
+
+> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ 60），生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。
+
+- **id**：`arxiv:2612.24279`
+- **前沿分**：67.5 ｜ **relevance**：80.2
+- **主题**：端到端 / VLA 自动驾驶
+- **发布**：2026-12-15 ｜ **来源**：arxiv
+- **链接**：[摘要](https://arxiv.org/abs/2612.24279) ｜ [PDF](https://arxiv.org/pdf/2612.24279)
+
+## 摘要
+
+Autonomous driving is multimodal, and modern end-to-end planners, including vision-language-action (VLA) models that write plans as text, output trajectory distributions; yet a vehicle executes one plan, so the core problem is extracting the best one. Pointwise averaging is the natural start: the mean minimizes expected squared error, and averaging across diverse models cancels errors that extra samples from one model cannot. When samples split into distinct maneuvers, such as turning left or right, however, the mean is an unsafe compromise. A coding agent with tools judges such scenes well but writes slower, less human-like plans than the VLAs, so we average VLA samples within a mode and let the agent choose across modes: we pool 64 samples from each of five diverse VLA models, and where the mean is far from every sample, the agent investigates the scene via tool calls to pick one maneuver. This lifts test planning from 0.7845 (greedy) to 0.8292; with expanded VQA training (0.8373), our entry ranks 1st at 0.8312.
+
+## 笔记（人工维护，生成器不碰）
+
+1. 

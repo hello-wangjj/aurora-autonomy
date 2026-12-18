@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 892 篇 ｜ 前沿分中位 25.4 ｜ 最高 82.0
+共 932 篇 ｜ 前沿分中位 25.3 ｜ 最高 88.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 82.0 ｜ 2026-12-13
-- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 81.2 ｜ 2026-12-09
-- [MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset](https://arxiv.org/abs/2612.22690) — `arxiv:2612.22690` ｜ frontier 78.0 ｜ 2026-12-14
-- [DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving](https://arxiv.org/abs/2612.22613) — `arxiv:2612.22613` ｜ frontier 77.9 ｜ 2026-12-14
-- [DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.21380) — `arxiv:2612.21380` ｜ frontier 76.0 ｜ 2026-12-14
-- [ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling](https://arxiv.org/abs/2612.22746) — `arxiv:2612.22746` ｜ frontier 75.3 ｜ 2026-12-15 ｜ ▲1
-- [KKT-Inspired Learning for Balancing Safety and Progress in Driving Planners](https://arxiv.org/abs/2612.22782) — `arxiv:2612.22782` ｜ frontier 73.7 ｜ 2026-12-14
-- [FORGE: Towards Adaptive Symbolic Learning for Multimodal Neuro-Symbolic System with Hierarchical Action](https://arxiv.org/abs/2612.22230) — `arxiv:2612.22230` ｜ frontier 73.1 ｜ 2026-12-14
-- [RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction](https://arxiv.org/abs/2612.21626) — `arxiv:2612.21626` ｜ frontier 72.2 ｜ 2026-12-14
-- [ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving](https://arxiv.org/abs/2612.20007) — `arxiv:2612.20007` ｜ frontier 71.8 ｜ 2026-12-12
-- [ReGen: Agentic Video World Modeling with Synergized Reasoning and Generation](https://arxiv.org/abs/2612.21024) — `arxiv:2612.21024` ｜ frontier 70.4 ｜ 2026-12-13
-- [Stage-Wise Deterministic Inference for Vision-Language-Action Models](https://arxiv.org/abs/2612.20552) — `arxiv:2612.20552` ｜ frontier 69.8 ｜ 2026-12-13
-- [Reins: Agentic Autonomous Driving](https://arxiv.org/abs/2612.22840) — `arxiv:2612.22840` ｜ frontier 69.4 ｜ 2026-12-14
-- [Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car](https://arxiv.org/abs/2612.19363) — `arxiv:2612.19363` ｜ frontier 68.9 ｜ 2026-12-11
-- [Turning Actions Against Policies: Adversarial 3D Objects for Vision-Language-Action Models](https://arxiv.org/abs/2612.21649) — `arxiv:2612.21649` ｜ frontier 68.6 ｜ 2026-12-14
-- [Direct Text-Driven Humanoid Control as Motion Diffusion](https://arxiv.org/abs/2612.22772) — `arxiv:2612.22772` ｜ frontier 67.2 ｜ 2026-12-15 ｜ ▲2
-- [MCL-VLA: Multiple Choice Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.17896) — `arxiv:2612.17896` ｜ frontier 66.9 ｜ 2026-12-11
-- [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) — `arxiv:2612.17071` ｜ frontier 66.4 ｜ 2026-12-10
-- [AnnoAnything3D: Automatically Annotate Anything, Anywhere in 3D](https://arxiv.org/abs/2612.17715) — `arxiv:2612.17715` ｜ frontier 66.3 ｜ 2026-12-10
-- [Fast World Models Without Losing Sight of Objects](https://arxiv.org/abs/2612.20875) — `arxiv:2612.20875` ｜ frontier 65.7 ｜ 2026-12-13
-- [DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385) — `arxiv:2612.16385` ｜ frontier 64.9 ｜ 2026-12-10
-- [GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space](https://arxiv.org/abs/2612.22137) — `arxiv:2612.22137` ｜ frontier 64.2 ｜ 2026-12-14
-- [Agentic Controller Design from Quantitative and Natural-Language Feedback](https://arxiv.org/abs/2612.22550) — `arxiv:2612.22550` ｜ frontier 64.1 ｜ 2026-12-14
-- [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) — `arxiv:2612.18668` ｜ frontier 63.9 ｜ 2026-12-11
+- [SeamPrune: One Visual-Token Pruner for Any Driving VLA](https://arxiv.org/abs/2612.25979) — `arxiv:2612.25979` ｜ frontier 88.1 ｜ 2026-12-16
+- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 87.9 ｜ 2026-12-17
+- [UniPLM: Unified Physical Language Model for Autonomous Driving](https://arxiv.org/abs/2612.28074) — `arxiv:2612.28074` ｜ frontier 82.9 ｜ 2026-12-17
+- [STaR: Learning Radar Semantic Occupancy with Spatially Grounded Temporal Aggregation](https://arxiv.org/abs/2612.27906) — `arxiv:2612.27906` ｜ frontier 82.6 ｜ 2026-12-17
+- [FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving](https://arxiv.org/abs/2612.27577) — `arxiv:2612.27577` ｜ frontier 77.8 ｜ 2026-12-16
+- [LidarCity: LiDAR Simulation in a Procedurally Generated World](https://arxiv.org/abs/2612.27206) — `arxiv:2612.27206` ｜ frontier 77.4 ｜ 2026-12-16
+- [RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction](https://arxiv.org/abs/2612.26376) — `arxiv:2612.26376` ｜ frontier 76.3 ｜ 2026-12-16
+- [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](https://arxiv.org/abs/2612.29249) — `arxiv:2612.29249` ｜ frontier 75.7 ｜ 2026-12-17
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 75.7 ｜ 2026-12-09
+- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 74.9 ｜ 2026-12-13
+- [KART: Key-Value Adapter for Rig Transfer to Generalize a Driving VLA Across Vehicle Platforms](https://arxiv.org/abs/2612.28003) — `arxiv:2612.28003` ｜ frontier 74.0 ｜ 2026-12-17
+- [Sampling-Based Motion Replanning for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.26754) — `arxiv:2612.26754` ｜ frontier 71.8 ｜ 2026-12-16
+- [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](https://arxiv.org/abs/2612.29367) — `arxiv:2612.29367` ｜ frontier 71.5 ｜ 2026-12-17
+- [Tail2Drive: A Collaborative Benchmark for Long-Tail Driving](https://arxiv.org/abs/2612.29206) — `arxiv:2612.29206` ｜ frontier 71.3 ｜ 2026-12-17
+- [PhotoDAgger: On-Policy Distillation of Self-Play Driving Policies into End-to-End Planners via Render-to-Photo Feature Translation](https://arxiv.org/abs/2612.28250) — `arxiv:2612.28250` ｜ frontier 70.8 ｜ 2026-12-17
+- [GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving](https://arxiv.org/abs/2612.28461) — `arxiv:2612.28461` ｜ frontier 70.5 ｜ 2026-12-17
+- [MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset](https://arxiv.org/abs/2612.22690) — `arxiv:2612.22690` ｜ frontier 70.1 ｜ 2026-12-14
+- [DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving](https://arxiv.org/abs/2612.22613) — `arxiv:2612.22613` ｜ frontier 70.1 ｜ 2026-12-14
+- [LaDrive: End-to-End Driving Can Be Simpler Than You Think with World-Action Models](https://arxiv.org/abs/2612.25437) — `arxiv:2612.25437` ｜ frontier 69.3 ｜ 2026-12-15
+- [LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation](https://arxiv.org/abs/2612.24727) — `arxiv:2612.24727` ｜ frontier 69.3 ｜ 2026-12-15
+- [JEPA-SIM: Render-Free Closed-Loop Driving Simulation](https://arxiv.org/abs/2612.27831) — `arxiv:2612.27831` ｜ frontier 69.2 ｜ 2026-12-17
+- [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037) — `arxiv:2612.29037` ｜ frontier 69.0 ｜ 2026-12-18 ｜ ▲14
+- [DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.21380) — `arxiv:2612.21380` ｜ frontier 68.4 ｜ 2026-12-14
+- [DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language](https://arxiv.org/abs/2612.29442) — `arxiv:2612.29442` ｜ frontier 68.0 ｜ 2026-12-17
 
 <!-- aurora:end -->

@@ -12,33 +12,33 @@
 
 ## 主题脉象
 
-共 472 篇 ｜ 前沿分中位 21.8 ｜ 最高 87.9
+共 492 篇 ｜ 前沿分中位 21.6 ｜ 最高 77.1
 
 ## 近期条目（按前沿分，前 24）
 
-- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 87.9 ｜ 2026-12-17
-- [STaR: Learning Radar Semantic Occupancy with Spatially Grounded Temporal Aggregation](https://arxiv.org/abs/2612.27906) — `arxiv:2612.27906` ｜ frontier 82.6 ｜ 2026-12-17
-- [FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving](https://arxiv.org/abs/2612.27577) — `arxiv:2612.27577` ｜ frontier 77.8 ｜ 2026-12-16
-- [LidarCity: LiDAR Simulation in a Procedurally Generated World](https://arxiv.org/abs/2612.27206) — `arxiv:2612.27206` ｜ frontier 77.4 ｜ 2026-12-16
-- [RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction](https://arxiv.org/abs/2612.26376) — `arxiv:2612.26376` ｜ frontier 76.3 ｜ 2026-12-16
-- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 75.7 ｜ 2026-12-09
-- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 74.9 ｜ 2026-12-13
-- [GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving](https://arxiv.org/abs/2612.28461) — `arxiv:2612.28461` ｜ frontier 70.5 ｜ 2026-12-17
-- [LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation](https://arxiv.org/abs/2612.24727) — `arxiv:2612.24727` ｜ frontier 69.3 ｜ 2026-12-15
-- [Cross-Modal Prior-Guided Training with Visual Foundation Models for Unsupervised LiDAR Point Cloud Registration](https://arxiv.org/abs/2612.26093) — `arxiv:2612.26093` ｜ frontier 66.5 ｜ 2026-12-16
-- [ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling](https://arxiv.org/abs/2612.22746) — `arxiv:2612.22746` ｜ frontier 66.4 ｜ 2026-12-14 ｜ ▲1
-- [Objectness-Guided Adaptive Patch Tokenization for Efficient 3D Object Detection and Tracking](https://arxiv.org/abs/2612.28607) — `arxiv:2612.28607` ｜ frontier 66.3 ｜ 2026-12-17
-- [ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving](https://arxiv.org/abs/2612.20007) — `arxiv:2612.20007` ｜ frontier 65.0 ｜ 2026-12-12
-- [RigiTree: Pose-Free 4D Reconstruction of Dynamic Urban Scenes from a Moving Camera Rig](https://arxiv.org/abs/2612.27727) — `arxiv:2612.27727` ｜ frontier 64.6 ｜ 2026-12-17
-- [RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction](https://arxiv.org/abs/2612.21626) — `arxiv:2612.21626` ｜ frontier 64.6 ｜ 2026-12-14
-- [DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception](https://arxiv.org/abs/2612.24207) — `arxiv:2612.24207` ｜ frontier 63.6 ｜ 2026-12-15
-- [Open Perception Error Models for Connected and Autonomous Driving](https://arxiv.org/abs/2612.23484) — `arxiv:2612.23484` ｜ frontier 62.9 ｜ 2026-12-15
-- [Argonaut: Evidence-Aware Multimodal Scenario Mining for Autonomous Driving](https://arxiv.org/abs/2612.23374) — `arxiv:2612.23374` ｜ frontier 62.6 ｜ 2026-12-14
-- [Reins: Agentic Autonomous Driving](https://arxiv.org/abs/2612.22840) — `arxiv:2612.22840` ｜ frontier 61.5 ｜ 2026-12-14 ｜ code↗
-- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 57.8 ｜ 2026-12-04
-- [NAVSIMv2+: When Does LiDAR Help End-to-End Driving?](https://arxiv.org/abs/2612.18155) — `arxiv:2612.18155` ｜ frontier 57.5 ｜ 2026-12-11
-- [A Benchmark of Knowing Unknown Things in Multi-Modal Sensor Streams](https://arxiv.org/abs/2612.25570) — `arxiv:2612.25570` ｜ frontier 56.4 ｜ 2026-12-15
-- [SeaRaV: A Maritime Radar-Vision Benchmark and a Radar-Centric Fusion Framework for Vessel Detection](https://arxiv.org/abs/2612.28132) — `arxiv:2612.28132` ｜ frontier 56.1 ｜ 2026-12-17
-- [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) — `arxiv:2612.17126` ｜ frontier 56.1 ｜ 2026-12-10
+- [SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving](https://arxiv.org/abs/2612.29704) — `arxiv:2612.29704` ｜ frontier 77.1 ｜ 2026-12-17
+- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 75.5 ｜ 2026-12-17
+- [Driving-LRM: 4D Large Reconstruction Model for Driving Scenes](https://arxiv.org/abs/2612.35513) — `arxiv:2612.35513` ｜ frontier 72.1 ｜ 2026-12-21
+- [LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments](https://arxiv.org/abs/2612.34945) — `arxiv:2612.34945` ｜ frontier 71.4 ｜ 2026-12-21
+- [Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation](https://arxiv.org/abs/2612.31680) — `arxiv:2612.31680` ｜ frontier 71.2 ｜ 2026-12-18
+- [STaR: Learning Radar Semantic Occupancy with Spatially Grounded Temporal Aggregation](https://arxiv.org/abs/2612.27906) — `arxiv:2612.27906` ｜ frontier 70.2 ｜ 2026-12-17
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 68.4 ｜ 2026-12-09
+- [MapMT: Boosting Label Efficiency of Vectorized HD Map Construction via Semi-Supervised Learning](https://arxiv.org/abs/2612.33195) — `arxiv:2612.33195` ｜ frontier 67.0 ｜ 2026-12-20
+- [RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines](https://arxiv.org/abs/2612.35290) — `arxiv:2612.35290` ｜ frontier 66.8 ｜ 2026-12-21
+- [FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving](https://arxiv.org/abs/2612.27577) — `arxiv:2612.27577` ｜ frontier 65.7 ｜ 2026-12-16
+- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 65.7 ｜ 2026-12-13
+- [LidarCity: LiDAR Simulation in a Procedurally Generated World](https://arxiv.org/abs/2612.27206) — `arxiv:2612.27206` ｜ frontier 65.4 ｜ 2026-12-16
+- [RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction](https://arxiv.org/abs/2612.26376) — `arxiv:2612.26376` ｜ frontier 64.5 ｜ 2026-12-16
+- [Autonomous Data Gathering with Radio Occupancy Planner](https://arxiv.org/abs/2612.34802) — `arxiv:2612.34802` ｜ frontier 61.3 ｜ 2026-12-21
+- [Rectifying Class-Agnostic Supervision for Open-Vocabulary 3D Occupancy Prediction](https://arxiv.org/abs/2612.30791) — `arxiv:2612.30791` ｜ frontier 60.9 ｜ 2026-12-18
+- [CoWM-Forecast: A Collaborative Occupancy World Model for Dynamic 4D Scene Forecasting](https://arxiv.org/abs/2612.29959) — `arxiv:2612.29959` ｜ frontier 60.8 ｜ 2026-12-18
+- [Enhancing 3D Visual SLAM via Roadside Infrastructure and Cloud-aggregated References](https://arxiv.org/abs/2612.32457) — `arxiv:2612.32457` ｜ frontier 60.7 ｜ 2026-12-19
+- [Toward Autonomous Navigation for Agriculture Robots in Orchard Farming](https://arxiv.org/abs/2612.33983) — `arxiv:2612.33983` ｜ frontier 59.9 ｜ 2026-12-21
+- [GaugeLift: Correcting Two Cancelling Errors in Training-Free 3D Object Localization](https://arxiv.org/abs/2612.32052) — `arxiv:2612.32052` ｜ frontier 58.9 ｜ 2026-12-19
+- [Beyond Single-Agent Tricks: Harnessing Multi-Agent Synergy for Self-Supervised Collaborative 3D Object Detection](https://arxiv.org/abs/2612.33297) — `arxiv:2612.33297` ｜ frontier 58.5 ｜ 2026-12-20
+- [LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation](https://arxiv.org/abs/2612.24727) — `arxiv:2612.24727` ｜ frontier 58.2 ｜ 2026-12-15
+- [GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving](https://arxiv.org/abs/2612.28461) — `arxiv:2612.28461` ｜ frontier 57.9 ｜ 2026-12-17
+- [Evidential- and Particle-Based Drivable Dynamic Occupancy Grid](https://arxiv.org/abs/2612.31585) — `arxiv:2612.31585` ｜ frontier 57.3 ｜ 2026-12-18
+- [ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling](https://arxiv.org/abs/2612.22746) — `arxiv:2612.22746` ｜ frontier 56.0 ｜ 2026-12-14 ｜ ▲1
 
 <!-- aurora:end -->

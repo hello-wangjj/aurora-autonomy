@@ -6,13 +6,10 @@
 
 <!-- aurora:begin -->
 
-## 待精读（97 篇）
+## 待精读（96 篇）
 
-### 端到端与世界模型（52 篇）
+### 端到端与世界模型（51 篇）
 
-- [ ] **arxiv:2612.40282** — Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving（relevance 83.4）
-  命中：vision-language-action、vla、planning、trajectory ｜ frontier 78.0 ｜ 2026-12-24 ｜ 无开源/会议信息
-  动作：`python -m src.pipeline fetch arxiv:2612.40282` → paper-analyzer 精读
 - [ ] **arxiv:2612.38396** — Driving-OPD: Learning Complementary Driving Experts with Reward Variance-Aware RL and On-Policy Distillation（relevance 82.4）
   命中：end-to-end autonomous、vision-language-action、vla、planning、trajectory、reinforcement learning ｜ frontier 74.8 ｜ 2026-12-23 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2612.38396` → paper-analyzer 精读
@@ -317,9 +314,9 @@
   命中：closed-loop、open-loop、benchmark、dataset ｜ frontier 36.6 ｜ 2026-10-13 ｜ 无开源/会议信息
   动作：`python -m src.pipeline fetch arxiv:2609.39601` → paper-analyzer 精读
 
-## 已完成精读（0 篇）
+## 已完成精读（1 篇）
 
-（空）
+- [x] **arxiv:2612.40282** — Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving（产物：content/papers/arXiv_2612.40282/）
 
 <!-- aurora:end -->
 

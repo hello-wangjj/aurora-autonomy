@@ -84,4 +84,4 @@
 - 已完成：P2-a `generate` 数据锚点 + 首页近 7 天（重跑字节级幂等）；P2-c 新闻同题去重（2444→2424）；P2-e 错别字；P3 smoke test 8+2 用例 + ci workflow；P2-b 方案 A（`min_card_relevance=60`，旧卡保留）；P2-d RSS 换源（The Verge Transportation + IEEE Spectrum Robotics，4/4 实测通过）
 - 已完成：P0 仓库转 public + Pages 上线 <https://hello-wangjj.github.io/aurora-autonomy/>（首页/看板/主题/周报/行业 全部 200）
 - 已完成：P1 `min_relevance` 70 + 雷达豁免 60（队列 254→97，雷达 10 篇保留）；已 `fetch` `arXiv_2612.40282.pdf`
-- 待完成：P1 精读分析（PaddleOCR 缺 `PADDLEOCR_TOKEN`，待确认 PDF 解析方式）
+- 已完成：P1 精读闭环——`content/papers/arXiv_2612.40282/`（PaddleOCR 8 页底稿 + 分析报告 + 4 张矢量裁剪图 + PyTorch 参考实现，实测 demo 通过）；`generate` 后队列自动转为「已完成精读（1 篇）」

@@ -6,7 +6,11 @@
 
 ## 导读（人工维护，生成器不碰）
 
-（待写：这个主题的技术脉络、值得追的原因与个人判断。）
+**技术脉络**：这个方向大致走了三步——① 模块化/矢量化规划（CARLA、nuScenes 把问题立起来，VAD、UniAD 把感知-预测-规划塞进一个可端到端训练的框架）；② VLA 范式（DriveVLM、DriveLM、TransFuser/TCP 等把语言与动作接上，但显式文本 CoT 带来延迟与符号化信息损失）；③ 潜世界状态与潜 CoT（LaST-VLA、VADv2、GAIA-1、DriveDreamer 等用隐 token/世界模型做推理，PAIR 这类工作则进一步把自车状态与动态-几何交互显式化）。
+
+**值得追的原因**：前沿已经从「能不能端到端开」转向「推理表示是否物理接地、是否可解释、是否安全」：本周高分条目集中在潜世界模型、交互建模、蒸馏/验证（SpecDrive、Driving-OPD、Self-Evolving Agentic Verification、PAIR）；经典种子层已收齐 UniAD/VAD/VADv2/TransFuser/TCP/DriveVLM/DriveLM/GAIA-1/DriveDreamer/RT-2/LaST-VLA 等基线，先读经典再看新文能避免被术语绕晕。
+
+**个人判断（2026-12-28）**：短期最值得盯的是「潜表示 + 显式交互/约束」与「评测从开环转向闭环」两条线；读新文时优先看它相对经典基线的净收益与负面结果（例如首篇精读的 PAIR 在 nuScenes 只有小幅场景依赖增益、NAVSIM V2 总分反而下降），别被开环 ADE/FDE 的微小差异带走。
 
 <!-- aurora:begin -->
 

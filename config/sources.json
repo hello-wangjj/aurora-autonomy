@@ -43,8 +43,12 @@
         "url": "https://techcrunch.com/category/transportation/feed/"
       },
       {
-        "name": "The Robot Report",
-        "url": "https://www.therobotreport.com/feed/"
+        "name": "The Verge Transportation",
+        "url": "https://www.theverge.com/rss/transportation/index.xml"
+      },
+      {
+        "name": "IEEE Spectrum Robotics",
+        "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
       }
     ],
     "days_lookback": 14,
@@ -168,6 +172,7 @@
   "knowledge": {
     "note": "P3 知识库生成参数：min_card_score 是论文卡片分数线（frontier ≥ 值才建卡，当前约前 15%，已建卡片不随分数回写）；topic_index_size 是主题页条目索引条数（按前沿分取前 K）。",
     "min_card_score": 60,
+    "min_card_relevance": 60,
     "topic_index_size": 24
   },
   "digest": {

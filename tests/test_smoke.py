@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from src.generate.digest import data_anchor, recent_selection, render_digest
+from src.generate.knowledge import render_paper_cards
 from src.generate.queue import render_queue
 from src.generate.site import render_site
 from src.models import Record, dedupe_news
@@ -174,6 +175,37 @@ class GenerateSmokeTest(unittest.TestCase):
             self.assertIn("已完成精读（1 篇）", text)
             self.assertIn("arxiv:2612.00001", text)
             self.assertNotIn("arxiv:2612.00002", text)  # relevance 40 低于队列阈值
+
+    def test_card_relevance_gate(self) -> None:
+        recs = [
+            _make("arxiv:clean", title="Good driving paper", frontier=80.0, meta={"relevance": 70.0}),
+            _make("arxiv:lowrel", title="Low relevance paper", frontier=80.0, meta={"relevance": 50.0}),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            created, skipped = render_paper_cards(recs, Path(tmp))
+            self.assertEqual([p.name for p in created], ["arXiv_clean.md"])
+            self.assertEqual(skipped, 0)
+
+    def test_queue_radar_exemption(self) -> None:
+        # 主阈值 70：65 分普通论文不进；62 分雷达论文靠快速筛选豁免（≥60）进
+        recs = [
+            _make(
+                "arxiv:radar-mid",
+                title="4D radar detector for driving",
+                frontier=30.0,
+                meta={"relevance": 62.0, "read_domain": "radar-fusion", "read_hits": ["radar"]},
+            ),
+            _make(
+                "arxiv:plain-mid",
+                title="Plain driving policy",
+                frontier=30.0,
+                meta={"relevance": 65.0, "read_domain": "e2e-world-model", "read_hits": ["vla"]},
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            text = render_queue(recs, Path(tmp)).read_text(encoding="utf-8")
+            self.assertIn("arxiv:radar-mid", text)
+            self.assertNotIn("arxiv:plain-mid", text)
 
     def test_site_idempotent(self) -> None:
         recs = dedupe_news(_fixture())

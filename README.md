@@ -50,7 +50,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 
 ## 精读工作流
 
-`python -m src.pipeline generate` 会按 `config/reading_profile.json`（精读兴趣画像：方向 + 关键词 + 阈值 + skip 列表）给全部论文算 relevance，生成 `content/papers/queue.md` 精读队列——按方向分组、标注命中原因、自动跟踪状态（待精读 / 已下载 / 已完成）：
+`python -m src.pipeline generate` 会按 `config/reading_profile.json`（精读兴趣画像：方向 + 关键词 + 阈值 + skip 列表）给全部论文算 relevance，生成 `content/papers/queue.md` 精读队列——按方向分组、标注命中原因、自动跟踪状态（待精读 / 已下载 / 已完成）；快速筛选命中项（如雷达）可用 `quick_filter_min_relevance` 单独设豁免阈值：
 
 1. 在 `queue.md` 里挑一篇 → `python -m src.pipeline fetch arxiv:<id>` → PDF 落在 `content/papers/arXiv_<id>.pdf`，随 git 跟踪（已存在即跳过 = 版本固化，精读报告引用的原文不随 arXiv 更新漂移）
 2. 把该 PDF 路径喂给 `paper-analyzer` 技能精读 → 产物自动落在同目录 `content/papers/arXiv_<id>/`，git 跟踪；队列里该篇自动转入「已完成」
@@ -62,7 +62,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 `generate` 在 `content/` 里维护知识库骨架——人工正文优先，生成器只写锚点内生成区（`<!-- aurora:begin/end -->` 之间整段重建，之外永不碰）：
 
 - `content/topics/<id>.md`：四主题页。「导读」是人工区；条目索引为生成区（主题脉象 + 按前沿分前 24 条）
-- `content/papers/arXiv_<id>.md`：高分论文卡片（frontier ≥ 60，约前 15%），摘要/链接/标签/信号快照。已存在即跳过、不随分数回写，笔记区随便写
+- `content/papers/arXiv_<id>.md`：高分论文卡片（新建双闸：frontier ≥ 60 且 relevance ≥ 60，约前 15%），摘要/链接/标签/信号快照。已存在即跳过、不随分数回写，笔记区随便写
 - `content/digests/YYYY-Wnn.md`：周报。数据锚点（最新 `collected_at`）所在 ISO 周（UTC）发布条目按前沿分汇总，论文取前 12 + 行业条目；「编者按」人工区，旧周文件不回写。生成结果只由 `data/` 决定，重跑幂等
 
 阈值与条数在 `config/sources.json` → `knowledge` / `digest`。

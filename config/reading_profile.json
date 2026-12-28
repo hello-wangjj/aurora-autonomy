@@ -62,7 +62,8 @@
       ]
     }
   ],
-  "min_relevance": 60,
+  "min_relevance": 70,
+  "quick_filter_min_relevance": {"radar": 60},
   "skip_ids": [],
   "skip_note": "明确不想精读的 arXiv id（arxiv:2609.xxxxx），从队列永久排除。"
 }

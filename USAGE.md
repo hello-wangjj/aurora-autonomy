@@ -70,7 +70,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 **锚点规则**：`<!-- aurora:begin -->` … `<!-- aurora:end -->` 之间是生成区，每次 generate
 整段重建；标记之外生成器**永不碰**。每文件恰好一个锚点对。
 
-高分论文卡片是**快照**：frontier ≥ `min_card_score` 时创建、之后不随分数回写（实时分数看
+高分论文卡片是**快照**：frontier ≥ `min_card_score` 且 relevance ≥ `min_card_relevance` 时创建、之后不随分数回写（实时分数看
 站点）。想让某张卡按当前数据重建：删掉该 md 再 generate（笔记先备份，重建即失）。
 
 ## 7. 调配置

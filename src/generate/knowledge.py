@@ -1,8 +1,10 @@
 """知识库骨架生成：records → content/topics/<id>.md + content/papers/<id>.md。
 
 主题页：锚点外「导读」人工区 + 锚点内条目索引生成区（按前沿分取前 K，
-整段重建）。论文卡片：frontier ≥ min_card_score 的快照（摘要 + 链接 +
-标签 + 信号 + 空白笔记区），已存在即跳过——卡片是知识锚点不是实时视图，
+整段重建）。论文卡片：frontier ≥ min_card_score 且 relevance ≥
+min_card_relevance 的快照（摘要 + 链接 + 标签 + 信号 + 空白笔记区），
+新卡门槛同时卡「当时热」和「值得精读」，把比例压在约前 15%；已存在即
+跳过——卡片是知识锚点不是实时视图，
 分数漂移与重新打标都不回写（实时分数看 site/papers/），写进卡片的
 人工笔记天然安全。阈值与条数见 config/sources.json → knowledge。
 """
@@ -87,7 +89,9 @@ def render_topics(records: list[Record], content_dir: Path) -> list[Path]:
     return written
 
 
-def _card_markdown(rec: Record, topic_names: dict[str, str], threshold: float) -> str:
+def _card_markdown(
+    rec: Record, topic_names: dict[str, str], threshold: float, min_relevance: float
+) -> str:
     meta = rec.meta or {}
     rel = f" ｜ **relevance**：{meta['relevance']}" if meta.get("relevance") is not None else ""
     seen = meta.get("sources") or []
@@ -109,7 +113,8 @@ def _card_markdown(rec: Record, topic_names: dict[str, str], threshold: float) -
     lines = [
         f"# {rec.title}",
         "",
-        f"> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ {threshold:g}），"
+        f"> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ {threshold:g}、"
+        f"relevance ≥ {min_relevance:g}），"
         "生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。",
         "",
         f"- **id**：`{rec.id}`",
@@ -129,7 +134,9 @@ def _card_markdown(rec: Record, topic_names: dict[str, str], threshold: float) -
 def render_paper_cards(records: list[Record], content_dir: Path) -> tuple[list[Path], int]:
     """为高分论文建卡（content/papers/arXiv_<id>.md，已存在即跳过）。
     返回（新建路径列表, 已存在跳过数）。"""
-    threshold = float(load_sources_config().get("knowledge", {}).get("min_card_score", 60))
+    knowledge_cfg = load_sources_config().get("knowledge", {})
+    threshold = float(knowledge_cfg.get("min_card_score", 60))
+    min_relevance = float(knowledge_cfg.get("min_card_relevance", 0))
     topic_names = {t["id"]: t.get("name", t["id"]) for t in load_topics_config()["topics"]}
     papers_dir = content_dir / "papers"
     papers_dir.mkdir(parents=True, exist_ok=True)
@@ -138,10 +145,12 @@ def render_paper_cards(records: list[Record], content_dir: Path) -> tuple[list[P
     for rec in records:
         if rec.type != "paper" or rec.frontier_score < threshold:
             continue
+        if float(rec.meta.get("relevance") or 0) < min_relevance:
+            continue
         path = papers_dir / _card_filename(rec.id)
         if path.exists():
             skipped += 1
             continue
-        path.write_text(_card_markdown(rec, topic_names, threshold), encoding="utf-8")
+        path.write_text(_card_markdown(rec, topic_names, threshold, min_relevance), encoding="utf-8")
         created.append(path)
     return created, skipped

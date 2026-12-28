@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..models import Record
+from ..classify import matching_keywords
+from ..models import Record, load_topics_config
 from ..triage import load_reading_profile
 from .anchor import render_generated, write_with_anchors
 
@@ -48,6 +49,30 @@ def _entry(rec: Record, papers_dir: Path) -> str:
         f"  命中：{hits} ｜ frontier {rec.frontier_score} ｜ {rec.published_at[:10]} ｜ {repro_txt}\n"
         f"  动作：{action}"
     )
+
+
+def _candidates(records: list[Record]) -> list[Record]:
+    """精读候选：relevance ≥ min_relevance；另加快速筛选豁免（如雷达：
+    命中 quick_filters 关键词且 relevance ≥ quick_filter_min_relevance[id]）。"""
+    profile = load_reading_profile()
+    threshold = float(profile.get("min_relevance", 45))
+    qf_min = profile.get("quick_filter_min_relevance") or {}
+    quick = {
+        f["id"]: f.get("keywords", [])
+        for f in load_topics_config().get("quick_filters", [])
+    }
+    out: list[Record] = []
+    for rec in records:
+        rel = float(rec.meta.get("relevance") or 0)
+        if rel >= threshold:
+            out.append(rec)
+            continue
+        text = f"{rec.title} {rec.abstract}"
+        for fid, min_rel in qf_min.items():
+            if rel >= float(min_rel) and matching_keywords(quick.get(fid, []), text):
+                out.append(rec)
+                break
+    return out
 
 
 def _render_body(records: list[Record], papers_dir: Path) -> str:
@@ -91,8 +116,7 @@ def _render_body(records: list[Record], papers_dir: Path) -> str:
 
 def render_queue(records: list[Record], content_dir: Path) -> Path:
     """全量重写 queue.md 的生成区；无文件时创建骨架。返回写入路径。"""
-    threshold = float(load_reading_profile().get("min_relevance", 45))
-    candidates = [r for r in records if float(r.meta.get("relevance") or 0) >= threshold]
+    candidates = _candidates(records)
 
     papers_dir = content_dir / "papers"
     papers_dir.mkdir(parents=True, exist_ok=True)

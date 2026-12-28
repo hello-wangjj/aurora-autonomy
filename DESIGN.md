@@ -92,7 +92,7 @@ flowchart LR
 | alphaXiv | `/v1/search/paper` 公开 JSON | 每周 2 次 | 存量富元数据补充（摘要/github_url/metrics） |
 | HF Daily Papers | `daily_papers` API | 每周 2 次 | 社区热点信号（关键词双闸过滤） |
 | Hacker News | Algolia 搜索 | 每周 2 次 | 行业热议与产品动态代理信号 |
-| 行业 RSS | 各厂博客/媒体 feed | 每周 2 次 | Waymo、TechCrunch、The Robot Report |
+| 行业 RSS | 各厂博客/媒体 feed | 每周 2 次 | Waymo、TechCrunch、The Verge Transportation、IEEE Spectrum Robotics |
 | 人工补录 | `content/` 手工文件 | 随时 | 精读笔记、深度评述 |
 
 节奏：每周 2 次（建议周二 / 周五），与打工人的 review 节奏对齐。不漏论文的保证是

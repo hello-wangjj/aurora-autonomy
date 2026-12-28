@@ -85,5 +85,5 @@
 - 已完成：P0 仓库转 public + Pages 上线 <https://hello-wangjj.github.io/aurora-autonomy/>（首页/看板/主题/周报/行业 全部 200）
 - 已完成：P1 `min_relevance` 70 + 雷达豁免 60（队列 254→97，雷达 10 篇保留）；已 `fetch` `arXiv_2612.40282.pdf`
 - 已完成：P1 精读闭环——`content/papers/arXiv_2612.40282/`（PaddleOCR 8 页底稿 + 分析报告 + 4 张矢量裁剪图 + PyTorch 参考实现，实测 demo 通过）；`generate` 后队列自动转为「已完成精读（1 篇）」
-- 已完成：P1 人工区示例收尾——已补 `content/topics/e2e-vla.md`「导读」与 `content/digests/2026-W52.md`「编者按」，`generate` 重跑后人工区仍保留（其余 3 篇主题导读、其余周报编者按与卡片笔记仍为人工区待写，属设计而非流水线缺陷）
+- 已完成：P1 人工区推进——主题导读 **4/4** 已写（e2e-vla + perception-fusion + industry + datasets-sim）；周报编者按 **13/14** 已写（W40–W52，W53 本周未结束留待下周）；已精读的 `arXiv_2612.40282` 已写入卡片笔记（其余卡片笔记随精读节奏补，属人工区设计）
 - 保留约定：卡片存量按当时决定不归档（当前 799 张 / 1803 篇 = 44.3%；新卡双闸只约束新建卡片）；`frontier_score` 保持时间热度原义，经典种子靠 `meta.classic` 标识

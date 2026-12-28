@@ -177,7 +177,7 @@ flowchart LR
 
 ## 执行记录（2026-12-28）
 
-- **P0**：`reports/aurora-radar-reconciliation.md`（ad，gitignore）——README 宽松正则 62 个唯一 arXiv id（严格冒号 53）；与 aurora 交集 3（`1812.05784` / `1903.11027` / `2203.17270`）、缺口 59；新口径 feed 漏斗 `1741 → 75 → 50 → 43`；缺 arXiv id 的表格条目行 155 行（已附清单）。
+- **P0**：`reports/aurora-radar-reconciliation.md`（ad，gitignore）——README 宽松正则 62 个唯一 arXiv id（严格冒号 53）；与 aurora 交集 3（`1812.05784` / `1903.11027` / `2203.17270`）、缺口 59；新口径 feed 漏斗 `1741 → 75 → 50 → 43`（P0 时点为扩词表前的画像，仅作快照；P1 词表对齐后最终漏斗为 `1741 → 75 → 62 → 55`，再按 `MAX_ITEMS=50` 截断）；缺 arXiv id 的表格条目行 155 行（已附清单）。
 - **P1**：`config/reading_profile.json` radar-fusion 词表按十域对齐（排除裸 `music`/`kalman filter`/`occupancy grid`/`dbscan`/`beamforming`/`calibration`/`clutter` 等跨域泛词）；`apply_scores` 加可选 `now`，新增 `rescore` 子命令（锚定 `data_anchor`）；rescore 连跑两次字节一致；`read_domain` 迁移 7 篇（closed-loop→radar 4、occupancy-bev→radar 3）；unittest 17 项通过。
 - **P2**：新增 `src/generate/radar_feed.py`；`site/feeds/radar.json` schema 1 / anchor 2026-12-28 / count 50；重跑 SHA-256 一致（`C42C59C9…`）；unittest 覆盖筛选/排序/截断/幂等/空库。
 - **P3**：ad 新增 `scripts/sync_radar_feed.py`；实跑真实 feed：50 条 → scope 内 39 / scope 过滤 11 / 已在库 0 / 新候选 39；合成样本 BEVFormer `2203.17270` 判已在库；错路径 / 坏 JSON / schema≠1 三组异常均退出码 2 且不覆盖既有 inbox；`reports/radar_frontier_inbox.md` 在 gitignore 目录（不入库）。

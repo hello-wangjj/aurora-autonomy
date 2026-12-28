@@ -138,10 +138,10 @@ flowchart LR
 1. `type == "paper"` 且 `id` 以 `arxiv:` 开头；
 2. `title + abstract` 命中 `config/topics.json` → `quick_filters` 中 `id == "radar"` 的关键词（`classify.matching_keywords`），命中词记为 `quick_hits`；
 3. `title + abstract` 命中 `reading_profile.json` 中 `radar-fusion` 兴趣的关键词数 `>= MIN_RADAR_HITS`（初值 2），命中词记为 `read_hits`（在 feed 模块内直接算，**不依赖** `meta.read_domain` / `meta.relevance` 的 60 分门槛）；
-4. `published_at` 不早于 `anchor - WINDOW_DAYS`，其中 `anchor = data_anchor(records)`（全部记录 `collected_at` 的最大日期，与周报同口径）；`published_at` 缺失或不可解析的排除；
+4. `published_at` 落在 `[anchor - (WINDOW_DAYS - 1), anchor]`（含锚点日共 120 天，即代码 `start = anchor - timedelta(days=WINDOW_DAYS - 1)`），其中 `anchor = data_anchor(records)`（全部记录 `collected_at` 的最大日期，与周报同口径）；`published_at` 缺失、不可解析或晚于锚点日的排除；
 5. 排序 `(-relevance, -published_at, id)`（`relevance` 取 `meta.relevance`，仅用于排序与展示），截断 `MAX_ITEMS`。
 
-**为什么不用 `relevance >= 60` 当入选门槛**：`relevance = 0.6×(命中数/4) + 0.3×(frontier/100) + 0.1×复现性`，单命中一个 `radar` 的理论上限仅 ~55 分，会漏掉大量雷达主线论文（实测当前数据：radar quick-filter 命中的 75 篇 arXiv paper 里 relevance ≥ 60 仅 11 篇、120 天内仅 7 条，且只有 3 条 `read_domain=radar-fusion`）。按规则 2+3（`MIN_RADAR_HITS=2`）+ 120 天窗口，当前数据下约 43 条，量级合理。
+**为什么不用 `relevance >= 60` 当入选门槛**：`relevance = 0.6×(命中数/4) + 0.3×(frontier/100) + 0.1×复现性`，单命中一个 `radar` 的理论上限仅 ~55 分，会漏掉大量雷达主线论文（实测当前数据：radar quick-filter 命中的 75 篇 arXiv paper 里 relevance ≥ 60 仅 11 篇、120 天内仅 7 条，且只有 3 条 `read_domain=radar-fusion`）。按规则 2+3（`MIN_RADAR_HITS=2`）+ 120 天窗口：扩词表前约 43 条；词表对齐后漏斗 `1741 → 75 → 62 → 55`，按 `MAX_ITEMS=50` 截断。量级合理。
 
 `WINDOW_DAYS`、`MAX_ITEMS`、`MIN_RADAR_HITS` 先作为模块常量（建议初值 120 天 / 50 条 / 2）；出现真实调参需求再进配置。
 

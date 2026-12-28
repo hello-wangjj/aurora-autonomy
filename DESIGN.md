@@ -109,12 +109,15 @@ frontier 分数（半衰期 10 天）随每次采集全量重算，时效性不�
 
 ```bash
 python -m src.pipeline collect    # 采集 → 打标/评分/分诊 → 域闸归档
-python -m src.pipeline generate   # data → content/（精读队列 + 知识库 + 周报）+ site/
+python -m src.pipeline generate   # data → content/（精读队列 + 知识库 + 周报）+ site/（含 feeds/radar.json）
+python -m src.pipeline rescore    # 离线重算打标/评分/分诊（时间锚定 data_anchor，重跑幂等）
 python -m src.pipeline fetch arxiv:<id>   # 下载单篇 PDF（精读用）
 python -m src.serve               # 本地预览 site/
 ```
 
-增量规则：有 arXiv id 的记录统一 `arxiv:<id>` canonical id，同 id 幂等合并（incoming 优先、补缺、meta.sources 追加）；topics / frontier_score / relevance 每次全量重算，配置改动即全库生效。
+增量规则：有 arXiv id 的记录统一 `arxiv:<id>` canonical id，同 id 幂等合并（incoming 优先、补缺、meta.sources 追加）；topics / frontier_score / relevance 每次全量重算，配置改动即全库生效；只改配置不想联网时跑 `rescore`（同一重算链，frontier 时间锚定 `data_anchor`，重跑字节一致）。
+
+雷达前沿 feed：`generate` 产出 `site/feeds/radar.json`（schema v1，锚点取数据水位，重跑幂等），供 `D:/UGit/MOT/autonomous_driving` 的 `scripts/sync_radar_feed.py` 消费。跨仓单向：aurora 只生产公开产物，不写 ad；雷达学习域论文精读 SSOT 在 ad 的 `perception/radar/resources/papers/`。
 
 ## 5. 站点视觉方向
 
@@ -173,7 +176,7 @@ aurora-autonomy/
     classify.py        # 主题打标（强词命中 + 泛词需共现；零命中为空＝未分类）
     score.py           # frontier 分数
     triage.py          # 精读分诊 relevance
-    pipeline.py        # collect / generate / fetch 入口
+    pipeline.py        # collect / generate / fetch / rescore 入口
     serve.py           # 本地预览 site/
     collectors/
       common.py        # arXiv id 归一 / Atom 解析 / 时间工具
@@ -183,6 +186,7 @@ aurora-autonomy/
     generate/
       anchor.py        # 锚点区读写：生成区整段重建，锚点外人工区不碰（queue/topics/digest 共用）
       queue.py         # 精读队列（已实现）
+      radar_feed.py    # 雷达前沿只读 feed（site/feeds/radar.json，供 autonomous_driving 消费）
       site.py          # 整站（P4：首页/看板/主题/周报/行业）
       knowledge.py     # 主题页骨架 + 高分论文卡片（P3）
       digest.py        # 周报 YYYY-Wnn（P3）
@@ -190,7 +194,7 @@ aurora-autonomy/
   content/             # 生成 + 手工知识库 Markdown
     papers/            # 精读工作区：queue.md + arXiv_<id>.md 卡片（高分快照）+ arXiv_<id>.pdf（git 跟踪，版本固化）+ arXiv_<id>/ 产物
     topics/ industry/ digests/
-  site/                # 生成的整站（git 跟踪，可直接托管，P4）
+  site/                # 生成的整站（git 跟踪，可直接托管，P4；含 feeds/radar.json）
   scripts/             # 可选薄封装
 ```
 

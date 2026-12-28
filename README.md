@@ -25,6 +25,7 @@
 python -m src.pipeline collect    # 采集 → data/records.jsonl
 python -m src.pipeline generate   # data → content/ + site/
 python -m src.pipeline            # 上面两步
+python -m src.pipeline rescore    # 离线重算打标/评分/分诊（改配置后用，不联网；时间锚定 data_anchor）
 python -m src.pipeline fetch arxiv:2609.39841   # 下载单篇 PDF（精读用）
 python -m src.serve               # 预览站点
 ```
@@ -38,6 +39,7 @@ python -m src.serve               # 预览站点
 - `/topics/` 主题：四方向脉象 + 各自按前沿分前 5 条目
 - `/digests/` 周报：按周归档索引，每周一页（与 `content/digests/` 同口径）
 - `/industry/` 行业：行业动态（HN / RSS，来源徽章 + ▲/💬 热度）+ 行业相关论文
+- `/feeds/radar.json` 雷达前沿只读 feed（schema v1）：`quick_filters.radar` 命中 ∧ `radar-fusion` 命中词数 ≥ 2 ∧ 数据锚点往前 120 天，按 relevance / 日期排序截前 50；供 `autonomous_driving` 候选池消费（锚点为数据水位，重跑幂等）
 
 ```bash
 python -m src.pipeline generate   # 重新生成 site/
@@ -69,6 +71,13 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 - `content/digests/YYYY-Wnn.md`：周报。数据锚点（最新 `collected_at`）所在 ISO 周（UTC）发布条目按前沿分汇总，论文取前 12 + 行业条目；经典种子不进周报（不产生历史单篇周页）；「编者按」人工区，旧周文件不回写。生成结果只由 `data/` 决定，重跑幂等
 
 阈值与条数在 `config/sources.json` → `knowledge` / `digest`。
+
+## 与 autonomous_driving 联动
+
+- 生产端：`python -m src.pipeline generate` 同时产出 `site/feeds/radar.json`（GitHub Pages 公开 URL：`https://hello-wangjj.github.io/aurora-autonomy/feeds/radar.json`）。
+- 消费端：`D:/UGit/MOT/autonomous_driving/scripts/sync_radar_feed.py --feed <路径或 URL>` 按学习域 scope 过滤并扫描 radar README 的 `arXiv:xxxx` 去重，产物写 `reports/radar_frontier_inbox.md`（ad 的 gitignore 目录，非 SSOT 候选池，不写任何人工账本）。
+- **归属约定**：雷达学习域论文的精读工作区 SSOT 在 `D:/UGit/MOT/autonomous_driving/perception/radar/resources/papers/`；aurora 仅做发现、采集、队列与非雷达知识卡，不重复做同篇深度精读。
+- 设计/计划：`docs/linkage-autonomous-driving/DESIGN.md`、`PLAN.md`。
 
 ## 跟踪主题
 

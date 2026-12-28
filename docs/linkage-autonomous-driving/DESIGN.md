@@ -1,6 +1,6 @@
 # Aurora × autonomous_driving 联动设计（草案）
 
-> 状态：**草案，待审核**（2026-12-28）｜配套计划见 [PLAN.md](./PLAN.md)
+> 状态：**已实施**（2026-12-28，P0–P4 按本设计落地）｜配套计划见 [PLAN.md](./PLAN.md)
 > 范围：`D:/UGit/aurora-autonomy`（下称 aurora）与 `D:/UGit/MOT/autonomous_driving`（下称 ad）之间的联动。
 > 本设计只描述架构与契约，不包含实施代码；实施按 PLAN.md 分阶段推进。
 
@@ -198,7 +198,7 @@ flowchart LR
 
 - 现状：relevance 只在 `collect` 时全量重算（需联网采集）；只改 `reading_profile.json` 无法离线生效。
 - 新增：`python -m src.pipeline rescore` → 读 `data/records.jsonl` → `apply_classification` → `apply_scores(records, now=<anchor>)` → `apply_relevance` → `save_records`，不联网，不增删记录。
-- **时间锚定**：`src/score.py` 的 `apply_scores()` 现在内部取 `datetime.now()` 重算 `frontier_score`（10 天半衰期），直接复用会让 `rescore` 随运行时刻漂移（隔一小时 diff 就可能变，也污染「换词表效果」的归因）。因此给 `score_record()` / `apply_scores()` 增加可选 `now` 参数（默认仍为 `datetime.now()`，collect 行为不变），`rescore` 传 `data_anchor(records)` 对应的 UTC 时刻（如 `anchor` 日 23:59:59 UTC），使重算跨时间字节一致。
+- **时间锚定**：`src/score.py` 的 `apply_scores()` 现在内部取 `datetime.now()` 重算 `frontier_score`（10 天半衰期），直接复用会让 `rescore` 随运行时刻漂移（隔一小时 diff 就可能变，也污染「换词表效果」的归因）。`score_record(record, now=None)` 已有可选 `now` 参数（缺省取 `datetime.now()`）；只需给 `apply_scores(records, now=None)` 增加可选 `now` 参数并透传给 `score_record`（collect 调用不传，行为不变），`rescore` 传 `data_anchor(records)` 对应的 UTC 时刻（如 `anchor` 日 23:59:59 UTC），使重算跨时间字节一致。
 - 语义与 collect 的重算链一致（仅不重做域闸与新闻去重，不增删记录）；`generate` 仍需另跑（或文档提示 `rescore` 后跑 `generate` 看 queue/site 变化）。
 - 范围边界：只加这一个子命令，不重构 pipeline 其他部分。
 
@@ -219,7 +219,7 @@ flowchart LR
 |---|---|
 | `config/reading_profile.json` | 修订 `radar-fusion` 关键词 + `_comment` 注明词表来源 |
 | `src/pipeline.py` | 新增 `rescore` 子命令；`generate()` 调 `render_radar_feed` |
-| `src/score.py` | `score_record` / `apply_scores` 增加可选 `now` 参数（供 `rescore` 锚定数据水位，collect 默认行为不变） |
+| `src/score.py` | `apply_scores` 增加可选 `now` 参数并透传 `score_record`（`score_record` 已有 `now`；供 `rescore` 锚定数据水位，collect 默认行为不变） |
 | `src/generate/radar_feed.py`（新） | feed 生成模块（筛选/排序/JSON/原子写） |
 | `tests/test_smoke.py` | 新增 feed 生成/筛选/幂等/空库测试；rescore 相关测试（如适用） |
 | `README.md` / `USAGE.md` / `DESIGN.md` | 补 `rescore` 命令与 feed 产物说明、雷达域 SSOT 指引（文档同步，实施阶段做） |

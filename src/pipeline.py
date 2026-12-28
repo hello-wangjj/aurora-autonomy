@@ -6,6 +6,7 @@ import argparse
 import logging
 import sys
 import urllib.error
+from datetime import datetime, time, timezone
 
 from .classify import apply_classification
 from .collectors import (
@@ -30,9 +31,10 @@ from .models import (
     save_records,
 )
 from .score import apply_scores
-from .generate.digest import render_digest
+from .generate.digest import data_anchor, render_digest
 from .generate.knowledge import render_paper_cards, render_topics
 from .generate.queue import render_queue
+from .generate.radar_feed import render_radar_feed
 from .generate.site import render_site
 from .triage import apply_relevance
 
@@ -103,6 +105,22 @@ def collect() -> None:
     log.info("collect done: %d incoming, %d total", len(incoming), len(kept))
 
 
+def rescore() -> None:
+    """离线全量重算：打标 → frontier → relevance，不联网、不增删记录。
+
+    时间锚定到 data_anchor（最新 collected_at 日期）而非 wall clock，
+    同一份 records 隔多久重跑字节一致（与 generate 的数据水位口径一致）。
+    """
+    records = load_records()
+    anchor = data_anchor(records)
+    now = datetime.combine(anchor, time.max, tzinfo=timezone.utc) if anchor else None
+    records = apply_classification(records)
+    records = apply_scores(records, now=now)
+    records = apply_relevance(records)
+    save_records(records)
+    log.info("rescore done: %d records, anchor=%s", len(records), anchor)
+
+
 def generate() -> None:
     """读 data/records.jsonl → 生成产物：精读队列 + 知识库 + 周报 + 整站。"""
     records = load_records()
@@ -117,6 +135,8 @@ def generate() -> None:
     log.info("digest written: %s", digest_path or "（空库，跳过）")
     site_paths = render_site(records, SITE_DIR)
     log.info("site written: %d pages under site/", len(site_paths))
+    feed_path = render_radar_feed(records, SITE_DIR)
+    log.info("radar feed: %s", feed_path or "（空库，跳过）")
 
 
 def fetch(paper_id: str) -> None:
@@ -151,8 +171,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="aurora", description="Aurora Autonomy pipeline")
     parser.add_argument(
         "command", nargs="?", default="all",
-        choices=["collect", "generate", "fetch", "all"],
-        help="collect 采集归档 / generate 生成产物 / fetch 下载单篇论文 PDF",
+        choices=["collect", "generate", "fetch", "rescore", "all"],
+        help="collect 采集归档 / generate 生成产物 / fetch 下载单篇论文 PDF / rescore 离线重算",
     )
     parser.add_argument("paper_id", nargs="?", help="fetch 用：arXiv id（arxiv:2609.39841 或裸 id）")
     args = parser.parse_args(argv)
@@ -165,6 +185,9 @@ def main(argv: list[str] | None = None) -> int:
         except CollectorError as exc:
             log.error("%s", exc)
             return 1
+        return 0
+    if args.command == "rescore":
+        rescore()
         return 0
     if args.command in {"collect", "all"}:
         collect()

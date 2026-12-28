@@ -1,0 +1,1145 @@
+{
+  "schema": 1,
+  "anchor": "2026-12-28",
+  "count": 50,
+  "items": [
+    {
+      "id": "arxiv:2612.29900",
+      "title": "ViRaD: Learning 4D Radar Semantics from Vision Foundation Model with Geometric Consistency",
+      "published_at": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.29900",
+      "pdf_url": "https://arxiv.org/pdf/2612.29900",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 71.9,
+      "frontier_score": 39.6,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.32681",
+      "title": "RCVLA: 4D Radar-Grounded Semantic Reasoning and Trajectory Arbitration for Autonomous Driving",
+      "published_at": "2026-09-26",
+      "url": "https://arxiv.org/abs/2609.32681",
+      "pdf_url": "https://arxiv.org/pdf/2609.32681",
+      "topics": [
+        "e2e-vla",
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 71.1,
+      "frontier_score": 37.0,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.16012",
+      "title": "Adversarial Robustness of Camera-Radar Sensor Fusion for Autonomous Driving",
+      "published_at": "2026-10-12",
+      "url": "https://arxiv.org/abs/2610.16012",
+      "pdf_url": "https://arxiv.org/pdf/2610.16012",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 65.7,
+      "frontier_score": 19.0,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar fusion",
+        "sensor fusion",
+        "camera-radar",
+        "multi-sensor"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.15153",
+      "title": "RFspkSSM: Spiking State Space Models for Efficient Radar Target Recognition",
+      "published_at": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15153",
+      "pdf_url": "https://arxiv.org/pdf/2612.15153",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 65.5,
+      "frontier_score": 18.4,
+      "quick_hits": [
+        "radar",
+        "mmwave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "fmcw",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.30023",
+      "title": "QSRadar: Query-Conditioned Sparse Radar-Camera Fusion for Efficient 3D Object Detection",
+      "published_at": "2026-11-23",
+      "url": "https://arxiv.org/abs/2611.30023",
+      "pdf_url": "https://arxiv.org/pdf/2611.30023",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 65.2,
+      "frontier_score": 17.4,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "radar fusion",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.10279",
+      "title": "Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds",
+      "published_at": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10279",
+      "pdf_url": "https://arxiv.org/pdf/2612.10279",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 65.1,
+      "frontier_score": 17.1,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.02992",
+      "title": "MS-DOTT: A Multi-Modal Dataset for Off-Road Traversability Estimation",
+      "published_at": "2026-11-02",
+      "url": "https://arxiv.org/abs/2611.02992",
+      "pdf_url": "https://arxiv.org/pdf/2611.02992",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 64.4,
+      "frontier_score": 14.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "sensor fusion",
+        "multi-sensor"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.21000",
+      "title": "Do Spinning Radar Doppler Velocity Measurements Improve Vehicle Detection and Tracking?",
+      "published_at": "2026-09-17",
+      "url": "https://arxiv.org/abs/2609.21000",
+      "pdf_url": "https://arxiv.org/pdf/2609.21000",
+      "topics": [
+        "perception-fusion",
+        "industry",
+        "datasets-sim"
+      ],
+      "relevance": 64.3,
+      "frontier_score": 14.3,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "fmcw"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.24151",
+      "title": "STAR: Scene- and Task-Aware 4D Radar Preprocessing Towards End-to-End Cognitive Radar",
+      "published_at": "2026-09-21",
+      "url": "https://arxiv.org/abs/2609.24151",
+      "pdf_url": "https://arxiv.org/pdf/2609.24151",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 64.1,
+      "frontier_score": 13.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "cfar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.03962",
+      "title": "Occam's Radar: Relaxed Spectral Point Clouds for Unified Radar Perception",
+      "published_at": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.03962",
+      "pdf_url": "https://arxiv.org/pdf/2612.03962",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 63.9,
+      "frontier_score": 13.1,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "cfar",
+        "range-doppler",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.18542",
+      "title": "Accuracy- and Real-Time-Aware 4D Radar Preprocessing for Autonomous Driving Perception Systems",
+      "published_at": "2026-09-16",
+      "url": "https://arxiv.org/abs/2609.18542",
+      "pdf_url": "https://arxiv.org/pdf/2609.18542",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 63.8,
+      "frontier_score": 12.7,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.02147",
+      "title": "Refining Roadside 4D Radar Vehicle Classification Using Point-Cloud Dispersion",
+      "published_at": "2026-11-01",
+      "url": "https://arxiv.org/abs/2611.02147",
+      "pdf_url": "https://arxiv.org/pdf/2611.02147",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 63.1,
+      "frontier_score": 10.4,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "radar fusion",
+        "camera-radar",
+        "multi-sensor",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.39098",
+      "title": "DiFF: Doppler-informed Flow Matching for Human Motion Flow",
+      "published_at": "2026-09-30",
+      "url": "https://arxiv.org/abs/2609.39098",
+      "pdf_url": "https://arxiv.org/pdf/2609.39098",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 62.8,
+      "frontier_score": 9.5,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "mmwave",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.21162",
+      "title": "DRaGAN: Dynamic Graph Attention Network for Multi-Radar Point Cloud Encoding in Automotive Radar Perception",
+      "published_at": "2026-11-16",
+      "url": "https://arxiv.org/abs/2611.21162",
+      "pdf_url": "https://arxiv.org/pdf/2611.21162",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 62.2,
+      "frontier_score": 7.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "multi-radar",
+        "point cloud",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.08342",
+      "title": "4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering",
+      "published_at": "2026-11-05",
+      "url": "https://arxiv.org/abs/2611.08342",
+      "pdf_url": "https://arxiv.org/pdf/2611.08342",
+      "topics": [
+        "datasets-sim"
+      ],
+      "relevance": 61.8,
+      "frontier_score": 6.1,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "range-doppler",
+        "micro-doppler"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.33504",
+      "title": "FreqPKC: Frequency-Aware PeakConv for Radar Semantic Segmentation",
+      "published_at": "2026-10-24",
+      "url": "https://arxiv.org/abs/2610.33504",
+      "pdf_url": "https://arxiv.org/pdf/2610.33504",
+      "topics": [
+        "datasets-sim"
+      ],
+      "relevance": 61.7,
+      "frontier_score": 5.6,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "cfar",
+        "range-doppler"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.27346",
+      "title": "Reflection-Aware Reasoning for Non-Line-of-Sight Pedestrian Localization",
+      "published_at": "2026-09-23",
+      "url": "https://arxiv.org/abs/2609.27346",
+      "pdf_url": "https://arxiv.org/pdf/2609.27346",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 61.5,
+      "frontier_score": 5.1,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "point cloud",
+        "multipath",
+        "radar point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.38055",
+      "title": "4D Radar Scan-to-Scan Registration using Doppler Translation Fusion",
+      "published_at": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.38055",
+      "pdf_url": "https://arxiv.org/pdf/2612.38055",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 58.7,
+      "frontier_score": 45.6,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "rcs"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.32980",
+      "title": "RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding",
+      "published_at": "2026-12-20",
+      "url": "https://arxiv.org/abs/2612.32980",
+      "pdf_url": "https://arxiv.org/pdf/2612.32980",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 56.2,
+      "frontier_score": 37.5,
+      "quick_hits": [
+        "radar",
+        "mmwave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.17894",
+      "title": "RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation",
+      "published_at": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.17894",
+      "pdf_url": "https://arxiv.org/pdf/2612.17894",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 54.1,
+      "frontier_score": 30.3,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "multi-sensor"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.28132",
+      "title": "SeaRaV: A Maritime Radar-Vision Benchmark and a Radar-Centric Fusion Framework for Vessel Detection",
+      "published_at": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28132",
+      "pdf_url": "https://arxiv.org/pdf/2612.28132",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 53.8,
+      "frontier_score": 29.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.06674",
+      "title": "PhyMulti3D: Physics-Guided Multimodal 3D Reconstruction via Explicit Radar-Camera Geometric Association",
+      "published_at": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.06674",
+      "pdf_url": "https://arxiv.org/pdf/2612.06674",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 53.5,
+      "frontier_score": 28.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar-camera",
+        "multipath"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.09178",
+      "title": "Echocabulary: Label-Free Text-Queried Localization in Raw Radar",
+      "published_at": "2026-12-05",
+      "url": "https://arxiv.org/abs/2612.09178",
+      "pdf_url": "https://arxiv.org/pdf/2612.09178",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 52.4,
+      "frontier_score": 24.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "guardrail"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.06121",
+      "title": "Radar2Plan: Benchmarking 4D Radar for End-to-End Open-Loop Ego-Trajectory Planning",
+      "published_at": "2026-10-05",
+      "url": "https://arxiv.org/abs/2610.06121",
+      "pdf_url": "https://arxiv.org/pdf/2610.06121",
+      "topics": [
+        "datasets-sim",
+        "perception-fusion",
+        "e2e-vla"
+      ],
+      "relevance": 52.2,
+      "frontier_score": 23.9,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.25174",
+      "title": "K-Radar+: 4D Radar Raw ADC Dataset and Array-Informed Network for Autonomous Driving",
+      "published_at": "2026-10-13",
+      "url": "https://arxiv.org/abs/2612.25174",
+      "pdf_url": "https://arxiv.org/pdf/2612.25174",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 51.4,
+      "frontier_score": 21.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.03942",
+      "title": "Camera Radar LiDAR Fusion via Point-Cloud Projection for Multi-Task Learning",
+      "published_at": "2026-11-02",
+      "url": "https://arxiv.org/abs/2611.03942",
+      "pdf_url": "https://arxiv.org/pdf/2611.03942",
+      "topics": [
+        "perception-fusion",
+        "industry",
+        "datasets-sim"
+      ],
+      "relevance": 51.1,
+      "frontier_score": 20.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "sensor fusion",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.35159",
+      "title": "EmbedAnythingAV: Towards Omnimodal Embeddings for Autonomous Driving",
+      "published_at": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.35159",
+      "pdf_url": "https://arxiv.org/pdf/2611.35159",
+      "topics": [
+        "datasets-sim",
+        "perception-fusion"
+      ],
+      "relevance": 51.0,
+      "frontier_score": 19.9,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.32588",
+      "title": "CoReQ: Condition-Aware Cross-Modal Repair and Quality-Guided Robust Collaborative Perception",
+      "published_at": "2026-11-24",
+      "url": "https://arxiv.org/abs/2611.32588",
+      "pdf_url": "https://arxiv.org/pdf/2611.32588",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 50.6,
+      "frontier_score": 18.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.18733",
+      "title": "LiNO: Lightweight Network for Occupancy Estimation",
+      "published_at": "2026-11-10",
+      "url": "https://arxiv.org/abs/2611.18733",
+      "pdf_url": "https://arxiv.org/pdf/2611.18733",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 49.5,
+      "frontier_score": 14.9,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar fusion",
+        "camera-radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.05818",
+      "title": "Navigational Safety of Marine Surface Vehicles in Restricted Visibility: From Intelligent Vision to Vision-Centered Multi-Sensor Fusion",
+      "published_at": "2026-11-04",
+      "url": "https://arxiv.org/abs/2611.05818",
+      "pdf_url": "https://arxiv.org/pdf/2611.05818",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 48.2,
+      "frontier_score": 10.6,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "sensor fusion",
+        "multi-sensor"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.09524",
+      "title": "RadarDINO: Distilling a Visual Foundation Model into mmWave Radar for Human Mesh Reconstruction",
+      "published_at": "2026-11-06",
+      "url": "https://arxiv.org/abs/2611.09524",
+      "pdf_url": "https://arxiv.org/pdf/2611.09524",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 48.1,
+      "frontier_score": 10.3,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.27906",
+      "title": "STaR: Learning Radar Semantic Occupancy with Spatially Grounded Temporal Aggregation",
+      "published_at": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.27906",
+      "pdf_url": "https://arxiv.org/pdf/2612.27906",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 46.9,
+      "frontier_score": 56.2,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.36637",
+      "title": "Soft Temporal Alignment Distillation for Camera-to-mmWave Radar Human Activity Recognition",
+      "published_at": "2026-10-27",
+      "url": "https://arxiv.org/abs/2610.36637",
+      "pdf_url": "https://arxiv.org/pdf/2610.36637",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 46.6,
+      "frontier_score": 5.4,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.31123",
+      "title": "WildDepth-v2: A Synchronized RGB--LiDAR--Radar Dataset and Benchmark for Metric Depth, Motion, and Tracking of Wildlife",
+      "published_at": "2026-10-22",
+      "url": "https://arxiv.org/abs/2610.31123",
+      "pdf_url": "https://arxiv.org/pdf/2610.31123",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 46.6,
+      "frontier_score": 5.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar calibration"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.21626",
+      "title": "RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction",
+      "published_at": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.21626",
+      "pdf_url": "https://arxiv.org/pdf/2612.21626",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 42.9,
+      "frontier_score": 43.0,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.37699",
+      "title": "Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures",
+      "published_at": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37699",
+      "pdf_url": "https://arxiv.org/pdf/2612.37699",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 41.6,
+      "frontier_score": 38.7,
+      "quick_hits": [
+        "radar",
+        "mmwave",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "mmwave"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.31450",
+      "title": "PART++: A Physics-Aware Spatiotemporal Radar Transformer for Class-Agnostic Moving-Object Detection",
+      "published_at": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.31450",
+      "pdf_url": "https://arxiv.org/pdf/2612.31450",
+      "topics": [
+        "datasets-sim"
+      ],
+      "relevance": 40.9,
+      "frontier_score": 36.2,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "rcs"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.31747",
+      "title": "Foveated Radar-Camera Fusion for Long-Range Object Detection",
+      "published_at": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.31747",
+      "pdf_url": "https://arxiv.org/pdf/2612.31747",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 39.7,
+      "frontier_score": 32.4,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "radar-camera"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.25684",
+      "title": "Closed-Loop Physical Adversarial Attacks Against SAR Target Recognition via Incremental 3-D Coherent Scattering",
+      "published_at": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.25684",
+      "pdf_url": "https://arxiv.org/pdf/2612.25684",
+      "topics": [
+        "datasets-sim"
+      ],
+      "relevance": 39.5,
+      "frontier_score": 31.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "cfar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.25446",
+      "title": "ISACMoE: Modality-Specific Expert Adaptation with CSI-Anchored Selective Fusion for Multimodal Wireless Inference",
+      "published_at": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.25446",
+      "pdf_url": "https://arxiv.org/pdf/2612.25446",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 39.4,
+      "frontier_score": 31.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.05501",
+      "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+      "published_at": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.05501",
+      "pdf_url": "https://arxiv.org/pdf/2612.05501",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 38.4,
+      "frontier_score": 28.1,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "camera-radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.40139",
+      "title": "GAMMA: Gaussian Mixture Model Autoencoder for LiDAR Reconstruction",
+      "published_at": "2026-11-29",
+      "url": "https://arxiv.org/abs/2611.40139",
+      "pdf_url": "https://arxiv.org/pdf/2611.40139",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 37.6,
+      "frontier_score": 25.5,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.18417",
+      "title": "Resource-Efficient 3D Shape and Orientation Estimation of Road Users using Roadside RGB Camera and 3D Radar",
+      "published_at": "2026-10-13",
+      "url": "https://arxiv.org/abs/2610.18417",
+      "pdf_url": "https://arxiv.org/pdf/2610.18417",
+      "topics": [
+        "perception-fusion",
+        "industry",
+        "datasets-sim"
+      ],
+      "relevance": 37.2,
+      "frontier_score": 24.0,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "camera-radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2609.19216",
+      "title": "4D Radar Perception Algorithms for Autonomous Driving: A Review",
+      "published_at": "2026-09-16",
+      "url": "https://arxiv.org/abs/2609.19216",
+      "pdf_url": "https://arxiv.org/pdf/2609.19216",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 36.4,
+      "frontier_score": 21.3,
+      "quick_hits": [
+        "radar",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.18686",
+      "title": "RadarGSOcc: Doppler-Aware 3D Semantic Occupancy Prediction Using 4D Radar Tensor with Geometric-Semantic Feature Extraction",
+      "published_at": "2026-10-13",
+      "url": "https://arxiv.org/abs/2610.18686",
+      "pdf_url": "https://arxiv.org/pdf/2610.18686",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 35.7,
+      "frontier_score": 19.0,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2612.02961",
+      "title": "ExRaGS: Explaining Radar Observations with Gaussian Splatting for Scene Reconstruction and Synthesis",
+      "published_at": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.02961",
+      "pdf_url": "https://arxiv.org/pdf/2612.02961",
+      "topics": [
+        "datasets-sim"
+      ],
+      "relevance": 35.4,
+      "frontier_score": 17.9,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "fmcw"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.19381",
+      "title": "AcousticBEV: Acoustic BEV Object Localization for Intelligent Vehicles",
+      "published_at": "2026-11-14",
+      "url": "https://arxiv.org/abs/2611.19381",
+      "pdf_url": "https://arxiv.org/pdf/2611.19381",
+      "topics": [
+        "perception-fusion",
+        "datasets-sim"
+      ],
+      "relevance": 35.1,
+      "frontier_score": 16.9,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "point cloud"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2611.34453",
+      "title": "DynaRC: Dynamics-Robust 4-D Radar Relocalization with Rate-Adaptive Sequence Matching",
+      "published_at": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34453",
+      "pdf_url": "https://arxiv.org/pdf/2611.34453",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 34.4,
+      "frontier_score": 14.8,
+      "quick_hits": [
+        "radar",
+        "millimeter-wave"
+      ],
+      "read_hits": [
+        "radar",
+        "4d radar"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.26816",
+      "title": "Real-Time Radar Semantic and Panoptic Scene Understanding",
+      "published_at": "2026-10-19",
+      "url": "https://arxiv.org/abs/2610.26816",
+      "pdf_url": "https://arxiv.org/pdf/2610.26816",
+      "topics": [
+        "datasets-sim",
+        "perception-fusion"
+      ],
+      "relevance": 34.4,
+      "frontier_score": 14.8,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "fmcw"
+      ],
+      "github_url": null,
+      "venue": null
+    },
+    {
+      "id": "arxiv:2610.15891",
+      "title": "Learning Multimodal Sensor Fusion with JEPA Representations for Breathing Activity and Pose Recognition",
+      "published_at": "2026-10-11",
+      "url": "https://arxiv.org/abs/2610.15891",
+      "pdf_url": "https://arxiv.org/pdf/2610.15891",
+      "topics": [
+        "perception-fusion"
+      ],
+      "relevance": 34.0,
+      "frontier_score": 13.3,
+      "quick_hits": [
+        "radar"
+      ],
+      "read_hits": [
+        "radar",
+        "sensor fusion"
+      ],
+      "github_url": null,
+      "venue": null
+    }
+  ]
+}

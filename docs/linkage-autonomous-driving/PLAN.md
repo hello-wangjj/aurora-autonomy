@@ -1,6 +1,6 @@
 # Aurora × autonomous_driving 联动推进计划（草案）
 
-> 状态：**草案，待审核**（2026-12-28）｜设计依据见 [DESIGN.md](./DESIGN.md)
+> 状态：**已实施并验收**（2026-12-28）｜设计依据见 [DESIGN.md](./DESIGN.md)
 > 节奏：P0 只读盘点 → P1 画像对齐 → P2 生产 feed → P3 消费 inbox → P4 文档收尾。每阶段独立可验收，不通过不进入下一阶段。
 
 ## 阶段总览
@@ -30,7 +30,7 @@ flowchart LR
 
 **任务**：
 
-1. 从 ad `perception/radar/resources/papers/**/README.md` 抽取 `arXiv:(\d{4}\.\d{4,5})`（规范化成 `arxiv:<id>`），并记录所在工作区目录；同时列出**没有 arXiv id 的行**。
+1. 从 ad `perception/radar/resources/papers/**/README.md` 用放宽正则 `arXiv[:\s.]\s*(\d{4}\.\d{4,5})` 抽取（规范化成 `arxiv:<id>`，见 DESIGN §4.1.3），并记录所在工作区目录；同时列出**没有 arXiv id 的表格条目行**。
 2. 与 aurora `data/records.jsonl` 做集合运算：
    - 交集（两边都有，如 BEVFormer）；
    - ad 有而 aurora 无（如 fusion 的 2306.04242 等缺口）；
@@ -57,7 +57,7 @@ flowchart LR
 
 1. **配置**：修订 `D:/UGit/aurora-autonomy/config/reading_profile.json` 的 `radar-fusion` 关键词（候选表见 DESIGN §4.2，按 P0 抽样校准）；遵守 §4.2 词表风险约束：`music` 不得裸列（收窄为 `music algorithm` / `music spectrum` 类短语），`kalman filter` / `occupancy grid` / `dbscan` / `beamforming` / `calibration` / `clutter` 等跨域泛词要么删除、要么限定为雷达专有短语，避免抢占其他兴趣的论文。`_comment` 写明「雷达词表来源：D:/UGit/MOT/autonomous_driving/perception/radar/theory/README.md，人工对齐 2026-12-28」。`quick_filters.radar` 与 `quick_filter_min_relevance.radar` 不动。
 2. **`rescore` 子命令**：
-   - `src/score.py`：`score_record` / `apply_scores` 增加可选 `now` 参数（默认 `datetime.now(timezone.utc)`，collect 行为不变），使 `rescore` 能把时间锚定到 `data_anchor(records)` 对应的 UTC 时刻（如 anchor 日 23:59:59 UTC），避免 `frontier_score` 随运行时刻漂移。
+   - `src/score.py`：`score_record(record, now=None)` 已有可选 `now`（缺省取 `datetime.now(timezone.utc)`）；给 `apply_scores(records, now=None)` 增加可选 `now` 并透传给 `score_record`（collect 不传，行为不变），使 `rescore` 能把时间锚定到 `data_anchor(records)` 对应的 UTC 时刻（如 anchor 日 23:59:59 UTC），避免 `frontier_score` 随运行时刻漂移。
    - `src/pipeline.py` 新增 `rescore()`：`load_records()` → `apply_classification` → `apply_scores(records, now=<anchor>)` → `apply_relevance` → `save_records`（不联网、不增删记录）；CLI `choices` 增加 `rescore` 与帮助文字。
    - 行为与 collect 的重算链一致；不重构其他部分。
 3. **测试**（`tests/test_smoke.py`）：补覆盖 `rescore` 语义（或直接测相关函数：修改 profile 后 relevance 重算 → 写回记录，幂等；同一 records 用不同 `now` 传入 `apply_scores` 结果可复现/可锁定时锚点）。注意 `lru_cache`（`load_reading_profile`）在测试中需清缓存或独立进程验证。
@@ -174,3 +174,11 @@ flowchart LR
 2. inbox 落点：`reports/`（推荐） vs tracked。
 3. SSOT 拍板：雷达域精读以 ad 工作区为准；aurora 历史重复不搬文件（推荐）。
 4. feed 参数：120 天 / 50 条 / `MIN_RADAR_HITS=2`（推荐初值；不设 relevance 60 硬门槛）。
+
+## 执行记录（2026-12-28）
+
+- **P0**：`reports/aurora-radar-reconciliation.md`（ad，gitignore）——README 宽松正则 62 个唯一 arXiv id（严格冒号 53）；与 aurora 交集 3（`1812.05784` / `1903.11027` / `2203.17270`）、缺口 59；新口径 feed 漏斗 `1741 → 75 → 50 → 43`；缺 arXiv id 的表格条目行 155 行（已附清单）。
+- **P1**：`config/reading_profile.json` radar-fusion 词表按十域对齐（排除裸 `music`/`kalman filter`/`occupancy grid`/`dbscan`/`beamforming`/`calibration`/`clutter` 等跨域泛词）；`apply_scores` 加可选 `now`，新增 `rescore` 子命令（锚定 `data_anchor`）；rescore 连跑两次字节一致；`read_domain` 迁移 7 篇（closed-loop→radar 4、occupancy-bev→radar 3）；unittest 17 项通过。
+- **P2**：新增 `src/generate/radar_feed.py`；`site/feeds/radar.json` schema 1 / anchor 2026-12-28 / count 50；重跑 SHA-256 一致（`C42C59C9…`）；unittest 覆盖筛选/排序/截断/幂等/空库。
+- **P3**：ad 新增 `scripts/sync_radar_feed.py`；实跑真实 feed：50 条 → scope 内 39 / scope 过滤 11 / 已在库 0 / 新候选 39；合成样本 BEVFormer `2203.17270` 判已在库；错路径 / 坏 JSON / schema≠1 三组异常均退出码 2 且不覆盖既有 inbox；`reports/radar_frontier_inbox.md` 在 gitignore 目录（不入库）。
+- **P4**：aurora `README.md`/`USAGE.md`/`DESIGN.md` 与 ad `perception/radar/README.md` 写入联动说明与 SSOT 约定；ad 四重门禁全绿（`check_links.ps1` / `check_note_refs.py` / `check_table_structure.py` / `check_paper_refs.py` 退出码均 0）；aurora unittest 17 项通过。

@@ -9,15 +9,19 @@ from __future__ import annotations
 import re
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, time, timezone
 from pathlib import Path
+from unittest import mock
 
+from src import pipeline
 from src.collectors.classics import records_from_entries
 from src.generate.digest import data_anchor, recent_selection, render_digest
 from src.generate.knowledge import render_paper_cards
 from src.generate.queue import render_queue
+from src.generate.radar_feed import render_radar_feed
 from src.generate.site import render_site
 from src.models import Record, dedupe_news
+from src.score import apply_scores, score_record
 
 
 def _make(
@@ -225,6 +229,155 @@ class GenerateSmokeTest(unittest.TestCase):
                 if p.is_file()
             }
             self.assertEqual(first, second)
+
+
+class RadarFeedTest(unittest.TestCase):
+    def _feed_records(self) -> list[Record]:
+        return [
+            _make(
+                "arxiv:2612.10001",
+                title="4D radar fusion for autonomous driving",
+                abstract="A 4D radar and camera fusion detector for driving.",
+                published="2026-12-20T10:00:00Z",
+                collected="2026-12-25T09:00:00Z",
+                frontier=70.0,
+                meta={"relevance": 88.0, "github_url": "https://github.com/x/y", "venue": "CVPR"},
+            ),
+            _make(
+                "arxiv:2612.10002",
+                title="Radar-camera fusion for 3D detection",
+                abstract="Radar-camera fusion with 4D radar.",
+                published="2026-12-22T10:00:00Z",
+                collected="2026-12-25T09:00:00Z",
+                frontier=50.0,
+                meta={"relevance": 70.0},
+            ),
+            _make(
+                "arxiv:2612.10003",
+                title="Radar detection only",
+                abstract="Radar detection for driving.",  # radar-fusion 命中仅 1（radar）不足 2
+                published="2026-12-20T10:00:00Z",
+                collected="2026-12-25T09:00:00Z",
+                meta={"relevance": 90.0},
+            ),
+            _make(
+                "pi:non-arxiv",
+                title="4D radar fusion for autonomous driving",
+                abstract="A 4D radar and camera fusion detector.",
+                published="2026-12-20T10:00:00Z",
+                collected="2026-12-25T09:00:00Z",
+                meta={"relevance": 99.0},
+            ),
+            _make(
+                "hn:radar-news",
+                type="news",
+                title="4D radar fusion for autonomous driving",
+                abstract="A 4D radar and camera fusion detector.",
+                published="2026-12-20T10:00:00Z",
+                collected="2026-12-25T09:00:00Z",
+                meta={"relevance": 99.0},
+            ),
+            _make(
+                "arxiv:2612.10004",
+                title="4D radar fusion for autonomous driving",
+                abstract="A 4D radar and camera fusion detector.",
+                published="2025-01-01T10:00:00Z",  # 超 120 天窗口
+                collected="2026-12-25T09:00:00Z",
+                meta={"relevance": 99.0},
+            ),
+            _make(
+                "arxiv:2612.10005",
+                title="4D radar fusion for autonomous driving",
+                abstract="A 4D radar and camera fusion detector.",
+                published="",  # 缺日期
+                collected="2026-12-25T09:00:00Z",
+                meta={"relevance": 99.0},
+            ),
+        ]
+
+    def test_filters_and_schema(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            path = render_radar_feed(self._feed_records(), site)
+            self.assertIsNotNone(path)
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["schema"], 1)
+            self.assertEqual(payload["anchor"], "2026-12-25")
+            self.assertEqual(payload["count"], 2)
+            self.assertEqual([i["id"] for i in payload["items"]], ["arxiv:2612.10001", "arxiv:2612.10002"])
+            first = payload["items"][0]
+            self.assertIn("radar", first["quick_hits"])
+            self.assertIn("4d radar", first["read_hits"])
+            self.assertEqual(first["relevance"], 88.0)
+            self.assertEqual(first["github_url"], "https://github.com/x/y")
+            self.assertEqual(first["venue"], "CVPR")
+            self.assertEqual(first["published_at"], "2026-12-20")
+
+    def test_idempotent_and_max_items(self) -> None:
+        recs = self._feed_records()
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            p1 = render_radar_feed(recs, site)
+            b1 = p1.read_bytes()
+            p2 = render_radar_feed(recs, site)
+            self.assertEqual(b1, p2.read_bytes())
+            with mock.patch("src.generate.radar_feed.MAX_ITEMS", 1):
+                p3 = render_radar_feed(recs, site)
+            import json
+
+            self.assertEqual(json.loads(p3.read_text(encoding="utf-8"))["count"], 1)
+
+    def test_empty_records_returns_none(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            self.assertIsNone(render_radar_feed([], site))
+            self.assertFalse((site / "feeds" / "radar.json").exists())
+
+
+class RescoreTest(unittest.TestCase):
+    def test_apply_scores_with_fixed_now_is_deterministic(self) -> None:
+        rec = _make(
+            "arxiv:score-fixed",
+            title="4D radar fusion for autonomous driving",
+            published="2026-12-20T10:00:00Z",
+            collected="2026-12-25T09:00:00Z",
+        )
+        now = datetime(2026, 12, 25, 23, 59, 59, tzinfo=timezone.utc)
+        first = apply_scores([rec], now=now)[0]
+        second = apply_scores([rec], now=now)[0]
+        self.assertEqual(first.frontier_score, second.frontier_score)
+        self.assertEqual(first.frontier_score, score_record(rec, now=now))
+
+        older = _make(
+            "arxiv:score-older",
+            title="4D radar fusion for autonomous driving",
+            published="2026-11-01T10:00:00Z",
+            collected="2026-12-25T09:00:00Z",
+        )
+        self.assertLess(apply_scores([older], now=now)[0].frontier_score, first.frontier_score)
+
+    def test_rescore_anchors_frontier_to_data_anchor(self) -> None:
+        rec = _make(
+            "arxiv:rescore-anchor",
+            title="4D radar fusion for autonomous driving",
+            abstract="A 4D radar and camera fusion detector for driving.",
+            published="2026-12-20T10:00:00Z",
+            collected="2026-12-25T09:00:00Z",
+            meta={},
+        )
+        anchor_now = datetime.combine(date(2026, 12, 25), time.max, tzinfo=timezone.utc)
+        expected = score_record(rec, now=anchor_now)
+        with mock.patch.object(pipeline, "load_records", return_value=[rec]), mock.patch.object(
+            pipeline, "save_records"
+        ) as save:
+            pipeline.rescore()
+        saved = save.call_args.args[0]
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0].frontier_score, expected)
+        self.assertIn("radar", saved[0].meta["read_hits"] or [])
+        self.assertEqual(saved[0].meta["read_domain"], "radar-fusion")
 
 
 class ClassicsTest(unittest.TestCase):

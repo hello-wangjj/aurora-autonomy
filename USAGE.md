@@ -22,7 +22,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 - 首次 collect 约几分钟，慢是**礼貌不是性能**：按 host 最小间隔节流（arXiv 6s、papers.cool 5s、
   HN 2s…），配置见 `config/sources.json` → `rate_limit`，带退避重试
 - 源故障 / 离线：失败源告警降级跳过，不崩溃；`generate` 与 `serve` 纯本地，断网可跑
-- 打标 / 评分 / 分诊每次 collect **全量重算**，改配置即全库生效，无需清数据
+- 打标 / 评分 / 分诊每次 collect **全量重算**，改配置即全库生效，无需清数据；只想离线重算时用 `python -m src.pipeline rescore`（不联网、不增删记录，frontier 时间锚定 `data_anchor`，重跑幂等）
 
 ## 3. 日常节奏
 
@@ -31,7 +31,8 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 
 | 时机 | 命令 |
 |------|------|
-| 刚改了 config（关键词 / 阈值 / 画像） | `python -m src.pipeline`（collect + generate） |
+| 刚改了 config（关键词 / 阈值 / 画像），离线生效 | `python -m src.pipeline rescore && python -m src.pipeline generate` |
+| 想连采集一起刷新 | `python -m src.pipeline`（collect + generate） |
 | 只想刷新知识库 / 站点（不动网络） | `python -m src.pipeline generate` |
 
 ## 4. 站点导览（`python -m src.serve` 后）
@@ -45,7 +46,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 | `/industry/` 行业 | 行业动态（HN / RSS，▲/💬 热度）+ 行业相关论文 |
 
 `site/` 是纯投影：整目录删掉 `generate` 即重建；也可直接托管（GitHub Pages 指向 `/site`
-或任意静态托管），除看板筛选 JS 外零依赖。
+或任意静态托管），除看板筛选 JS 外零依赖。`site/feeds/radar.json` 是雷达前沿只读 feed（schema v1，锚点取数据水位），由 `autonomous_driving` 的 `scripts/sync_radar_feed.py` 消费成候选池；雷达学习域论文精读 SSOT 在 `D:/UGit/MOT/autonomous_driving/perception/radar/resources/papers/`。
 
 ## 5. 精读工作流
 

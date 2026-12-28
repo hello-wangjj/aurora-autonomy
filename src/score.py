@@ -44,8 +44,9 @@ def score_record(record: Record, now: datetime | None = None) -> float:
     return round(raw * 100.0, 1)
 
 
-def apply_scores(records: Iterable[Record]) -> list[Record]:
-    now = datetime.now(timezone.utc)
+def apply_scores(records: Iterable[Record], now: datetime | None = None) -> list[Record]:
+    """全量重算 frontier_score。now 缺省取当前 UTC；rescore 传数据水位锚点保证可复现。"""
+    now = now or datetime.now(timezone.utc)
     out: list[Record] = []
     for rec in records:
         rec.frontier_score = score_record(rec, now=now)

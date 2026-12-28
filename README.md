@@ -1,5 +1,7 @@
 # Aurora Autonomy
 
+在线站点：<https://hello-wangjj.github.io/aurora-autonomy/>
+
 自动驾驶前沿观测站：一个仓库同时做 **情报站（自动采集）· 知识库（主题沉淀）· 论文看板（追踪筛选）· 整站（首页/主题/周报/行业）**。
 
 当前版本 **v1.1.0**（2026-10-03）· [CHANGELOG.md](CHANGELOG.md) ｜ 版本号真源在 `src/__init__.py`，发版三步见 CHANGELOG 头部。

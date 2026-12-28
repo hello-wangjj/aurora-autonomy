@@ -6,6 +6,19 @@
 
 ## [Unreleased]
 
+### 新增
+
+- 看板「雷达」快速筛选（`config/topics.json` → `quick_filters`）；采集补充雷达查询（arXiv / paper-insight）
+- GitHub Pages 自动部署（`.github/workflows/pages.yml`），站点上线 <https://hello-wangjj.github.io/aurora-autonomy/>
+- smoke test（`tests/test_smoke.py`）与 CI（`.github/workflows/ci.yml`）
+
+### 变更
+
+- `generate` 以数据锚点（最新 `collected_at`）为时间基准：首页改近 7 天滚动窗口，周报写锚点所在 ISO 周；输出只由 `data/` 决定、重跑幂等
+- 新闻同题去重：标题归一后只留信号最强一条（`models.dedupe_news`）
+- 知识库卡片新卡双闸：`frontier ≥ 60` 且 `relevance ≥ 60`（旧卡保留不回写）；精读队列 `min_relevance` 70 + 雷达快速筛选豁免 60
+- RSS 换源：The Robot Report（Cloudflare 403）→ The Verge Transportation，新增 IEEE Spectrum Robotics
+
 ### 文档
 
 - PLAN 增「P4 之后」节：先真实使用一轮（CI 首跑 + 精读），可选项按触发条件排队（站点托管优先）

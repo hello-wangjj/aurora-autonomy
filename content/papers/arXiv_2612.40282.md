@@ -14,4 +14,6 @@ Vision-Language-Action (VLA) models provide a unified framework for autonomous d
 
 ## 笔记（人工维护，生成器不碰）
 
-1. 
+1. **首篇精读（2026-12-28）**：PAIR 把自车条件下的动态-几何跨 horizon 交互显式化，并用 Stable/Conflict/Fade 三极性软路由构造规划 token。核心结论：nuScenes 受控消融相对 LWS 挽回大部分轨迹/合规退化，但相对 Baseline 仍差；NAVSIM V2 上总分反而低于通用交互（EP 提升伴随安全/舒适下降）；最大缺口是缺 prior 消融与闭环验证。
+   **判断**：值得精读方法设计，暂不建议完整复现。
+   **详阅**：`content/papers/arXiv_2612.40282/arXiv_2612.40282_分析_20261228.md`（中文翻译：同目录 `arXiv_2612.40282_中文翻译_20261228.md`）。

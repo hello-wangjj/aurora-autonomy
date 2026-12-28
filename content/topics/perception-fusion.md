@@ -6,7 +6,11 @@
 
 ## 导读（人工维护，生成器不碰）
 
-（待写：这个主题的技术脉络、值得追的原因与个人判断。）
+**技术脉络**：感知层从「点云/图像检测」走到「BEV 统一表示」再走向「多模态融合 + 占用/世界模型」——PointPillars、CenterPoint 与 BEVFormer 奠定检测与 BEV 基础，nuScenes / Waymo Open 提供公共评测底座；近一年主流转向相机-激光雷达-4D 雷达的深度融合、占用网络与世界模型重建（如 Decoupled Camera-LiDAR World Modeling、STaR 的雷达语义占据、GoForward / FORA 的 4D 重建）。
+
+**值得追的原因**：前沿问题已经不是「单模态检测 mAP 还能涨多少」，而是几何监督是否真正接地（GeoAuto）、多相机 BEV 的鲁棒性（RoboGeo 基准）、以及感知表示能否被规划和世界模型复用；同时经典种子已收齐 PointPillars/CenterPoint/BEVFormer/nuScenes/Waymo Open 等基线，先补经典再看新文能看清哪些是真改进。看板可用「雷达」快速筛出 76+ 篇雷达相关论文。
+
+**个人判断（2026-12-28）**：短期最值得跟的是「几何/传感器融合表示 + 下游规划」的闭环验证，而不是继续堆检测指标；读新文时重点看它相对经典 BEV/点云基线的净收益与失败场景（夜间、恶劣天气、遮挡、4D 雷达稀疏性）。
 
 <!-- aurora:begin -->
 

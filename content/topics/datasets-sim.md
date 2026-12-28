@@ -6,7 +6,11 @@
 
 ## 导读（人工维护，生成器不碰）
 
-（待写：这个主题的技术脉络、值得追的原因与个人判断。）
+**技术脉络**：数据集/仿真从 CARLA、nuScenes、Waymo Open、DriveLM 等公共底座出发，经历了「真实日志 → 开环/闭环评测 → 伪闭环基准（NAVSIM V2）→ 生成式神经仿真（GoForward/FORA、UniDriveDreamer2、LidarCity）→ 面向闭环训练的场景生成（SkipDreaming、AutoSandbox）」的演化。
+
+**值得追的原因**：2026 年底这条线的焦点是「评测可信度 + 生成仿真能否改进策略」：本周高分条目集中在反事实交通世界、世界模型应用、自演化 agentic 验证与几何监督；经典种子已补齐 CARLA/nuScenes/Waymo Open/DriveLM 等基线，能帮助判断新 benchmark 到底新增了什么。
+
+**个人判断（2026-12-28）**：先读经典数据集与评测协议，再看新生成式仿真；对任何开环指标保持警惕——首篇精读的 PAIR 在 nuScenes 有场景依赖增益，但在 NAVSIM V2 总分反而下降，说明跨域与伪闭环协议差异足以改变结论。
 
 <!-- aurora:begin -->
 

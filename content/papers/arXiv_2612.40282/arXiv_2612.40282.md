@@ -78,7 +78,9 @@ To explicitly characterize how these interactions evolve over time, we compute f
 
 We then concatenate these features as
 
- $$ \mathbf{T}=[\mathbf{I}_{s},\mathbf{I}_{m},\mathbf{I}_{l},\Delta_{1},\Delta_{2},\Delta_{g},\Delta_{c},\text{ scalar - features }], $$ 
+$$
+\mathbf{T}=[\mathbf{I}_{s},\mathbf{I}_{m},\mathbf{I}_{l},\Delta_{1},\Delta_{2},\Delta_{g},\Delta_{c},\text{ scalar - features }],
+$$
 
 and map them into a high-dimensional trend representation  $ \mathbf{z}_t = f_{\text{trend}}(\mathbf{T}) $. In parallel, scalar-features are independently projected through a lightweight branch as  $ \mathbf{z}_{sc} = f_{\text{scalar}}(\text{scalar\_features}) $. The two representations are then concatenated to construct the shared polarity-routing representation  $ \mathbf{x}_{\text{PAIR}} = [\mathbf{z}_t; \mathbf{z}_{sc}] $.
 
@@ -92,11 +94,17 @@ Finally, we use a learned token-pooling operator to map the ego-conditioned inte
 
 of ego alignment across horizons  $ d_{a} $, and the relative decay of interaction magnitude  $ d_{m} $. Based on these quantities, we construct three soft polarity scores:
 
- $$ r_{\mathrm{S}}\ =\ \bar{a}+\bar{c}-|d_{a}|-|d_{m}|, $$ 
+$$
+r_{\mathrm{S}}\ =\ \bar{a}+\bar{c}-|d_{a}|-|d_{m}|,
+$$
 
- $$ r_{\mathrm{C}}=-a_{l}+\operatorname{ReLU}(d_{a})+\frac{1}{2}(1-\bar{c}), $$ 
+$$
+r_{\mathrm{C}}=-a_{l}+\operatorname{ReLU}(d_{a})+\frac{1}{2}(1-\bar{c}),
+$$
 
- $$ r_{\mathrm{F}}=d_{m}+\frac{1}{2}(c_{sm}-c_{ml}). $$ 
+$$
+r_{\mathrm{F}}=d_{m}+\frac{1}{2}(c_{sm}-c_{ml}).
+$$
 
 The resulting soft polarity prior is defined as  $ \mathbf{q} = \text{Softmax}(\tanh([r_S, r_C, r_F])/T_p) $, where  $ T_p $ controls the sharpness of the prior distribution. Importantly,  $ \mathbf{q} $ is detached from gradient propagation and therefore serves only as a semantic routing anchor rather than a hard polarity classifier.
 

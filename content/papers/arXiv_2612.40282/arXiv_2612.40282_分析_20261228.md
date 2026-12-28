@@ -104,16 +104,22 @@
 机制按因果顺序展开：
 
 1. **跨 horizon 交叉交互**：对每个 horizon $\tau\in\{s,m,l\}$，以动态 token 为 query、几何 token 为 key/value 做注意力 $A_\tau$，再加残差与细化网络 $f_{rel}$：
-   $$I_\tau = H^{\tau}_{dyn} + A_\tau + f_{rel}\!\left(H^{\tau}_{dyn} + A_\tau\right)$$
+   $$
+   I_\tau = H^{\tau}_{dyn} + A_\tau + f_{rel}\!\left(H^{\tau}_{dyn} + A_\tau\right)
+   $$
    （原文 OCR 版中该式重复出现两次，按「基础残差 + 细化残差」理解；见 6.1 的假设说明。）
 2. **时间差分与标量描述子**：$\Delta_1=I_m-I_s$、$\Delta_2=I_l-I_m$、$\Delta_g=I_l-I_s$、$\Delta_c=\Delta_2-\Delta_1$；标量特征包括 ego-interaction 余弦相似度（各 horizon）、两两跨 horizon 余弦相似度、归一化 $L_2$ 幅值。拼接 $\mathbf{T}=[I_s,I_m,I_l,\Delta_1,\Delta_2,\Delta_g,\Delta_c,\text{scalar}]$ 经 trend MLP 得 $z_t$，标量单独经 scalar MLP 得 $z_{sc}$，$x_{PAIR}=[z_t; z_{sc}]$。
 3. **极性专家 + 软路由**：$z_p=f_p(x_{PAIR})$，$p\in\{S,C,F\}$；$\boldsymbol{\omega}=\mathrm{softmax}(\mathrm{gate}(x_{PAIR}))$；$z_{mix}=\omega_S z_S+\omega_C z_C+\omega_F z_F$；$z_{mix}$ 经 $f_{fuse}$ 残差并用 ego embedding 做 FiLM：$\tilde z=\mathrm{FiLM}(z_{mix}+f_{fuse}(z_{mix}),e)$；最后 learned pooling 成 $H_{int}$，拼成 $H_{CoT}=[H_{dyn}; H_{geo}; H_{int}]$。
 4. **自锚定极性学习（训练期）**：由标量特征算平均 ego 对齐 $\bar a$、平均时间一致性 $\bar c$、对齐退化 $d_a$、交互幅值衰减 $d_m$，构造三个软极性分数：
-   $$r_S=\bar a+\bar c-|d_a|-|d_m|,\quad
+   $$
+   r_S=\bar a+\bar c-|d_a|-|d_m|,\quad
    r_C=-a_l+\mathrm{ReLU}(d_a)+\tfrac12(1-\bar c),\quad
-   r_F=d_m+\tfrac12(c_{sm}-c_{ml})$$
+   r_F=d_m+\tfrac12(c_{sm}-c_{ml})
+   $$
    再得 $q=\mathrm{softmax}(\tanh([r_S,r_C,r_F])/T_p)$（detached，不传播梯度），置信度 $\kappa=1-\mathcal{H}(q)/\log 3$，用加权 KL 把学到的 $\omega$ 拉向 $q$：
-   $$\mathcal{L}_{pol}=\frac{\sum_i \kappa_i D_{KL}(q_i\|\omega_i)}{\sum_i \kappa_i+\epsilon}$$
+   $$
+   \mathcal{L}_{pol}=\frac{\sum_i \kappa_i D_{KL}(q_i\|\omega_i)}{\sum_i \kappa_i+\epsilon}
+   $$
    另加分支利用率平衡、专家分离、路由锐度与交互 token 多样性正则（原文未给公式与权重）。
 
 ### 2.3 决定性公式、定理或算法（按需）

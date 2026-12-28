@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import date, timedelta
 from pathlib import Path
 
 from ..models import Record, load_sources_config, load_topics_config
@@ -22,6 +22,44 @@ def _pub_date(rec: Record) -> date | None:
         return date.fromisoformat(rec.published_at[:10])
     except (ValueError, TypeError):
         return None
+
+
+def data_anchor(records: list[Record]) -> date | None:
+    """数据锚点：记录中最新的 collected_at 日期（UTC）；空库返回 None。
+
+    generate 的“今天”从数据来而不是从 wall clock 来——同一份 records.jsonl
+    任何时候重跑字节级一致，不再每周二塌陷成空首页。
+    """
+    stamps = [r.collected_at[:10] for r in records if r.collected_at]
+    if stamps:
+        try:
+            return date.fromisoformat(max(stamps))
+        except ValueError:
+            pass
+    pubs = [d for r in records if (d := _pub_date(r))]
+    return max(pubs) if pubs else None
+
+
+def recent_selection(records: list[Record], anchor: date, days: int, top_papers: int) -> dict:
+    """锚点日往前 days 天（含锚点日）的滚动窗口：论文按前沿分降序取前 top_papers，
+    行业条目 = 域内 news / dataset（topics 非空）按前沿分降序。首页脉冲与精选用。"""
+    start = anchor - timedelta(days=days - 1)
+    window = [r for r in records if (d := _pub_date(r)) and start <= d <= anchor]
+    papers = sorted(
+        (r for r in window if r.type == "paper"), key=lambda r: r.frontier_score, reverse=True
+    )
+    others = sorted(
+        (r for r in window if r.type != "paper" and r.topics),
+        key=lambda r: r.frontier_score,
+        reverse=True,
+    )
+    return {
+        "start": start,
+        "end": anchor,
+        "papers": papers,
+        "papers_top": papers[:top_papers],
+        "others": others,
+    }
 
 
 def week_selection(records: list[Record], year: int, week: int, top_papers: int) -> dict:
@@ -59,12 +97,19 @@ def _line(rec: Record, topic_names: dict[str, str]) -> str:
     return f"- **{rec.frontier_score:.1f}** ｜ {title} — `{rec.id}` ｜ {topics} ｜ {rec.published_at[:10]}"
 
 
-def render_digest(records: list[Record], content_dir: Path) -> Path:
-    """汇总本周（ISO 周，UTC）发布的条目 → content/digests/YYYY-Wnn.md。"""
+def render_digest(records: list[Record], content_dir: Path) -> Path | None:
+    """汇总数据锚点所在 ISO 周发布的条目 → content/digests/YYYY-Wnn.md。
+
+    周界由数据锚点（最新 collected_at）决定，不取 wall clock——周一跑 generate
+    不会凭空生成一个空的新周文件；空库返回 None（不写文件）。
+    """
     top_papers = int(load_sources_config().get("digest", {}).get("top_papers", 12))
     topic_names = {t["id"]: t.get("name", t["id"]) for t in load_topics_config()["topics"]}
 
-    year, week, _ = datetime.now(timezone.utc).isocalendar()
+    anchor = data_anchor(records)
+    if anchor is None:
+        return None
+    year, week, _ = anchor.isocalendar()
     sel = week_selection(records, year, week, top_papers)
     papers, others = sel["papers"], sel["others"]
 

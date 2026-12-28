@@ -1,0 +1,198 @@
+"""最小 smoke test：用合成 records 断言生成产物（零依赖，stdlib unittest）。
+
+覆盖：新闻同题去重、数据锚点与近 7 天窗口、首页脉冲、看板雷达快速筛选、
+周报锚点周与人工区保护、精读队列状态流转、generate 幂等（同一份数据字节一致）。
+"""
+
+from __future__ import annotations
+
+import re
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from src.generate.digest import data_anchor, recent_selection, render_digest
+from src.generate.queue import render_queue
+from src.generate.site import render_site
+from src.models import Record, dedupe_news
+
+
+def _make(
+    rid: str,
+    *,
+    type: str = "paper",
+    title: str,
+    topics: list[str] | None = None,
+    published: str = "2026-12-24T10:00:00Z",
+    collected: str = "2026-12-25T09:00:00Z",
+    frontier: float = 80.0,
+    meta: dict | None = None,
+    abstract: str = "",
+) -> Record:
+    return Record(
+        id=rid,
+        type=type,
+        title=title,
+        authors=["A. Author"],
+        abstract=abstract or title,
+        url=f"https://example.com/{rid}",
+        source="arxiv" if type == "paper" else "hn",
+        topics=topics if topics is not None else ["e2e-vla"],
+        published_at=published,
+        collected_at=collected,
+        frontier_score=frontier,
+        meta=meta or {},
+    )
+
+
+def _fixture() -> list[Record]:
+    return [
+        _make(
+            "arxiv:2612.00001",
+            title="4D radar fusion for autonomous driving",
+            frontier=80.0,
+            meta={"relevance": 80.0, "read_domain": "e2e-world-model", "read_hits": ["vla"]},
+            abstract="A 4D radar and camera fusion detector for driving.",
+        ),
+        _make(
+            "arxiv:2612.00002",
+            title="Old paper outside the recent window",
+            published="2026-12-10T10:00:00Z",
+            frontier=90.0,
+            meta={"relevance": 40.0},
+        ),
+        _make(
+            "hn:1",
+            type="news",
+            title="Waymo expands robotaxi service!",
+            topics=["industry"],
+            published="2026-12-23T08:00:00Z",
+            frontier=55.0,
+            meta={"upvotes": 10},
+        ),
+        _make(
+            "hn:2",
+            type="news",
+            title="Waymo expands robotaxi service",
+            topics=["industry"],
+            published="2026-12-23T08:00:00Z",
+            frontier=55.0,
+            meta={"upvotes": 3},
+        ),
+    ]
+
+
+class DedupeTest(unittest.TestCase):
+    def test_same_title_keeps_stronger(self) -> None:
+        recs = _fixture()
+        out = dedupe_news(recs)
+        news = [r for r in out if r.type == "news"]
+        self.assertEqual(len(news), 1)
+        self.assertEqual(news[0].id, "hn:1")  # upvotes 10 > 3
+        self.assertEqual(len([r for r in out if r.type == "paper"]), 2)
+
+    def test_non_news_untouched(self) -> None:
+        recs = [
+            _make("arxiv:1", title="Same title"),
+            _make("arxiv:2", title="Same title"),
+        ]
+        self.assertEqual(len(dedupe_news(recs)), 2)
+
+
+class AnchorTest(unittest.TestCase):
+    def test_anchor_is_latest_collected(self) -> None:
+        recs = _fixture()
+        self.assertEqual(data_anchor(recs), date(2026, 12, 25))
+        self.assertIsNone(data_anchor([]))
+
+    def test_recent_window_7_days(self) -> None:
+        recs = dedupe_news(_fixture())
+        sel = recent_selection(recs, date(2026, 12, 25), 7, 5)
+        self.assertEqual([r.id for r in sel["papers"]], ["arxiv:2612.00001"])
+        self.assertEqual([r.id for r in sel["others"]], ["hn:1"])
+
+
+class GenerateSmokeTest(unittest.TestCase):
+    def test_site_and_digest(self) -> None:
+        recs = dedupe_news(_fixture())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            content = Path(tmp) / "content"
+
+            render_site(recs, site)
+            home = (site / "index.html").read_text(encoding="utf-8")
+            self.assertIn("近 7 天新增论文", home)
+            # 脉冲：近 7 天论文 1 ｜ 高分论文 2（两篇都 ≥60）｜ 近 7 天行业 1
+            nums = re.findall(r'<div class="num">(\d+)</div>', home)
+            self.assertEqual(nums[:3], ["1", "2", "1"])
+            # 周报页只到数据锚点所在周，不产生空的新周
+            self.assertTrue((site / "digests" / "2026-W52.html").exists())
+            self.assertFalse((site / "digests" / "2026-W53.html").exists())
+
+            papers = (site / "papers" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('data-tag="radar"', papers)
+            self.assertEqual(papers.count('data-tags="radar"'), 1)
+
+            digest = render_digest(recs, content)
+            self.assertEqual(digest, content / "digests" / "2026-W52.md")
+            text = digest.read_text(encoding="utf-8")
+            self.assertIn("4D radar fusion for autonomous driving", text)
+            self.assertFalse((content / "digests" / "2026-W53.md").exists())
+            self.assertIsNone(render_digest([], content))
+
+    def test_manual_area_preserved(self) -> None:
+        recs = dedupe_news(_fixture())
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            digest_path = content / "digests" / "2026-W52.md"
+            digest_path.parent.mkdir(parents=True)
+            digest_path.write_text(
+                "# 周报 2026-W52\n\n## 编者按（人工维护，生成器不碰）\n\n手写编者按\n\n"
+                "<!-- aurora:begin -->\nold\n<!-- aurora:end -->\n",
+                encoding="utf-8",
+            )
+            render_digest(recs, content)
+            text = digest_path.read_text(encoding="utf-8")
+            self.assertIn("手写编者按", text)
+            self.assertIn("4D radar fusion for autonomous driving", text)
+            self.assertNotIn("\nold\n", text)
+
+    def test_queue_status_flow(self) -> None:
+        recs = dedupe_news(_fixture())
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            (content / "papers" / "arXiv_2612.00001").mkdir(parents=True)
+            queue_md = content / "papers" / "queue.md"
+            queue_md.write_text(
+                "# 精读队列\n\n手写顺序\n\n<!-- aurora:begin -->\nold\n<!-- aurora:end -->\n",
+                encoding="utf-8",
+            )
+            out = render_queue(recs, content)
+            text = out.read_text(encoding="utf-8")
+            self.assertIn("手写顺序", text)
+            self.assertIn("已完成精读（1 篇）", text)
+            self.assertIn("arxiv:2612.00001", text)
+            self.assertNotIn("arxiv:2612.00002", text)  # relevance 40 低于队列阈值
+
+    def test_site_idempotent(self) -> None:
+        recs = dedupe_news(_fixture())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            render_site(recs, site)
+            first = {
+                str(p.relative_to(site)): p.read_bytes()
+                for p in sorted(site.rglob("*"))
+                if p.is_file()
+            }
+            render_site(recs, site)
+            second = {
+                str(p.relative_to(site)): p.read_bytes()
+                for p in sorted(site.rglob("*"))
+                if p.is_file()
+            }
+            self.assertEqual(first, second)
+
+
+if __name__ == "__main__":
+    unittest.main()

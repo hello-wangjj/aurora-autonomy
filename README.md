@@ -31,7 +31,7 @@ python -m src.serve               # 预览站点
 
 `python -m src.pipeline generate` 把 `data/records.jsonl` 投影成 `site/` 五页型静态站（除看板筛选 JS 外零依赖，可离线打开或直接托管）：
 
-- `/` 首页：雷达 Hero + 本周脉冲（新增论文 / 高分论文 / 行业信号）+ 本周前沿精选
+- `/` 首页：雷达 Hero + 近 7 天脉冲（新增论文 / 高分论文 / 行业信号）+ 近 7 天前沿精选（窗口锚点取数据水位，非运行时刻）
 - `/papers/` 论文看板：主题筛选 + 快速筛选（如「雷达」，按关键词派生，见 `config/topics.json` → `quick_filters`）、前沿分/最新排序、每卡 0–100 frontier 热度条（青 < 40 ≤ 琥珀 < 70 ≤ 橙）、开源/会议/多源合并信号
 - `/topics/` 主题：四方向脉象 + 各自按前沿分前 5 条目
 - `/digests/` 周报：按周归档索引，每周一页（与 `content/digests/` 同口径）
@@ -63,7 +63,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 
 - `content/topics/<id>.md`：四主题页。「导读」是人工区；条目索引为生成区（主题脉象 + 按前沿分前 24 条）
 - `content/papers/arXiv_<id>.md`：高分论文卡片（frontier ≥ 60，约前 15%），摘要/链接/标签/信号快照。已存在即跳过、不随分数回写，笔记区随便写
-- `content/digests/YYYY-Wnn.md`：周报。本周（ISO 周，UTC）发布条目按前沿分汇总，论文取前 12 + 行业条目；「编者按」人工区，旧周文件不回写
+- `content/digests/YYYY-Wnn.md`：周报。数据锚点（最新 `collected_at`）所在 ISO 周（UTC）发布条目按前沿分汇总，论文取前 12 + 行业条目；「编者按」人工区，旧周文件不回写。生成结果只由 `data/` 决定，重跑幂等
 
 阈值与条数在 `config/sources.json` → `knowledge` / `digest`。
 

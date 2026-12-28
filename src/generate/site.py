@@ -12,13 +12,12 @@ from __future__ import annotations
 import html
 import re
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 
 from .. import __version__
 from ..classify import matching_keywords
 from ..models import Record, load_sources_config, load_topics_config
-from .digest import week_selection, weeks_present
+from .digest import data_anchor, recent_selection, week_selection, weeks_present
 from .knowledge import topic_stats
 
 _ABSTRACT_LIMIT = 260
@@ -335,8 +334,13 @@ def _news_row(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, 
 def _render_home(records: list[Record]) -> str:
     names, colors = _topic_maps()
     min_card = float(load_sources_config().get("knowledge", {}).get("min_card_score", 60))
-    year, week, _ = datetime.now(timezone.utc).isocalendar()
-    sel = week_selection(records, year, week, 5)
+    # 近 7 天滚动窗口，锚点取数据水位（最新 collected_at）——周二刚开周不再塔陷
+    anchor = data_anchor(records)
+    sel = (
+        recent_selection(records, anchor, 7, 5)
+        if anchor
+        else {"papers": [], "papers_top": [], "others": []}
+    )
     asof = _data_asof(records)
     blips = (
         '<span class="blip" style="left:22%;top:30%"></span>'
@@ -360,13 +364,13 @@ def _render_home(records: list[Record]) -> str:
         "</section>"
         '<section class="pulse">'
         f'<div class="stat"><div class="num">{len(sel["papers"])}</div>'
-        "<div class=\"lbl\">本周新增论文（ISO 周，UTC）</div></div>"
+        "<div class=\"lbl\">近 7 天新增论文（UTC）</div></div>"
         f'<div class="stat"><div class="num">{sum(1 for r in records if r.type == "paper" and r.frontier_score >= min_card)}</div>'
         f'<div class="lbl">高分论文（frontier ≥ {min_card:g}）</div></div>'
         f'<div class="stat"><div class="num">{len(sel["others"])}</div>'
-        '<div class="lbl">本周行业信号（news / dataset）</div></div>'
+        '<div class="lbl">近 7 天行业信号（news / dataset）</div></div>'
         "</section>"
-        '<div class="block-head"><h2>本周前沿精选</h2><a class="more" href="papers/">看板全部 →</a></div>'
+        '<div class="block-head"><h2>近 7 天前沿精选</h2><a class="more" href="papers/">看板全部 →</a></div>'
         f'<section class="rows">{rows}</section>'
         "</main>"
     )

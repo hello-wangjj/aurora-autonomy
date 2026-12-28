@@ -18,7 +18,16 @@ from .collectors import (
     collect_rss,
 )
 from .collectors.http_util import CollectorError, configure_rate_limit, http_get
-from .models import CONTENT_DIR, SITE_DIR, Record, load_records, load_sources_config, merge_records, save_records
+from .models import (
+    CONTENT_DIR,
+    SITE_DIR,
+    Record,
+    dedupe_news,
+    load_records,
+    load_sources_config,
+    merge_records,
+    save_records,
+)
 from .score import apply_scores
 from .generate.digest import render_digest
 from .generate.knowledge import render_paper_cards, render_topics
@@ -84,6 +93,10 @@ def collect() -> None:
     dropped = len(merged) - len(kept)
     if dropped:
         log.info("domain gate: %d 篇域外/未命中 paper 不入归档", dropped)
+    before_dedupe = len(kept)
+    kept = dedupe_news(kept)
+    if len(kept) != before_dedupe:
+        log.info("news dedupe: %d 条同题新闻归并", before_dedupe - len(kept))
     save_records(kept)
     log.info("collect done: %d incoming, %d total", len(incoming), len(kept))
 
@@ -99,7 +112,7 @@ def generate() -> None:
     created, skipped = render_paper_cards(records, CONTENT_DIR)
     log.info("paper cards: +%d new, %d skipped（已存在不覆盖）", len(created), skipped)
     digest_path = render_digest(records, CONTENT_DIR)
-    log.info("digest written: %s", digest_path)
+    log.info("digest written: %s", digest_path or "（空库，跳过）")
     site_paths = render_site(records, SITE_DIR)
     log.info("site written: %d pages under site/", len(site_paths))
 

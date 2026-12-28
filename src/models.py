@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -95,6 +96,43 @@ def save_records(records: list[Record], path: Path | None = None) -> None:
         for r in ordered:
             f.write(json.dumps(r.to_dict(), ensure_ascii=False) + "\n")
     os.replace(tmp, path)
+
+
+def _norm_title(title: str) -> str:
+    return re.sub(r"[\W_]+", " ", (title or "").lower()).strip()
+
+
+def _news_strength(rec: Record) -> tuple:
+    meta = rec.meta or {}
+    return (
+        float(rec.frontier_score or 0),
+        int(meta.get("upvotes") or 0),
+        int(meta.get("comments") or 0),
+        len(rec.abstract or ""),
+    )
+
+
+def dedupe_news(records: list[Record]) -> list[Record]:
+    """同题新闻去重：标题归一（小写、去标点空白）后同一标题只留信号最强的一条。
+
+    跨源转载 / HN 同题多帖的链接（id）不同，canonical id 归并拦不住；
+    按标题兜一道，在 collect 每轮合并后重算（幂等），paper/dataset 不动。
+    """
+    best: dict[str, tuple[int, Record]] = {}
+    out: list[Record] = []
+    for rec in records:
+        key = _norm_title(rec.title) if rec.type == "news" else ""
+        if not key:
+            out.append(rec)
+            continue
+        hit = best.get(key)
+        if hit is None:
+            best[key] = (len(out), rec)
+            out.append(rec)
+        elif _news_strength(rec) > _news_strength(hit[1]):
+            out[hit[0]] = rec
+            best[key] = (hit[0], rec)
+    return out
 
 
 def merge_records(existing: list[Record], incoming: list[Record]) -> list[Record]:

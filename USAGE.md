@@ -38,7 +38,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 
 | 页面 | 看什么 |
 |------|--------|
-| `/` 首页 | 本周脉冲（新增论文 / 高分论文 / 行业信号）+ 本周前沿精选 |
+| `/` 首页 | 近 7 天脉冲（新增论文 / 高分论文 / 行业信号）+ 近 7 天前沿精选（数据锚点滚动窗口） |
 | `/papers/` 论文看板 | 全量论文：主题筛选、前沿分/最新排序、0–100 热度条 |
 | `/topics/` 主题 | 四方向脉象（共 N 篇 · 中位 · 最高）+ 各自按前沿分前 5 |
 | `/digests/` 周报 | 按周归档索引，每周一页（论文取前 12 + 行业条目） |
@@ -78,7 +78,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 | 想改什么 | 改哪里 | 生效方式 |
 |----------|--------|----------|
 | 主题关键词 / 泛词 / 领域闸 / 主题色 | `config/topics.json` | collect 全量重算 |
-| 加采集源 / 谂速 / lookback | `src/collectors/` + `config/sources.json` | 下次 collect |
+| 加采集源 / 限速 / lookback | `src/collectors/` + `config/sources.json` | 下次 collect |
 | 精读方向 / 关键词 / 阈值 / skip | `config/reading_profile.json` | collect 重算 relevance |
 | 论文卡片分数线 / 主题页条目数 | `config/sources.json` → `knowledge` | generate |
 | 周报论文条数 | `config/sources.json` → `digest` | generate |

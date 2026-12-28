@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .. import __version__
+from ..classify import matching_keywords
 from ..models import Record, load_sources_config, load_topics_config
 from .digest import week_selection, weeks_present
 from .knowledge import topic_stats
@@ -117,7 +118,9 @@ background:var(--card);border:1px solid var(--line);border-radius:12px;margin-to
 .fchip{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);
 border-radius:999px;background:var(--card);color:var(--sub);cursor:pointer}
 .fchip:hover{color:var(--ink);border-color:var(--teal)}
+.fchip.qf{border-color:var(--teal);color:var(--teal)}
 .fchip.active{color:#fff;background:var(--ink);border-color:var(--ink)}
+.chips .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
 .fchip .cnt{margin-left:5px;font-family:var(--mono);font-size:11px;opacity:.65}
 .sort{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:8px;
 overflow:hidden;background:var(--card)}
@@ -173,13 +176,15 @@ main{padding:24px 16px 0}
 _JS = """
 const list = document.getElementById('list');
 const cards = Array.from(list.querySelectorAll('.card'));
-const state = { topic: 'all', sort: 'score' };
+const state = { topic: 'all', tag: '', sort: 'score' };
 function apply() {
   let shown = 0;
   for (const c of cards) {
-    const hit = state.topic === 'all' ? true
+    const has = (key, v) => (' ' + (c.dataset[key] || '') + ' ').includes(' ' + v + ' ');
+    const hit = state.tag ? has('tags', state.tag)
+      : state.topic === 'all' ? true
       : state.topic === '_unclassified' ? !(c.dataset.topics || '')
-      : (' ' + (c.dataset.topics || '') + ' ').includes(' ' + state.topic + ' ');
+      : has('topics', state.topic);
     c.hidden = !hit;
     if (hit) shown++;
   }
@@ -191,7 +196,8 @@ function apply() {
 document.getElementById('topic-chips').addEventListener('click', e => {
   const btn = e.target.closest('.fchip');
   if (!btn) return;
-  state.topic = btn.dataset.topic;
+  state.topic = btn.dataset.topic || 'all';
+  state.tag = btn.dataset.tag || '';
   for (const b of e.currentTarget.querySelectorAll('.fchip')) {
     const on = b === btn;
     b.classList.toggle('active', on);
@@ -370,7 +376,22 @@ def _render_home(records: list[Record]) -> str:
 # ---------------------------------------------------------------- 论文看板
 
 
-def _card(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]) -> str:
+def _quick_filters() -> list[dict]:
+    return load_topics_config().get("quick_filters", [])
+
+
+def _quick_tags(rec: Record, quick_filters: list[dict]) -> list[str]:
+    """看板快速筛选派生标签（如 radar）：按关键词匹配标题+摘要，不改写记录与主题。"""
+    text = f"{rec.title} {rec.abstract}"
+    return [f["id"] for f in quick_filters if matching_keywords(f.get("keywords", []), text)]
+
+
+def _card(
+    rec: Record,
+    topic_names: dict[str, str],
+    topic_colors: dict[str, str],
+    tags: list[str] | None = None,
+) -> str:
     topics = rec.topics or []
     bits: list[str] = [_chip(t, topic_names, topic_colors) for t in topics]
     if rec.published_at:
@@ -411,6 +432,7 @@ def _card(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]
 
     return (
         f'<article class="card" data-topics="{" ".join(topics)}" '
+        f'data-tags="{_esc(" ".join(tags or []))}" '
         f'data-score="{score:.1f}" data-date="{_esc(rec.published_at)}">'
         f'<div class="card-main"><h3 class="card-title">{title}</h3>{authors}'
         f'<p class="card-abstract">{_esc(_truncate(rec.abstract))}</p>'
@@ -418,11 +440,24 @@ def _card(rec: Record, topic_names: dict[str, str], topic_colors: dict[str, str]
     )
 
 
-def _filters(records: list[Record], topic_names: dict[str, str]) -> str:
+def _filters(
+    records: list[Record],
+    topic_names: dict[str, str],
+    tags_by_id: dict[str, list[str]],
+    quick_filters: list[dict],
+) -> str:
     counts = Counter(t for r in records for t in (r.topics or []))
     chips = [
         f'<button class="fchip active" data-topic="all" aria-pressed="true">全部<span class="cnt">{len(records)}</span></button>'
     ]
+    # 快速筛选（派生标签）排在主题 chips 之前：雷达等传感器维度一眼可达
+    chips.extend(
+        f'<button class="fchip qf" data-tag="{_esc(qf["id"])}" aria-pressed="false">{_esc(qf["name"])}'
+        f'<span class="cnt">{sum(1 for r in records if qf["id"] in tags_by_id.get(r.id, ()))}</span></button>'
+        for qf in quick_filters
+    )
+    if quick_filters:
+        chips.append('<span class="sep"></span>')
     chips.extend(
         f'<button class="fchip" data-topic="{t}" aria-pressed="false">{_esc(topic_names[t])}'
         f'<span class="cnt">{counts.get(t, 0)}</span></button>'
@@ -447,9 +482,11 @@ def _filters(records: list[Record], topic_names: dict[str, str]) -> str:
 
 def _render_papers_page(records: list[Record]) -> str:
     topic_names, topic_colors = _topic_maps()
+    quick_filters = _quick_filters()
     # 先按时间降序再稳定按分数降序：分数相同时新文在前
     recs = sorted(records, key=lambda r: r.published_at or "", reverse=True)
     recs = sorted(recs, key=lambda r: r.frontier_score, reverse=True)
+    tags_by_id = {r.id: _quick_tags(r, quick_filters) for r in recs}
     n = len(recs)
     parts = ["自动驾驶前沿观测", f"{n} 篇论文"]
     asof = _data_asof(records)
@@ -460,9 +497,11 @@ def _render_papers_page(records: list[Record]) -> str:
         '<section class="page-head"><h1>论文看板</h1>'
         f'<p class="sub mono">{" · ".join(parts)}</p>'
         "</section>\n"
-        f'<section class="filters">{_filters(recs, topic_names)}</section>\n'
+        f'<section class="filters">{_filters(recs, topic_names, tags_by_id, quick_filters)}</section>\n'
         f'<p class="result mono"><span id="count">{n} / {n} 篇</span></p>\n'
-        f'<section class="list" id="list">{"".join(_card(r, topic_names, topic_colors) for r in recs)}</section>\n'
+        f'<section class="list" id="list">'
+        f'{"".join(_card(r, topic_names, topic_colors, tags_by_id.get(r.id, [])) for r in recs)}'
+        "</section>\n"
         "</main>\n"
     )
     return _page("论文看板", "papers", "../", body, scripts=f"<script>{_JS}</script>\n")

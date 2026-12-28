@@ -32,7 +32,7 @@ python -m src.serve               # 预览站点
 `python -m src.pipeline generate` 把 `data/records.jsonl` 投影成 `site/` 五页型静态站（除看板筛选 JS 外零依赖，可离线打开或直接托管）：
 
 - `/` 首页：雷达 Hero + 本周脉冲（新增论文 / 高分论文 / 行业信号）+ 本周前沿精选
-- `/papers/` 论文看板：主题筛选、前沿分/最新排序、每卡 0–100 frontier 热度条（青 < 40 ≤ 琥珀 < 70 ≤ 橙）、开源/会议/多源合并信号
+- `/papers/` 论文看板：主题筛选 + 快速筛选（如「雷达」，按关键词派生，见 `config/topics.json` → `quick_filters`）、前沿分/最新排序、每卡 0–100 frontier 热度条（青 < 40 ≤ 琥珀 < 70 ≤ 橙）、开源/会议/多源合并信号
 - `/topics/` 主题：四方向脉象 + 各自按前沿分前 5 条目
 - `/digests/` 周报：按周归档索引，每周一页（与 `content/digests/` 同口径）
 - `/industry/` 行业：行业动态（HN / RSS，来源徽章 + ▲/💬 热度）+ 行业相关论文

@@ -66,5 +66,14 @@
       "weak_keywords": ["dataset", "benchmark", "simulation", "eval", "evaluation"]
     }
   ],
-  "min_keyword_hits": 1
+  "min_keyword_hits": 1,
+  "quick_filters": [
+    {
+      "id": "radar",
+      "name": "雷达",
+      "keywords": [
+        "radar", "mmwave", "mm-wave", "millimeter wave", "millimeter-wave", "millimetre wave"
+      ]
+    }
+  ]
 }

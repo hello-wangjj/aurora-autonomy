@@ -15,6 +15,7 @@
       "all:robotaxi OR all:\"waymo open\" OR all:nuscenes",
       "all:occupancy AND (all:driving OR all:autonomous)",
       "all:\"4d radar\" OR all:\"radar-camera\"",
+      "all:radar AND (all:driving OR all:autonomous OR all:vehicle)",
       "all:CARLA AND (all:driving OR all:autonomous)"
     ],
     "max_results_per_query": 100,
@@ -90,7 +91,9 @@
       "sensor fusion",
       "occupancy",
       "vision-language",
-      "nuscenes"
+      "nuscenes",
+      "4d radar",
+      "radar-camera"
     ],
     "days_lookback": 365,
     "note": "公开 JSON 接口；检索参数名是 search。条目无 arXiv id/外链，id 用站内 hash（pi:xxx），published_at 取 created_at（站内入库时间，会议论文存量多为旧日期，lookback 相应放宽到 365 天）。按 page 翻页，page_size 参数服务端忽略。返回含 venue、llm_response、code_status/code_url、keywords，适合做初筛元数据。"

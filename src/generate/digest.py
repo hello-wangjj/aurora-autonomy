@@ -44,7 +44,11 @@ def recent_selection(records: list[Record], anchor: date, days: int, top_papers:
     """锚点日往前 days 天（含锚点日）的滚动窗口：论文按前沿分降序取前 top_papers，
     行业条目 = 域内 news / dataset（topics 非空）按前沿分降序。首页脉冲与精选用。"""
     start = anchor - timedelta(days=days - 1)
-    window = [r for r in records if (d := _pub_date(r)) and start <= d <= anchor]
+    window = [
+        r
+        for r in records
+        if not r.meta.get("classic") and (d := _pub_date(r)) and start <= d <= anchor
+    ]
     papers = sorted(
         (r for r in window if r.type == "paper"), key=lambda r: r.frontier_score, reverse=True
     )
@@ -67,7 +71,12 @@ def week_selection(records: list[Record], year: int, week: int, top_papers: int)
     域内 news / dataset（topics 非空）按前沿分降序。返回周一/周日与两个列表。"""
     monday = date.fromisocalendar(year, week, 1)
     sunday = date.fromisocalendar(year, week, 7)
-    week_recs = [r for r in records if (d := _pub_date(r)) and monday <= d <= sunday]
+    # 周报只讲本周前沿：经典种子层（meta.classic）不进周报，也不因其老发布日期产生历史周页
+    week_recs = [
+        r
+        for r in records
+        if not r.meta.get("classic") and (d := _pub_date(r)) and monday <= d <= sunday
+    ]
     papers = sorted(
         (r for r in week_recs if r.type == "paper"), key=lambda r: r.frontier_score, reverse=True
     )
@@ -86,8 +95,12 @@ def week_selection(records: list[Record], year: int, week: int, top_papers: int)
 
 
 def weeks_present(records: list[Record]) -> list[tuple[int, int]]:
-    """有数据的 ISO 周（年, 周）降序——站点周清单与周报同口径。"""
-    weeks = {d.isocalendar()[:2] for r in records if (d := _pub_date(r))}
+    """有数据的 ISO 周（年, 周）降序——站点周清单与周报同口径（排除经典种子）。"""
+    weeks = {
+        d.isocalendar()[:2]
+        for r in records
+        if not r.meta.get("classic") and (d := _pub_date(r))
+    }
     return sorted(weeks, reverse=True)
 
 

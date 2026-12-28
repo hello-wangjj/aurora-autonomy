@@ -12,6 +12,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from src.collectors.classics import records_from_entries
 from src.generate.digest import data_anchor, recent_selection, render_digest
 from src.generate.knowledge import render_paper_cards
 from src.generate.queue import render_queue
@@ -224,6 +225,62 @@ class GenerateSmokeTest(unittest.TestCase):
                 if p.is_file()
             }
             self.assertEqual(first, second)
+
+
+class ClassicsTest(unittest.TestCase):
+    def test_records_from_entries_marks_classic(self) -> None:
+        entries = [
+            {
+                "id": "http://arxiv.org/abs/2303.12077v3",
+                "title": "VAD: Vectorized Scene Representation",
+                "summary": "abstract",
+                "published": "2023-03-21T00:00:00Z",
+                "updated": "",
+                "authors": ["A. Author"],
+                "pdf_url": "https://arxiv.org/pdf/2303.12077",
+            },
+            {
+                "id": "http://arxiv.org/abs/9999.99999v1",
+                "title": "Not in wanted list",
+                "summary": "",
+                "published": "",
+                "updated": "",
+                "authors": [],
+                "pdf_url": "",
+            },
+        ]
+        recs = records_from_entries(entries, ["2303.12077"])
+        self.assertEqual([r.id for r in recs], ["arxiv:2303.12077"])
+        self.assertTrue(recs[0].meta["classic"])
+        self.assertEqual(recs[0].source, "arxiv")
+        self.assertEqual(recs[0].published_at, "2023-03-21T00:00:00Z")
+
+    def test_classic_exemptions(self) -> None:
+        classic = _make(
+            "arxiv:2303.12077",
+            title="VAD old classic",
+            published="2023-03-21T10:00:00Z",
+            frontier=12.0,
+            meta={"relevance": 20.0, "classic": True},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            text = render_queue([classic], content).read_text(encoding="utf-8")
+            self.assertIn("arxiv:2303.12077", text)
+            self.assertIn("（经典）", text)
+            created, _ = render_paper_cards([classic], content)
+            self.assertEqual([p.name for p in created], ["arXiv_2303.12077.md"])
+            card = created[0].read_text(encoding="utf-8")
+            self.assertIn("经典论文卡片", card)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            render_site([classic], site)
+            # 经典不进周报，也不产生历史单篇周页
+            self.assertFalse((site / "digests" / "2023-W12.html").exists())
+            papers = (site / "papers" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('data-tag="classic"', papers)
+            self.assertEqual(papers.count('data-tags="classic"'), 1)
 
 
 if __name__ == "__main__":

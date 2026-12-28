@@ -8,6 +8,7 @@
 
 ### 新增
 
+- 经典论文种子层：`config/classics.json`（首批 18 篇）+ `src/collectors/classics.py`（arXiv `id_list`，绕过时间窗，`meta.classic=true`）；经典全量进队列与知识卡片、看板增「经典」快速筛选、周报/首页滚动窗口排除经典
 - 看板「雷达」快速筛选（`config/topics.json` → `quick_filters`）；采集补充雷达查询（arXiv / paper-insight）
 - GitHub Pages 自动部署（`.github/workflows/pages.yml`），站点上线 <https://hello-wangjj.github.io/aurora-autonomy/>
 - smoke test（`tests/test_smoke.py`）与 CI（`.github/workflows/ci.yml`）

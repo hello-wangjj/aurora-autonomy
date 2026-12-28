@@ -1,0 +1,17 @@
+# Planning-oriented Autonomous Driving
+
+> 由 `src/generate/knowledge.py` 生成的经典论文卡片（经典种子层，不受 frontier 衰减门槛限制），生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。
+
+- **id**：`arxiv:2212.10156`
+- **前沿分**：14.4 ｜ **relevance**：19.3
+- **主题**：端到端 / VLA 自动驾驶、数据集 / 仿真 / 评测
+- **发布**：2022-12-20 ｜ **来源**：arxiv
+- **链接**：[摘要](https://arxiv.org/abs/2212.10156) ｜ [PDF](https://arxiv.org/pdf/2212.10156)
+
+## 摘要
+
+Modern autonomous driving system is characterized as modular tasks in sequential order, i.e., perception, prediction, and planning. In order to perform a wide diversity of tasks and achieve advanced-level intelligence, contemporary approaches either deploy standalone models for individual tasks, or design a multi-task paradigm with separate heads. However, they might suffer from accumulative errors or deficient task coordination. Instead, we argue that a favorable framework should be devised and optimized in pursuit of the ultimate goal, i.e., planning of the self-driving car. Oriented at this, we revisit the key components within perception and prediction, and prioritize the tasks such that all these tasks contribute to planning. We introduce Unified Autonomous Driving (UniAD), a comprehensive framework up-to-date that incorporates full-stack driving tasks in one network. It is exquisitely devised to leverage advantages of each module, and provide complementary feature abstractions for agent interaction from a global perspective. Tasks are communicated with unified query interfaces to facilitate each other toward planning. We instantiate UniAD on the challenging nuScenes benchmark. With extensive ablations, the effectiveness of using such a philosophy is proven by substantially outperforming previous state-of-the-arts in all aspects. Code and models are public.
+
+## 笔记（人工维护，生成器不碰）
+
+1. 

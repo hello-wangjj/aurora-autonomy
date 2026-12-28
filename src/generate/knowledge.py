@@ -90,7 +90,12 @@ def render_topics(records: list[Record], content_dir: Path) -> list[Path]:
 
 
 def _card_markdown(
-    rec: Record, topic_names: dict[str, str], threshold: float, min_relevance: float
+    rec: Record,
+    topic_names: dict[str, str],
+    threshold: float,
+    min_relevance: float,
+    *,
+    classic: bool = False,
 ) -> str:
     meta = rec.meta or {}
     rel = f" ｜ **relevance**：{meta['relevance']}" if meta.get("relevance") is not None else ""
@@ -110,11 +115,15 @@ def _card_markdown(
         signals.append(f"code {meta['code_status']}")
     if meta.get("upvotes"):
         signals.append(f"▲ {meta['upvotes']}")
+    gate = (
+        "经典论文卡片（经典种子层，不受 frontier 衰减门槛限制）"
+        if classic
+        else f"高分论文卡片（frontier ≥ {threshold:g}、relevance ≥ {min_relevance:g}）"
+    )
     lines = [
         f"# {rec.title}",
         "",
-        f"> 由 `src/generate/knowledge.py` 生成的高分论文卡片（frontier ≥ {threshold:g}、"
-        f"relevance ≥ {min_relevance:g}），"
+        f"> 由 `src/generate/knowledge.py` 生成的{gate}，"
         "生成后不再更新——实时分数与筛选看 site/papers/。本文件是人工区，流水线永不覆盖。",
         "",
         f"- **id**：`{rec.id}`",
@@ -143,14 +152,21 @@ def render_paper_cards(records: list[Record], content_dir: Path) -> tuple[list[P
     created: list[Path] = []
     skipped = 0
     for rec in records:
-        if rec.type != "paper" or rec.frontier_score < threshold:
+        if rec.type != "paper":
             continue
-        if float(rec.meta.get("relevance") or 0) < min_relevance:
+        classic = bool(rec.meta.get("classic"))
+        if not classic and (
+            rec.frontier_score < threshold
+            or float(rec.meta.get("relevance") or 0) < min_relevance
+        ):
             continue
         path = papers_dir / _card_filename(rec.id)
         if path.exists():
             skipped += 1
             continue
-        path.write_text(_card_markdown(rec, topic_names, threshold, min_relevance), encoding="utf-8")
+        path.write_text(
+            _card_markdown(rec, topic_names, threshold, min_relevance, classic=classic),
+            encoding="utf-8",
+        )
         created.append(path)
     return created, skipped

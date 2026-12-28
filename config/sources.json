@@ -133,6 +133,10 @@
     "days_lookback": 14,
     "note": "社区热点信号；与 paper-insight 的 HF Daily 同源，作补充。"
   },
+  "classics": {
+    "enabled": true,
+    "note": "经典论文种子层：id 清单在 config/classics.json，走 arXiv id_list 批量拉元数据，不受 days_lookback 与 frontier 衰减门槛限制（meta.classic=true）。"
+  },
   "rate_limit": {
     "enabled": true,
     "note": "键是 host 名（www. 已自动剥除），与 http_util 按 host 节流一致；新增源/换域名时必须同步这里。arxiv.org 是 PDF 下载 host，与 API host export.arxiv.org 同红线。",
@@ -146,7 +150,8 @@
       "hn.algolia.com": 2.0,
       "waymo.com": 3.0,
       "techcrunch.com": 3.0,
-      "therobotreport.com": 3.0
+      "theverge.com": 3.0,
+      "spectrum.ieee.org": 3.0
     },
     "global_min_interval_sec": 1.0,
     "max_retries": 2,

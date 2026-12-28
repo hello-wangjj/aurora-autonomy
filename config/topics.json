@@ -74,6 +74,11 @@
       "keywords": [
         "radar", "mmwave", "mm-wave", "millimeter wave", "millimeter-wave", "millimetre wave"
       ]
+    },
+    {
+      "id": "classic",
+      "name": "经典",
+      "meta": "classic"
     }
   ]
 }

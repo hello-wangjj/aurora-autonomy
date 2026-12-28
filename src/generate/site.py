@@ -385,9 +385,20 @@ def _quick_filters() -> list[dict]:
 
 
 def _quick_tags(rec: Record, quick_filters: list[dict]) -> list[str]:
-    """看板快速筛选派生标签（如 radar）：按关键词匹配标题+摘要，不改写记录与主题。"""
+    """看板快速筛选派生标签：按关键词匹配（如 radar）或按 meta 标记（如 classic）。
+
+    不改写记录与主题；雷达是关键词派生，经典是 meta.classic 标记。
+    """
     text = f"{rec.title} {rec.abstract}"
-    return [f["id"] for f in quick_filters if matching_keywords(f.get("keywords", []), text)]
+    tags: list[str] = []
+    for qf in quick_filters:
+        meta_key = qf.get("meta")
+        if meta_key:
+            if rec.meta.get(meta_key):
+                tags.append(qf["id"])
+        elif matching_keywords(qf.get("keywords", []), text):
+            tags.append(qf["id"])
+    return tags
 
 
 def _card(

@@ -13,6 +13,7 @@ from __future__ import annotations
 from ..models import Record
 from .alphaxiv import collect_alphaxiv
 from .arxiv import collect_arxiv
+from .classics import collect_classics
 from .hf_daily import collect_hf_daily
 from .hn import collect_hn
 from .paper_insight import collect_paper_insight
@@ -22,6 +23,7 @@ from .rss import collect_rss
 __all__ = [
     "collect_alphaxiv",
     "collect_arxiv",
+    "collect_classics",
     "collect_hf_daily",
     "collect_hn",
     "collect_paper_insight",

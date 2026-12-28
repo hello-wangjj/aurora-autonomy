@@ -11,6 +11,7 @@ from .classify import apply_classification
 from .collectors import (
     collect_alphaxiv,
     collect_arxiv,
+    collect_classics,
     collect_hf_daily,
     collect_hn,
     collect_paper_insight,
@@ -45,6 +46,7 @@ _SOURCES = [
     ("hf_daily", collect_hf_daily),
     ("hn", collect_hn),
     ("rss", collect_rss),
+    ("classics", collect_classics),
 ]
 
 
@@ -89,7 +91,7 @@ def collect() -> None:
     # data/ 是自动驾驶观测站的归档，不是全网 ML 论文集；news/dataset 豁免
     # （行业页 P4 才消费，且新闻常缺关键词）。被剔记录留在 git 历史里，
     # 关键词日后扩充时 365 天 lookback 的源会重新送回。
-    kept = [r for r in merged if r.type != "paper" or r.topics]
+    kept = [r for r in merged if r.type != "paper" or r.topics or r.meta.get("classic")]
     dropped = len(merged) - len(kept)
     if dropped:
         log.info("domain gate: %d 篇域外/未命中 paper 不入归档", dropped)

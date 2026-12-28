@@ -44,8 +44,9 @@ def _entry(rec: Record, papers_dir: Path) -> str:
         if rec.id.startswith("arxiv:")
         else "（非 arXiv id，需自行获取 PDF）"
     )
+    classic_mark = "（经典）" if rec.meta.get("classic") else ""
     return (
-        f"- [ ] **{rec.id}** — {rec.title}（relevance {rec.meta.get('relevance')}）\n"
+        f"- [ ] **{rec.id}** — {rec.title}{classic_mark}（relevance {rec.meta.get('relevance')}）\n"
         f"  命中：{hits} ｜ frontier {rec.frontier_score} ｜ {rec.published_at[:10]} ｜ {repro_txt}\n"
         f"  动作：{action}"
     )
@@ -63,6 +64,9 @@ def _candidates(records: list[Record]) -> list[Record]:
     }
     out: list[Record] = []
     for rec in records:
+        if rec.meta.get("classic"):  # 经典种子层全量进队列，不受 relevance 阈值限制
+            out.append(rec)
+            continue
         rel = float(rec.meta.get("relevance") or 0)
         if rel >= threshold:
             out.append(rec)

@@ -49,6 +49,18 @@
       {
         "name": "IEEE Spectrum Robotics",
         "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+      },
+      {
+        "name": "IEEE Spectrum Transportation",
+        "url": "https://spectrum.ieee.org/feeds/topic/transportation.rss"
+      },
+      {
+        "name": "Ars Technica Cars",
+        "url": "https://feeds.arstechnica.com/arstechnica/cars"
+      },
+      {
+        "name": "Electrek",
+        "url": "https://electrek.co/feed/"
       }
     ],
     "days_lookback": 14,

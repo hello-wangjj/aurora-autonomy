@@ -1,7 +1,7 @@
 """整站生成：records → site/（首页 · 论文看板 · 主题 · 周报 · 行业）。
 
 site/ 是纯投影，整目录删掉可重建；生成器只写 site/，永不碰 content/。
-除论文看板的页内筛选 JS 外零 JS 零依赖，离线可打开、可直接托管。视觉按
+除论文看板的页内筛选/站内检索 JS 外零 JS 零依赖，离线可打开、可直接托管。视觉按
 DESIGN.md §5：纸面色 + 传感器青 + Hero 雷达扫描 + frontier 热度条。
 周报页选数口径来自 generate/digest.py，主题页口径来自 generate/knowledge.py，
 与 content/ 里的 Markdown 同源同算。
@@ -19,6 +19,7 @@ from ..classify import matching_keywords
 from ..models import Record, load_sources_config, load_topics_config
 from .digest import data_anchor, recent_selection, week_selection, weeks_present
 from .knowledge import topic_stats
+from .search import render_search_index
 
 _ABSTRACT_LIMIT = 260
 
@@ -127,6 +128,10 @@ overflow:hidden;background:var(--card)}
 color:var(--sub);cursor:pointer}
 .sbtn+.sbtn{border-left:1px solid var(--line)}
 .sbtn.active{color:#fff;background:var(--ink)}
+.searchbar{margin-top:28px}
+.searchinput{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+background:var(--card);font:inherit;font-size:14px;color:var(--ink)}
+.searchinput:focus{outline:2px solid var(--teal);outline-offset:1px}
 .result{margin:14px 0 16px;font-size:12px;color:var(--sub)}
 .list{display:flex;flex-direction:column;gap:16px}
 .card{display:flex;gap:14px;padding:14px 18px;background:var(--card);
@@ -175,22 +180,58 @@ main{padding:24px 16px 0}
 _JS = """
 const list = document.getElementById('list');
 const cards = Array.from(list.querySelectorAll('.card'));
-const state = { topic: 'all', tag: '', sort: 'score' };
+const cardById = new Map(cards.map(c => [c.dataset.id, c]));
+const state = { topic: 'all', tag: '', sort: 'score', query: '' };
+const searchIndex = window.AURORA_SEARCH || null;
+const searchTokens = q => (String(q || '').toLowerCase().match(/[a-z0-9]+/g) || []);
+function searchScores(q) {
+  if (!searchIndex || !q.trim()) return null;
+  const toks = Array.from(new Set(searchTokens(q)));
+  if (!toks.length) return new Map();
+  const k1 = 1.2, b = 0.75;
+  const scores = new Map();
+  const avgdl = searchIndex.avgdl || 1;
+  for (const tok of toks) {
+    const p = searchIndex.postings[tok];
+    if (!p) continue;
+    const df = p.length / 2;
+    const idf = Math.log(1 + (searchIndex.n - df + 0.5) / (df + 0.5));
+    for (let k = 0; k < p.length; k += 2) {
+      const di = p[k], tf = p[k + 1];
+      const dl = searchIndex.dl[di] || 1;
+      const sc = idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * dl / avgdl));
+      scores.set(di, (scores.get(di) || 0) + sc);
+    }
+  }
+  const byId = new Map();
+  for (const [di, sc] of scores) {
+    const card = cardById.get(searchIndex.ids[di]);
+    if (card) byId.set(card, sc);
+  }
+  return byId;
+}
 function apply() {
+  const matches = searchScores(state.query);
   let shown = 0;
   for (const c of cards) {
     const has = (key, v) => (' ' + (c.dataset[key] || '') + ' ').includes(' ' + v + ' ');
-    const hit = state.tag ? has('tags', state.tag)
+    const base = state.tag ? has('tags', state.tag)
       : state.topic === 'all' ? true
       : state.topic === '_unclassified' ? !(c.dataset.topics || '')
       : has('topics', state.topic);
+    const hit = base && (!matches || matches.has(c));
     c.hidden = !hit;
     if (hit) shown++;
   }
   const byScore = (a, b) => parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
   const byDate = (a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || '');
-  cards.sort(state.sort === 'score' ? byScore : byDate).forEach(c => list.appendChild(c));
-  document.getElementById('count').textContent = shown + ' / ' + cards.length + ' 篇';
+  const byMatch = (a, b) => (matches.get(b) || 0) - (matches.get(a) || 0) || byScore(a, b);
+  const cmp = state.sort === 'date' ? byDate : (matches ? byMatch : byScore);
+  cards.sort(cmp).forEach(c => list.appendChild(c));
+  const count = document.getElementById('count');
+  const q = state.query.trim();
+  count.textContent = q ? ('匹配 ' + shown + ' / ' + cards.length + ' 篇 · 搜索「' + q + '」')
+                       : (shown + ' / ' + cards.length + ' 篇');
 }
 document.getElementById('topic-chips').addEventListener('click', e => {
   const btn = e.target.closest('.fchip');
@@ -215,6 +256,13 @@ document.getElementById('sort').addEventListener('click', e => {
   }
   apply();
 });
+const searchInput = document.getElementById('search');
+if (searchInput) {
+  let timer = null;
+  const sync = () => { state.query = searchInput.value; apply(); };
+  searchInput.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(sync, 120); });
+  searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(timer); sync(); } });
+}
 """
 
 _FOOTER = (
@@ -446,7 +494,7 @@ def _card(
     )
 
     return (
-        f'<article class="card" data-topics="{" ".join(topics)}" '
+        f'<article class="card" data-id="{_esc(rec.id)}" data-topics="{" ".join(topics)}" '
         f'data-tags="{_esc(" ".join(tags or []))}" '
         f'data-score="{score:.1f}" data-date="{_esc(rec.published_at)}">'
         f'<div class="card-main"><h3 class="card-title">{title}</h3>{authors}'
@@ -512,6 +560,9 @@ def _render_papers_page(records: list[Record]) -> str:
         '<section class="page-head"><h1>论文看板</h1>'
         f'<p class="sub mono">{" · ".join(parts)}</p>'
         "</section>\n"
+        '<section class="searchbar"><input type="search" id="search" class="searchinput" '
+        'placeholder="搜索标题 / 摘要关键词（如 4d radar、occupancy、world model）" '
+        'aria-label="搜索论文" autocomplete="off"></section>\n'
         f'<section class="filters">{_filters(recs, topic_names, tags_by_id, quick_filters)}</section>\n'
         f'<p class="result mono"><span id="count">{n} / {n} 篇</span></p>\n'
         f'<section class="list" id="list">'
@@ -519,7 +570,10 @@ def _render_papers_page(records: list[Record]) -> str:
         "</section>\n"
         "</main>\n"
     )
-    return _page("论文看板", "papers", "../", body, scripts=f"<script>{_JS}</script>\n")
+    return _page(
+        "论文看板", "papers", "../", body,
+        scripts=f'<script src="../search-index.js"></script>\n<script>{_JS}</script>\n',
+    )
 
 
 # ---------------------------------------------------------------- 主题
@@ -659,4 +713,5 @@ def render_site(records: list[Record], site_dir: Path) -> list[Path]:
     write("digests/index.html", _render_digests_index(records))
     for year, week in weeks_present(records):
         write(f"digests/{year}-W{week:02d}.html", _render_week_page(records, year, week))
+    written.append(render_search_index(records, site_dir))
     return written

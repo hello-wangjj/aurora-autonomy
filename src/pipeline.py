@@ -32,6 +32,7 @@ from .models import (
 )
 from .score import apply_scores
 from .generate.digest import data_anchor, render_digest
+from .pdf_extract import extract_all, extract_paper, extractive_summary
 from .generate.knowledge import render_paper_cards, render_topics
 from .generate.queue import render_queue
 from .generate.radar_feed import render_radar_feed
@@ -139,6 +140,50 @@ def generate() -> None:
     log.info("radar feed: %s", feed_path or "（空库，跳过）")
 
 
+def reading_task(paper_id: str) -> None:
+    """输出给 paper-analyzer 的精读任务简报；PDF 不存在时先复用 fetch 下载（跳过已有 PDF）。
+
+    不创建 content/papers/arXiv_<id>/ 目录（那是 done 判据，由 paper-analyzer 产物建立）。
+    """
+    given = paper_id.strip()
+    if not given:
+        raise CollectorError("reading-task 需要 arxiv:<id>")
+    if given.startswith("arxiv:"):
+        raw = given.removeprefix("arxiv:")
+    elif ":" in given:
+        raise CollectorError(f"reading-task 仅支持 arxiv:<id>（收到 {given}）")
+    else:
+        raw = given
+    if not raw:
+        raise CollectorError("reading-task 需要 arxiv:<id>")
+    canonical = f"arxiv:{raw}"
+    rec = next((r for r in load_records() if r.id == canonical), None)
+    if rec is None:
+        raise CollectorError(f"未找到记录: {canonical}（先 collect？）")
+    if rec.type != "paper":
+        raise CollectorError(f"不是 paper 记录: {canonical}")
+    fetch(canonical)
+    pdf = CONTENT_DIR / "papers" / f"arXiv_{raw}.pdf"
+    out_dir = CONTENT_DIR / "papers" / f"arXiv_{raw}"
+    hits = "、".join(rec.meta.get("read_hits") or []) or "—"
+    lines = [
+        f"# 精读任务 {canonical}",
+        "",
+        f"- 标题：{rec.title}",
+        f"- 发布时间：{rec.published_at[:10] if rec.published_at else '—'}",
+        f"- 链接：{rec.url}",
+        f"- 主题：{', '.join(rec.topics) or '—'} ｜ 精读方向：{rec.meta.get('read_domain') or '—'} ｜ relevance：{rec.meta.get('relevance', 0)}",
+        f"- 命中：{hits}",
+        f"- PDF：`{pdf}`",
+        f"- 预期产物目录：`{out_dir}/`（由 paper-analyzer 落盘；目录存在后队列自动转「已完成」）",
+        "",
+        "## 交给 paper-analyzer",
+        "",
+        f"把 `{pdf}` 作为输入，产物落在 `{out_dir}/`；完成后跑 `python -m src.pipeline generate` 刷新队列。",
+    ]
+    print("\n".join(lines))
+
+
 def fetch(paper_id: str) -> None:
     """按需下载论文 PDF 到 content/papers/arXiv_<id>.pdf，作为 paper-analyzer 精读的输入。
 
@@ -171,10 +216,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="aurora", description="Aurora Autonomy pipeline")
     parser.add_argument(
         "command", nargs="?", default="all",
-        choices=["collect", "generate", "fetch", "rescore", "all"],
-        help="collect 采集归档 / generate 生成产物 / fetch 下载单篇论文 PDF / rescore 离线重算",
+        choices=["collect", "generate", "fetch", "reading-task", "pdf-text", "rescore", "all"],
+        help="collect 采集归档 / generate 生成产物 / fetch 下载 PDF / reading-task 精读简报 / pdf-text 提取 PDF 文本 / rescore 离线重算",
     )
-    parser.add_argument("paper_id", nargs="?", help="fetch 用：arXiv id（arxiv:2609.39841 或裸 id）")
+    parser.add_argument("paper_id", nargs="?", help="fetch/reading-task/pdf-text 用：arXiv id（arxiv:2609.39841 或裸 id）")
+    parser.add_argument("--force", action="store_true", help="pdf-text 用：已存在 .txt 也重新提取")
     args = parser.parse_args(argv)
 
     if args.command == "fetch":
@@ -182,6 +228,27 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("fetch 需要 paper_id，例如：python -m src.pipeline fetch arxiv:2609.39841")
         try:
             fetch(args.paper_id)
+        except CollectorError as exc:
+            log.error("%s", exc)
+            return 1
+        return 0
+    if args.command == "pdf-text":
+        try:
+            if args.paper_id:
+                txt_path, text = extract_paper(args.paper_id, force=args.force)
+                print(f"文本：{txt_path}\n字数：{len(text)}\n\n## 抽取式摘要\n\n{extractive_summary(text)}")
+            else:
+                paths = extract_all(force=args.force)
+                log.info("pdf-text done: %d 篇 → %s", len(paths), ", ".join(p.name for p in paths) or "（无 PDF）")
+        except CollectorError as exc:
+            log.error("%s", exc)
+            return 1
+        return 0
+    if args.command == "reading-task":
+        if not args.paper_id:
+            parser.error("reading-task 需要 paper_id，例如：python -m src.pipeline reading-task arxiv:2609.39841")
+        try:
+            reading_task(args.paper_id)
         except CollectorError as exc:
             log.error("%s", exc)
             return 1

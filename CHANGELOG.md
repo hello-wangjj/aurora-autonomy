@@ -12,6 +12,13 @@
 - 看板「雷达」快速筛选（`config/topics.json` → `quick_filters`）；采集补充雷达查询（arXiv / paper-insight）
 - GitHub Pages 自动部署（`.github/workflows/pages.yml`），站点上线 <https://hello-wangjj.github.io/aurora-autonomy/>
 - smoke test（`tests/test_smoke.py`）与 CI（`.github/workflows/ci.yml`）
+- 雷达前沿只读 feed（P5 跨仓联动，2026-12-28）：`src/generate/radar_feed.py` → `site/feeds/radar.json`（schema v1；`quick_filters.radar` ∧ `radar-fusion` 命中词数 ≥ 2 ∧ 近 120 天；数据水位锚点、重跑字节一致）
+- `python -m src.pipeline rescore` 离线重算子命令：`apply_scores` 支持可选 `now`，frontier 时间锚定 `data_anchor`（不联网、不增删记录、跨时间幂等）
+- 与 `D:/UGit/MOT/autonomous_driving` 联动落地：ad `scripts/sync_radar_feed.py` 消费 feed → 非 SSOT 候选池（scope 过滤 + README arXiv id 去重，写入 gitignore 的 `reports/radar_frontier_inbox.md`）；设计/计划见 `docs/linkage-autonomous-driving/`
+- 站内关键词检索（P6）：`src/generate/search.py` 生成 `site/search-index.js`（paper 标题词 ×3 + 摘要 BM25 倒排，`<script src>` 离线加载）；`/papers/` 增搜索框，与主题/快速筛选组合并按匹配分排序
+- 精读任务简报（P7）：`python -m src.pipeline reading-task arxiv:<id>` 复用 `fetch` 补 PDF 并输出 paper-analyzer 任务简报（不创建 `arXiv_<id>/` 目录，避免队列误判 done）
+- RSS 源扩容（P7）：`config/sources.json` → `rss.feeds` 4→7，新增 IEEE Spectrum Transportation / Ars Technica Cars / Electrek
+- PDF 全文提取 + 抽取式摘要（P8，可选本地）：`src/pdf_extract.py` + `python -m src.pipeline pdf-text [arxiv:<id>] [--force]`；pypdf/PyMuPDF 惰性导入（默认零依赖 CI 不导入），sidecar 写 `content/papers/arXiv_<id>.txt`，输出词频句子打分抽取式摘要
 
 ### 变更
 
@@ -19,11 +26,16 @@
 - 新闻同题去重：标题归一后只留信号最强一条（`models.dedupe_news`）
 - 知识库卡片新卡双闸：`frontier ≥ 60` 且 `relevance ≥ 60`（旧卡保留不回写）；精读队列 `min_relevance` 70 + 雷达快速筛选豁免 60
 - RSS 换源：The Robot Report（Cloudflare 403）→ The Verge Transportation，新增 IEEE Spectrum Robotics
+- `config/reading_profile.json` 的 `radar-fusion` 词表按 ad `perception/radar/theory/README.md` 十域人工对齐（跨域泛词不收或收窄为专有短语）；rescore 后 `read_domain` 迁移 7 篇
+- smoke test 扩至 25 项：覆盖 radar feed、rescore、站内检索索引/前端输出、reading-task 与 PDF 抽取式摘要
+- `site/` 论文看板卡片增加 `data-id`（供站内检索按 id 定位卡片）
 
 ### 文档
 
 - PLAN 增「P4 之后」节：先真实使用一轮（CI 首跑 + 精读），可选项按触发条件排队（站点托管优先）
 - USAGE 增「换机器开发 checklist」（§11）：旧机收尾 / 新机就绪 / 防撞 rebase / 行尾保证 / 预期差异
+- README / USAGE / DESIGN / PLAN 同步 P5 跨仓联动（`site/feeds/radar.json`、`rescore`、雷达域精读 SSOT 与单向依赖约定）；PLAN 增 P5 节并修正已过时的目录/候选表说明
+- README / USAGE / DESIGN / PLAN 同步 P6/P7：站内关键词检索、`reading-task`、RSS 扩容与可选项状态更新
 
 ### 修复
 

@@ -40,13 +40,14 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 | 页面 | 看什么 |
 |------|--------|
 | `/` 首页 | 近 7 天脉冲（新增论文 / 高分论文 / 行业信号）+ 近 7 天前沿精选（数据锚点滚动窗口） |
-| `/papers/` 论文看板 | 全量论文：主题筛选、前沿分/最新排序、0–100 热度条 |
+| `/papers/` 论文看板 | 全量论文：站内关键词搜索（标题/摘要 BM25）、主题筛选、前沿分/最新排序、0–100 热度条 |
 | `/topics/` 主题 | 四方向脉象（共 N 篇 · 中位 · 最高）+ 各自按前沿分前 5 |
 | `/digests/` 周报 | 按周归档索引，每周一页（论文取前 12 + 行业条目） |
 | `/industry/` 行业 | 行业动态（HN / RSS，▲/💬 热度）+ 行业相关论文 |
+| `/feeds/radar.json` 雷达前沿 feed | 只读 JSON（schema v1）：`quick_filters.radar` 命中 ∧ `radar-fusion` 命中词数 ≥ 2 ∧ 数据锚点往前 120 天，按 relevance / 日期排序截前 50 |
 
 `site/` 是纯投影：整目录删掉 `generate` 即重建；也可直接托管（GitHub Pages 指向 `/site`
-或任意静态托管），除看板筛选 JS 外零依赖。`site/feeds/radar.json` 是雷达前沿只读 feed（schema v1，锚点取数据水位），由 `autonomous_driving` 的 `scripts/sync_radar_feed.py` 消费成候选池；雷达学习域论文精读 SSOT 在 `D:/UGit/MOT/autonomous_driving/perception/radar/resources/papers/`。
+或任意静态托管），除看板筛选/检索 JS 外零依赖。`site/search-index.js` 是站内检索 BM25 索引（`<script src>` 加载，file:// 离线可用）；`site/feeds/radar.json` 是雷达前沿只读 feed（schema v1，锚点取数据水位），由 `autonomous_driving` 的 `scripts/sync_radar_feed.py` 消费成候选池；雷达学习域论文精读 SSOT 在 `D:/UGit/MOT/autonomous_driving/perception/radar/resources/papers/`。
 
 ## 5. 精读工作流
 
@@ -58,6 +59,10 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
    `config/reading_profile.json` 的 `skip_ids`
 
 `fetch` 同样守按 host 礼节间隔，批量连发不会触碰 arXiv 红线。
+
+`python -m src.pipeline reading-task arxiv:<id>` 可输出可直接交给 paper-analyzer 的任务简报：自动补齐 PDF（已有则跳过），不创建 `content/papers/arXiv_<id>/` 目录（避免队列把未精读误判为已完成）。
+
+可选 PDF 全文提取：`python -m src.pipeline pdf-text [arxiv:<id>] [--force]`（省略 id 则处理全部已下载 PDF）→ 写 sidecar `content/papers/arXiv_<id>.txt` 并打印抽取式摘要；依赖 pypdf 或 PyMuPDF（惰性导入，默认零依赖 CI 不导入）。本机可用 MOT 环境执行：`D:/UGit/MOT/.venv/Scripts/python.exe -m src.pipeline pdf-text arxiv:<id>`。
 
 ## 6. 往知识库里写东西（人工区）
 
@@ -78,12 +83,15 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 
 | 想改什么 | 改哪里 | 生效方式 |
 |----------|--------|----------|
-| 主题关键词 / 泛词 / 领域闸 / 主题色 | `config/topics.json` | collect 全量重算 |
+| 主题关键词 / 泛词 / 领域闸 / 主题色 | `config/topics.json` | `rescore` 或 collect 全量重算 |
 | 加采集源 / 限速 / lookback | `src/collectors/` + `config/sources.json` | 下次 collect |
-| 精读方向 / 关键词 / 阈值 / skip | `config/reading_profile.json` | collect 重算 relevance |
+| 精读方向 / 关键词 / 阈值 / skip | `config/reading_profile.json`（`radar-fusion` 词表来源见 `_comment`） | `rescore` 离线重算（或 collect） |
 | 论文卡片分数线 / 主题页条目数 | `config/sources.json` → `knowledge` | generate |
 | 周报论文条数 | `config/sources.json` → `digest` | generate |
-| frontier 调权（时效 / 来源 / 类型） | `config/sources.json` → `scoring` | collect 重算 |
+| frontier 调权（时效 / 来源 / 类型） | `config/sources.json` → `scoring` | collect（或 `rescore`，时间锚定 `data_anchor`） |
+| 雷达前沿 feed 筛选 / 窗口 / 条数 | `src/generate/radar_feed.py` 常量（`MIN_RADAR_HITS` / `WINDOW_DAYS` / `MAX_ITEMS`）+ 上面两处词表 | generate |
+| 站内检索（分词 / 停用词 / 标题权重） | `src/generate/search.py` 常量（`_STOPWORDS` / `_TITLE_BOOST`） | generate |
+| PDF 全文提取（后端与断词/摘要规则） | `src/pdf_extract.py`（pypdf / PyMuPDF 惰性导入） | `pdf-text` 手动执行 |
 
 ## 8. 自动化与运维须知
 
@@ -106,7 +114,8 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 ## 10. FAQ
 
 - **端口被占**：`python -m src.serve --port 9000`（服务端支持复用，Ctrl+C 后可立刻重启）
-- **想重算分数 / 打标**：改 config 直接 `collect`，全量重算，无需清数据
+- **想重算分数 / 打标**：改 config 后跑 `python -m src.pipeline rescore`（离线，不增删记录；frontier 锚定 `data_anchor`）再 `generate`；要连采集刷新则直接 `collect`，全量重算，无需清数据
+- **PDF 提取报缺 pypdf/PyMuPDF**：核心环境保持零依赖；用 MOT 的 uv 环境 `D:/UGit/MOT/.venv/Scripts/python.exe -m src.pipeline pdf-text arxiv:<id>`（或 `--force` 重提）
 - **某条记录是噪声**：打标为空的 paper 本就不入库；news 未命中关键词不上行业页 / 周报
 - **周报缺上周**：见 §8 第二条；需要补档可从站点周页对应周的数据重建
 - **看板能公开吗**：能。`site/` 静态零依赖，任何静态托管皆可；`data/`、`content/` 不必部署
@@ -120,3 +129,14 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 - **行尾无需配置**：`.gitattributes` 已统一（入库一律 LF、PDF 按 binary），任何 autocrlf 设置都安全
 - **预期内的差异**：新网络环境首次 `collect` 部分源降级告警属正常；精读用的 `paper-analyzer`
   是 ZCode 侧技能，需在新机器重配
+
+## 12. 与 autonomous_driving 联动（雷达前沿候选池）
+
+依赖单向（aurora → autonomous_driving），无双向写入：
+
+- **生产端（本仓）**：`python -m src.pipeline generate` 产出 `site/feeds/radar.json`（schema v1；公开 URL `https://hello-wangjj.github.io/aurora-autonomy/feeds/radar.json`）。筛选：`type=paper` ∧ `arxiv:` id ∧ `quick_filters.radar` 命中 ∧ `radar-fusion` 命中词数 ≥ 2 ∧ `published_at` 在数据锚点往前 120 天（含锚点日），排序 `(-relevance, -published_at, id)` 截前 50。锚点用 `data_anchor` 而非 wall clock，同一份 `records.jsonl` 重跑字节一致。
+- **消费端（ad 仓根目录执行）**：`uv run python scripts/sync_radar_feed.py --feed D:/UGit/aurora-autonomy/site/feeds/radar.json`（或默认 Pages URL；`--out` 可改路径）。产物默认 `reports/radar_frontier_inbox.md`（ad 的 gitignore 目录，每次整文件重建）。
+- **消费端处理**：按学习域 scope 过滤（雷达核心 + radar-camera 融合；海事/人体/无线/SAR/声学等非车载应用与纯视觉不收）→ 扫描 ad `perception/radar/resources/papers/**/README.md` 的 `arXiv:xxxx` 去重 → 输出新候选 / 已在库 / scope 过滤 / README 无 arXiv id 的表格条目行（不猜、不静默丢）。
+- **边界**：消费端只读 feed 与自己的 README，**不写** `papers.md` / `resources_summary.md` / 目录 README；候选池是非 SSOT。雷达学习域论文的精读工作区 SSOT 在 `D:/UGit/MOT/autonomous_driving/perception/radar/resources/papers/`；aurora 只做发现、采集、队列与非雷达知识卡。
+- **配置画像**：`config/reading_profile.json` 的 `radar-fusion` 词表人工对齐 ad `perception/radar/theory/README.md` 十域（2026-12-28），跨域泛词不收或收窄为专有短语；改词表后跑 `rescore && generate`。
+- 完整设计与推进记录：`docs/linkage-autonomous-driving/DESIGN.md`、`PLAN.md`。

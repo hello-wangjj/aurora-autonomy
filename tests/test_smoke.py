@@ -13,14 +13,18 @@ from datetime import date, datetime, time, timezone
 from pathlib import Path
 from unittest import mock
 
+import io
+
 from src import pipeline
 from src.collectors.classics import records_from_entries
 from src.generate.digest import data_anchor, recent_selection, render_digest
 from src.generate.knowledge import render_paper_cards
 from src.generate.queue import render_queue
 from src.generate.radar_feed import render_radar_feed
+from src.generate.search import build_search_index, tokenize
 from src.generate.site import render_site
 from src.models import Record, dedupe_news
+from src.pdf_extract import extract_paper, extractive_summary, text_path_for
 from src.score import apply_scores, score_record
 
 
@@ -229,6 +233,104 @@ class GenerateSmokeTest(unittest.TestCase):
                 if p.is_file()
             }
             self.assertEqual(first, second)
+
+
+class PdfExtractTest(unittest.TestCase):
+    def test_extractive_summary_deterministic_and_ordered(self) -> None:
+        text = (
+            "4D radar fusion improves autonomous driving perception at long range. "
+            "Camera and radar fusion is robust under adverse weather conditions. "
+            "A small note about weather. "
+            "Radar fusion with camera extends the perception range for driving."
+        )
+        summary = extractive_summary(text, max_sentences=2)
+        self.assertEqual(summary, extractive_summary(text, max_sentences=2))
+        self.assertTrue(summary)
+        self.assertIn("radar", summary.lower())
+        self.assertLess(summary.index("4D radar"), summary.index("Radar fusion with camera"))
+
+    def test_text_path_and_missing_pdf_error(self) -> None:
+        self.assertEqual(text_path_for("arxiv:2609.39841").name, "arXiv_2609.39841.txt")
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch("src.pdf_extract.CONTENT_DIR", Path(tmp)):
+                with self.assertRaises(Exception):
+                    extract_paper("arxiv:9999.99999")
+
+    def test_extractive_summary_empty(self) -> None:
+        self.assertEqual(extractive_summary(""), "")
+
+
+class ReadingTaskTest(unittest.TestCase):
+    def test_reading_task_prints_brief_without_marking_done(self) -> None:
+        rec = _make(
+            "arxiv:2612.20001",
+            title="4D radar fusion for autonomous driving",
+            abstract="A 4D radar and camera fusion detector for driving.",
+            meta={"relevance": 80.0, "read_domain": "radar-fusion", "read_hits": ["radar", "4d radar"]},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            buf = io.StringIO()
+            with mock.patch.object(pipeline, "load_records", return_value=[rec]), mock.patch.object(
+                pipeline, "CONTENT_DIR", tmp_path
+            ), mock.patch.object(pipeline, "fetch") as fet:
+                with mock.patch("sys.stdout", buf):
+                    pipeline.reading_task("arxiv:2612.20001")
+                fet.assert_called_once_with("arxiv:2612.20001")
+            out = buf.getvalue()
+            self.assertIn("# 精读任务 arxiv:2612.20001", out)
+            self.assertIn("arXiv_2612.20001.pdf", out)
+            self.assertIn("预期产物目录", out)
+            self.assertFalse((tmp_path / "papers" / "arXiv_2612.20001").exists())
+
+    def test_reading_task_errors_on_missing_or_non_arxiv(self) -> None:
+        with mock.patch.object(pipeline, "load_records", return_value=[]):
+            with self.assertRaises(Exception):
+                pipeline.reading_task("arxiv:9999.99999")
+            with self.assertRaises(Exception):
+                pipeline.reading_task("pi:abc")
+
+
+class SearchIndexTest(unittest.TestCase):
+    def test_tokenize_filters_stopwords_and_short_tokens(self) -> None:
+        self.assertEqual(tokenize("4D Radar and Camera-Fusion for driving"), ["4d", "radar", "camera", "fusion", "driving"])
+        self.assertEqual(tokenize(""), [])
+
+    def test_build_search_index_title_boost_and_postings(self) -> None:
+        recs = [
+            _make(
+                "arxiv:search-a",
+                title="4D Radar Fusion",
+                abstract="Radar and camera fusion for driving.",
+            ),
+            _make(
+                "arxiv:search-b",
+                title="Occupancy World Model",
+                abstract="A world model for driving.",
+            ),
+        ]
+        idx = build_search_index(recs)
+        self.assertEqual(idx["schema"], 1)
+        self.assertEqual(idx["n"], 2)
+        self.assertEqual(idx["ids"], ["arxiv:search-a", "arxiv:search-b"])
+        # radar: 标题 ×3 + 摘要 1 = 4；world: 标题 ×3 + 摘要 1 = 4（doc idx 1）
+        self.assertEqual(idx["postings"]["radar"], [0, 4])
+        self.assertEqual(idx["postings"]["world"], [1, 4])
+        self.assertNotIn("and", idx["postings"])
+        self.assertNotIn("for", idx["postings"])
+
+    def test_site_writes_search_index_and_search_ui(self) -> None:
+        recs = dedupe_news(_fixture())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            render_site(recs, site)
+            index_js = (site / "search-index.js").read_text(encoding="utf-8")
+            self.assertTrue(index_js.startswith("window.AURORA_SEARCH = "))
+            self.assertIn('"arxiv:2612.00001"', index_js)
+            papers = (site / "papers" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="search"', papers)
+            self.assertIn('../search-index.js', papers)
+            self.assertIn('data-id="arxiv:2612.00001"', papers)
 
 
 class RadarFeedTest(unittest.TestCase):

@@ -5,7 +5,8 @@
 
 ## 1. 环境准备
 
-- Python 3.10+（CI 钉 3.12），**零第三方依赖**——全标准库，clone 即用，无需 pip install
+- Python 锁定 **3.12.10**（`.python-version` 与 MOT 一致，uv 缓存可复用；CI 钉 3.12），**核心零第三方依赖**——采集/生成/站点全标准库，clone 即用，无需 pip install
+- 项目配置见 `pyproject.toml`（仿 MOT 的 uv 配置）：核心 `dependencies = []`；可选 extra `pdf`（`pypdf` / `pymupdf`，供 `pdf-text`）；开发工具组 `dev`（black / ruff / mypy / pytest）。需要时用 `uv sync`（或 `uv sync --extra pdf`）；也可直接用 MOT 的 `.venv` 跑 PDF 提取
 - Windows / macOS / Linux 均可；仓库含 `data/` 与 `site/`，clone 下来就有完整档案与站点
 - 多机器协作：行尾由 `.gitattributes` 统一（入库一律 LF、`*.pdf` 按 binary 处理），任何
   `core.autocrlf` 配置下 `generate` 重写产物都不会有行尾假 diff；push 前先
@@ -123,7 +124,7 @@ python -m src.serve               # 本地预览 → http://127.0.0.1:8787/
 ## 11. 换机器开发 checklist
 
 - **旧机器收尾**：`git status` 确认干净并 `git push`（本地与 `origin/main` 持平再离场）
-- **新机器就绪**：clone（tag 随行）；Python ≥ 3.10；跑一遍 `python -m src.pipeline generate`
+- **新机器就绪**：clone（tag 随行）；Python 3.12.10（`.python-version` 锁定）；跑一遍 `python -m src.pipeline generate`
   秒级验证环境——数据（`data/`）与产物（`content/`、`site/`）都在库里，clone 即完整
 - **日常防撞**：开工先 `git pull --rebase`，push 前再 pull 一次——CI bot 每周二 / 五会推进远端
 - **行尾无需配置**：`.gitattributes` 已统一（入库一律 LF、PDF 按 binary），任何 autocrlf 设置都安全

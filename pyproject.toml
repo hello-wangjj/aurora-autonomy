@@ -1,0 +1,73 @@
+[project]
+name = "aurora-autonomy"
+# 与 src/__init__.py 的 __version__ 同步（发版三步见 CHANGELOG 头部）
+version = "1.2.0"
+description = "Aurora Autonomy — 自动驾驶前沿观测站（情报站 / 知识库 / 论文看板 / 整站；核心零依赖）"
+readme = "README.md"
+requires-python = "==3.12.10"
+# 核心采集/生成/站点保持 stdlib 零第三方依赖；可选能力按 extras 安装
+dependencies = []
+
+[project.optional-dependencies]
+# 可选：PDF 全文提取（pipeline pdf-text；pypdf 优先，PyMuPDF 兜底）
+pdf = [
+    "pypdf>=6.19.0",
+    "pymupdf>=1.28.2",
+]
+
+[dependency-groups]
+# 开发/检查工具（不参与默认运行路径）；测试仍可用 stdlib unittest
+dev = [
+    "black>=25.9.0",
+    "ruff>=0.15.7",
+    "mypy>=1.15.0",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.uv.pip]
+index-url = "https://mirrors.aliyun.com/pypi/simple/"
+
+[tool.uv]
+# 应用型项目：不构建/安装自身包，只管理环境与依赖
+package = false
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
+addopts = "-v"
+
+# ==============================================================================
+# 代码质量工具配置（仿 MOT 的默认配置，Python 3.12.10 与 MOT 对齐以复用 uv 缓存）
+# ==============================================================================
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "F",     # pyflakes
+    "I",     # isort
+    "W",     # pycodestyle warnings
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

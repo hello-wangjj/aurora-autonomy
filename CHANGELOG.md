@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+P5–P8：跨仓联动、站内检索、精读半自动 / RSS 扩容、PDF 全文提取，以及 pyproject / uv 项目配置。
+
 ### 新增
 
 - 经典论文种子层：`config/classics.json`（首批 18 篇）+ `src/collectors/classics.py`（arXiv `id_list`，绕过时间窗，`meta.classic=true`）；经典全量进队列与知识卡片、看板增「经典」快速筛选、周报/首页滚动窗口排除经典
@@ -19,6 +23,7 @@
 - 精读任务简报（P7）：`python -m src.pipeline reading-task arxiv:<id>` 复用 `fetch` 补 PDF 并输出 paper-analyzer 任务简报（不创建 `arXiv_<id>/` 目录，避免队列误判 done）
 - RSS 源扩容（P7）：`config/sources.json` → `rss.feeds` 4→7，新增 IEEE Spectrum Transportation / Ars Technica Cars / Electrek
 - PDF 全文提取 + 抽取式摘要（P8，可选本地）：`src/pdf_extract.py` + `python -m src.pipeline pdf-text [arxiv:<id>] [--force]`；pypdf/PyMuPDF 惰性导入（默认零依赖 CI 不导入），sidecar 写 `content/papers/arXiv_<id>.txt`，输出词频句子打分抽取式摘要
+- 新增 `pyproject.toml`（仿 MOT uv 配置）：核心 `dependencies = []` 保持零依赖；可选 extra `pdf`（pypdf / pymupdf）；`dev` 工具组（black / ruff / mypy / pytest）；uv 阿里云镜像、pytest/black/ruff/mypy 配置；Python 锁定 `3.12.10`（`.python-version` 与 MOT 一致，复用 uv 缓存）
 
 ### 变更
 

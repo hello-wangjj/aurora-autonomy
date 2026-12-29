@@ -171,6 +171,7 @@ aurora-autonomy/
   README.md            # 使用说明（含精读工作流）
   AGENTS.md            # 工程规则
   PLAN.md              # 分阶段实施计划与状态
+  pyproject.toml       # 项目元数据 / 可选依赖（pdf extra）/ uv 镜像与 lint 配置
   config/
     topics.json        # 主题定义 + 关键词
     sources.json       # 采集源配置（含 rate_limit，键为 host 名）

@@ -16,33 +16,33 @@
 
 ## 主题脉象
 
-共 1133 篇 ｜ 前沿分中位 22.2 ｜ 最高 76.5
+共 1167 篇 ｜ 前沿分中位 22.1 ｜ 最高 83.9
 
 ## 近期条目（按前沿分，前 24）
 
-- [MoEAD: Efficient Heterogeneous Behavior Mixture-of-Experts for Real-Time End-to-End Diffusion Driving](https://arxiv.org/abs/2612.43201) — `arxiv:2612.43201` ｜ frontier 76.5 ｜ 2026-12-23
-- [ST-JEPA: JEPA-Enhanced Temporal Scene-Trajectory Representation Learning for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.45081) — `arxiv:2612.45081` ｜ frontier 75.3 ｜ 2026-12-28
-- [DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection](https://arxiv.org/abs/2612.43249) — `arxiv:2612.43249` ｜ frontier 75.3 ｜ 2026-12-27
-- [RePairDrive: Contrastive Supervision from Generator Failures for Safer Trajectory Proposals in End-to-End Driving](https://arxiv.org/abs/2612.44827) — `arxiv:2612.44827` ｜ frontier 74.9 ｜ 2026-12-28
-- [Narua-0: An Agentic-Native Model for Embodied Navigation](https://arxiv.org/abs/2612.42510) — `arxiv:2612.42510` ｜ frontier 71.3 ｜ 2026-12-26
-- [Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model](https://arxiv.org/abs/2612.40652) — `arxiv:2612.40652` ｜ frontier 71.3 ｜ 2026-12-24
-- [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) — `arxiv:2612.40796` ｜ frontier 70.9 ｜ 2026-12-24
-- [GeoAct: Queryable Geometric Representations for Autonomous Driving](https://arxiv.org/abs/2612.44652) — `arxiv:2612.44652` ｜ frontier 70.8 ｜ 2026-12-28
-- [Learning to Drive from the Future, Planning Trajectories in One Forward Pass](https://arxiv.org/abs/2612.45006) — `arxiv:2612.45006` ｜ frontier 66.4 ｜ 2026-12-28
-- [SpecDrive: Selective Distillation from Perception Specialists for End-to-End Driving](https://arxiv.org/abs/2612.40291) — `arxiv:2612.40291` ｜ frontier 66.3 ｜ 2026-12-24
-- [Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving](https://arxiv.org/abs/2612.40282) — `arxiv:2612.40282` ｜ frontier 65.7 ｜ 2026-12-24
-- [CAPO: Real-World Reinforcement Learning for VLA via Corrective Adjoint Policy Optimization](https://arxiv.org/abs/2612.44465) — `arxiv:2612.44465` ｜ frontier 64.8 ｜ 2026-12-28
-- [XMan-VLA: Training and Execution Recipesfor Everyday Humanoid Manipulation](https://arxiv.org/abs/2612.44350) — `arxiv:2612.44350` ｜ frontier 64.5 ｜ 2026-12-28
-- [Scenario-Driven Post-Training of End-to-End Autonomous Driving Models via Dual-Source Trajectory Distillation](https://arxiv.org/abs/2612.42813) — `arxiv:2612.42813` ｜ frontier 63.9 ｜ 2026-12-26
-- [Driving-OPD: Learning Complementary Driving Experts with Reward Variance-Aware RL and On-Policy Distillation](https://arxiv.org/abs/2612.38396) — `arxiv:2612.38396` ｜ frontier 63.3 ｜ 2026-12-23
-- [The Laboratory as a World Model: An Agentic Physical AI Platform for Science](https://arxiv.org/abs/2612.43759) — `arxiv:2612.43759` ｜ frontier 63.0 ｜ 2026-12-24
-- [Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections](https://arxiv.org/abs/2612.41273) — `arxiv:2612.41273` ｜ frontier 62.8 ｜ 2026-12-24
-- [SeamPrune: One Visual-Token Pruner for Any Driving VLA](https://arxiv.org/abs/2612.25979) — `arxiv:2612.25979` ｜ frontier 62.7 ｜ 2026-12-16
-- [Applications of world models in autonomous driving](https://arxiv.org/abs/2612.40879) — `arxiv:2612.40879` ｜ frontier 62.2 ｜ 2026-12-24
-- [SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving](https://arxiv.org/abs/2612.29704) — `arxiv:2612.29704` ｜ frontier 61.6 ｜ 2026-12-17
-- [Knowing Is Not Doing: Reducing the Knowing-Doing Gap of Driving VLAs with Attention-Guided Distillation](https://arxiv.org/abs/2612.36909) — `arxiv:2612.36909` ｜ frontier 61.5 ｜ 2026-12-22
-- [TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models](https://arxiv.org/abs/2612.35525) — `arxiv:2612.35525` ｜ frontier 61.1 ｜ 2026-12-28 ｜ ▲4
-- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 60.6 ｜ 2026-12-17
-- [Paidex: Dense Interaction Caption is All You Need](https://arxiv.org/abs/2612.44304) — `arxiv:2612.44304` ｜ frontier 60.0 ｜ 2026-12-28
+- [PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies](https://arxiv.org/abs/2612.50734) — `arxiv:2612.50734` ｜ frontier 83.9 ｜ 2026-12-31
+- [OmniNWM-fast: Real-Time Interactive 4D World Modeling for Autonomous Driving](https://arxiv.org/abs/2612.46525) — `arxiv:2612.46525` ｜ frontier 81.8 ｜ 2026-12-29
+- [SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving](https://arxiv.org/abs/2612.46121) — `arxiv:2612.46121` ｜ frontier 81.1 ｜ 2026-12-29
+- [ESD: Beyond Data and Model Scaling for Embodied Self-Driving](https://arxiv.org/abs/2612.48132) — `arxiv:2612.48132` ｜ frontier 75.9 ｜ 2026-12-30
+- [Rethinking 4D Occupancy Forecasting as Structured Scene Evolution](https://arxiv.org/abs/2612.47956) — `arxiv:2612.47956` ｜ frontier 75.6 ｜ 2026-12-30
+- [LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models](https://arxiv.org/abs/2612.48061) — `arxiv:2612.48061` ｜ frontier 75.2 ｜ 2026-12-30
+- [CodeDrive: An Agentic Code World Model for Autonomous Driving](https://arxiv.org/abs/2612.48247) — `arxiv:2612.48247` ｜ frontier 71.1 ｜ 2026-12-30
+- [StreetWorld: A Photorealistic Closed-Loop Simulator for Benchmarking Autonomous Driving](https://arxiv.org/abs/2612.47804) — `arxiv:2612.47804` ｜ frontier 70.9 ｜ 2026-12-30
+- [MoEAD: Efficient Heterogeneous Behavior Mixture-of-Experts for Real-Time End-to-End Diffusion Driving](https://arxiv.org/abs/2612.43201) — `arxiv:2612.43201` ｜ frontier 69.7 ｜ 2026-12-23
+- [Driving Through Wildfire Smoke: Closed-Loop Benchmarking and Failure Diagnosis of Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.49912) — `arxiv:2612.49912` ｜ frontier 69.5 ｜ 2026-12-31
+- [Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.46016) — `arxiv:2612.46016` ｜ frontier 68.0 ｜ 2026-12-29
+- [DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection](https://arxiv.org/abs/2612.43249) — `arxiv:2612.43249` ｜ frontier 66.4 ｜ 2026-12-27
+- [CFG-DAgger: Learning from Corrections, Steering Away from Mistakes](https://arxiv.org/abs/2612.51021) — `arxiv:2612.51021` ｜ frontier 66.2 ｜ 2026-12-31
+- [FlowTether: Online Policy Distillation for Flow-Matching Vision-Language-Action Models under Nested Drift](https://arxiv.org/abs/2612.50536) — `arxiv:2612.50536` ｜ frontier 65.6 ｜ 2026-12-31
+- [ST-JEPA: JEPA-Enhanced Temporal Scene-Trajectory Representation Learning for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.45081) — `arxiv:2612.45081` ｜ frontier 65.5 ｜ 2026-12-28
+- [RePairDrive: Contrastive Supervision from Generator Failures for Safer Trajectory Proposals in End-to-End Driving](https://arxiv.org/abs/2612.44827) — `arxiv:2612.44827` ｜ frontier 65.1 ｜ 2026-12-28
+- [DriveOPD: Multi-Teacher On-Policy Distillation for Closed-Loop Autonomous Driving](https://arxiv.org/abs/2612.49845) — `arxiv:2612.49845` ｜ frontier 65.0 ｜ 2026-12-31
+- [Targeted Adversarial Attacks on Flow-Matching Vision-Language-Action Models](https://arxiv.org/abs/2612.49921) — `arxiv:2612.49921` ｜ frontier 64.5 ｜ 2026-12-31
+- [Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model](https://arxiv.org/abs/2612.40652) — `arxiv:2612.40652` ｜ frontier 64.0 ｜ 2026-12-24
+- [DriveSys$^2$: How General-Purpose Agents Share Control with Driving Models](https://arxiv.org/abs/2612.46665) — `arxiv:2612.46665` ｜ frontier 63.9 ｜ 2026-12-29
+- [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) — `arxiv:2612.40796` ｜ frontier 63.5 ｜ 2026-12-24
+- [AlterVLA: A Vision-Language-Action Model with Latent Temporal Change Prediction for Autonomous Driving](https://arxiv.org/abs/2612.46243) — `arxiv:2612.46243` ｜ frontier 63.2 ｜ 2026-12-29
+- [Narua-0: An Agentic-Native Model for Embodied Navigation](https://arxiv.org/abs/2612.42510) — `arxiv:2612.42510` ｜ frontier 63.1 ｜ 2026-12-26
+- [SnakeVLA: A Vision-Language-Action Model for Snake Robots](https://arxiv.org/abs/2612.50583) — `arxiv:2612.50583` ｜ frontier 62.3 ｜ 2026-12-31
 
 <!-- aurora:end -->

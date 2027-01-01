@@ -16,33 +16,33 @@
 
 ## 主题脉象
 
-共 397 篇 ｜ 前沿分中位 15.0 ｜ 最高 71.3
+共 412 篇 ｜ 前沿分中位 15.0 ｜ 最高 81.5
 
 ## 近期条目（按前沿分，前 24）
 
-- [Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model](https://arxiv.org/abs/2612.40652) — `arxiv:2612.40652` ｜ frontier 71.3 ｜ 2026-12-24
-- [CoMO4D: Temporally Consistent Multi-Object 4D Generation from a Single Monocular Video](https://arxiv.org/abs/2612.41988) — `arxiv:2612.41988` ｜ frontier 64.7 ｜ 2026-12-25
-- [SHARC-Drive: Hardware-Aware Simulation for Real-Time Autonomous Driving](https://arxiv.org/abs/2612.41626) — `arxiv:2612.41626` ｜ frontier 63.7 ｜ 2026-12-25
-- [DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos](https://arxiv.org/abs/2612.41578) — `arxiv:2612.41578` ｜ frontier 63.5 ｜ 2026-12-24
-- [GoForward: Geometry- and Observation-Grounded Feed-Forward 4D Gaussian Reconstruction for Autonomous Driving](https://arxiv.org/abs/2612.38685) — `arxiv:2612.38685` ｜ frontier 59.3 ｜ 2026-12-23
-- [FORA: Allocating Gaussians Across Time for Feed-Forward Driving Scene Reconstruction](https://arxiv.org/abs/2612.41130) — `arxiv:2612.41130` ｜ frontier 58.2 ｜ 2026-12-24
-- [Does Reasoning Autonomously Drive? Enforcing Reasoning In VLAs with REnF](https://arxiv.org/abs/2612.31971) — `arxiv:2612.31971` ｜ frontier 55.2 ｜ 2026-12-19
-- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 54.6 ｜ 2026-12-13
-- [CooperTrace: Cooperative Multi-Modal End-to-End Motion Prediction via V2X Communication](https://arxiv.org/abs/2612.37560) — `arxiv:2612.37560` ｜ frontier 53.9 ｜ 2026-12-22
-- [PULSE: Real-Time Flagging of Patch-Induced Stop-Sign Misses in Autonomous Vehicles](https://arxiv.org/abs/2612.37756) — `arxiv:2612.37756` ｜ frontier 51.4 ｜ 2026-12-21
-- [LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments](https://arxiv.org/abs/2612.34945) — `arxiv:2612.34945` ｜ frontier 51.4 ｜ 2026-12-21
-- [Do World Models Help Vision Language Models Anticipate Driving Risks](https://arxiv.org/abs/2612.34715) — `arxiv:2612.34715` ｜ frontier 51.2 ｜ 2026-12-21
-- [LidarCity: LiDAR Simulation in a Procedurally Generated World](https://arxiv.org/abs/2612.27206) — `arxiv:2612.27206` ｜ frontier 51.0 ｜ 2026-12-16
-- [RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction](https://arxiv.org/abs/2612.26376) — `arxiv:2612.26376` ｜ frontier 50.5 ｜ 2026-12-16
-- [Beyond Fixed Parking Depots in On-Demand Transportation: The Base Loop for Coordinated Fleet Deployment](https://arxiv.org/abs/2612.32988) — `arxiv:2612.32988` ｜ frontier 48.0 ｜ 2026-12-20
-- [Mobility General Intelligence: A Conceptual Exploration](https://arxiv.org/abs/2612.40144) — `arxiv:2612.40144` ｜ frontier 47.9 ｜ 2026-12-24
-- [MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset](https://arxiv.org/abs/2612.22690) — `arxiv:2612.22690` ｜ frontier 47.3 ｜ 2026-12-14
-- [MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks](https://arxiv.org/abs/2612.35837) — `arxiv:2612.35837` ｜ frontier 46.9 ｜ 2026-12-21
-- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 46.6 ｜ 2026-12-04
-- [From Observed Trade-Offs to Learned Behavior in Autonomous Driving](https://arxiv.org/abs/2612.39539) — `arxiv:2612.39539` ｜ frontier 46.4 ｜ 2026-12-23
-- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 46.4 ｜ 2026-11-18
-- [ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving](https://arxiv.org/abs/2612.20007) — `arxiv:2612.20007` ｜ frontier 45.3 ｜ 2026-12-12
-- [Learning Occlusion-Aware Driving with Self-Play: Seeing Less Does Not Teach More](https://arxiv.org/abs/2612.30369) — `arxiv:2612.30369` ｜ frontier 44.9 ｜ 2026-12-18
-- [LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation](https://arxiv.org/abs/2612.24727) — `arxiv:2612.24727` ｜ frontier 44.9 ｜ 2026-12-15
+- [Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception](https://arxiv.org/abs/2612.49116) — `arxiv:2612.49116` ｜ frontier 81.5 ｜ 2026-12-30
+- [StreetWorld: A Photorealistic Closed-Loop Simulator for Benchmarking Autonomous Driving](https://arxiv.org/abs/2612.47804) — `arxiv:2612.47804` ｜ frontier 70.9 ｜ 2026-12-30
+- [STGSD: Street Gaussians with DIFIX for High-Quality Novel View Synthesis](https://arxiv.org/abs/2612.50024) — `arxiv:2612.50024` ｜ frontier 69.7 ｜ 2026-12-31
+- [Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model](https://arxiv.org/abs/2612.40652) — `arxiv:2612.40652` ｜ frontier 64.0 ｜ 2026-12-24
+- [Game-Guided Distributional Reinforcement Learning With Asymmetric Speed Capping for Vehicle-Pedestrian Interaction](https://arxiv.org/abs/2612.46303) — `arxiv:2612.46303` ｜ frontier 58.9 ｜ 2026-12-29
+- [CoMO4D: Temporally Consistent Multi-Object 4D Generation from a Single Monocular Video](https://arxiv.org/abs/2612.41988) — `arxiv:2612.41988` ｜ frontier 56.9 ｜ 2026-12-25
+- [SHARC-Drive: Hardware-Aware Simulation for Real-Time Autonomous Driving](https://arxiv.org/abs/2612.41626) — `arxiv:2612.41626` ｜ frontier 56.0 ｜ 2026-12-25
+- [DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos](https://arxiv.org/abs/2612.41578) — `arxiv:2612.41578` ｜ frontier 55.9 ｜ 2026-12-24
+- [Geofence expansion and uneven spatial inclusion in commercial Level 4 robotaxi deployment](https://arxiv.org/abs/2612.46255) — `arxiv:2612.46255` ｜ frontier 53.8 ｜ 2026-12-29
+- [GoForward: Geometry- and Observation-Grounded Feed-Forward 4D Gaussian Reconstruction for Autonomous Driving](https://arxiv.org/abs/2612.38685) — `arxiv:2612.38685` ｜ frontier 52.5 ｜ 2026-12-23
+- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 51.2 ｜ 2026-12-13
+- [FORA: Allocating Gaussians Across Time for Feed-Forward Driving Scene Reconstruction](https://arxiv.org/abs/2612.41130) — `arxiv:2612.41130` ｜ frontier 50.8 ｜ 2026-12-24
+- [Does Reasoning Autonomously Drive? Enforcing Reasoning In VLAs with REnF](https://arxiv.org/abs/2612.31971) — `arxiv:2612.31971` ｜ frontier 50.1 ｜ 2026-12-19
+- [CooperTrace: Cooperative Multi-Modal End-to-End Motion Prediction via V2X Communication](https://arxiv.org/abs/2612.37560) — `arxiv:2612.37560` ｜ frontier 47.4 ｜ 2026-12-22
+- [LidarCity: LiDAR Simulation in a Procedurally Generated World](https://arxiv.org/abs/2612.27206) — `arxiv:2612.27206` ｜ frontier 46.7 ｜ 2026-12-16
+- [RayLift: Beyond Rank-One Lifting for 3D Occupancy Prediction](https://arxiv.org/abs/2612.26376) — `arxiv:2612.26376` ｜ frontier 46.3 ｜ 2026-12-16
+- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129) — `arxiv:2611.28129` ｜ frontier 45.9 ｜ 2026-11-18
+- [PULSE: Real-Time Flagging of Patch-Induced Stop-Sign Misses in Autonomous Vehicles](https://arxiv.org/abs/2612.37756) — `arxiv:2612.37756` ｜ frontier 45.3 ｜ 2026-12-21
+- [LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments](https://arxiv.org/abs/2612.34945) — `arxiv:2612.34945` ｜ frontier 45.3 ｜ 2026-12-21
+- [Do World Models Help Vision Language Models Anticipate Driving Risks](https://arxiv.org/abs/2612.34715) — `arxiv:2612.34715` ｜ frontier 45.2 ｜ 2026-12-21
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) — `arxiv:2612.07204` ｜ frontier 44.8 ｜ 2026-12-04
+- [MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset](https://arxiv.org/abs/2612.22690) — `arxiv:2612.22690` ｜ frontier 43.6 ｜ 2026-12-14
+- [Beyond Fixed Parking Depots in On-Demand Transportation: The Base Loop for Coordinated Fleet Deployment](https://arxiv.org/abs/2612.32988) — `arxiv:2612.32988` ｜ frontier 42.5 ｜ 2026-12-20
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076) — `arxiv:2611.02076` ｜ frontier 42.1 ｜ 2026-11-01
 
 <!-- aurora:end -->

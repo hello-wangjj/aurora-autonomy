@@ -16,33 +16,33 @@
 
 ## 主题脉象
 
-共 533 篇 ｜ 前沿分中位 20.8 ｜ 最高 75.3
+共 553 篇 ｜ 前沿分中位 21.2 ｜ 最高 81.8
 
 ## 近期条目（按前沿分，前 24）
 
-- [DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection](https://arxiv.org/abs/2612.43249) — `arxiv:2612.43249` ｜ frontier 75.3 ｜ 2026-12-27
-- [GeoAct: Queryable Geometric Representations for Autonomous Driving](https://arxiv.org/abs/2612.44652) — `arxiv:2612.44652` ｜ frontier 70.8 ｜ 2026-12-28
-- [From Completions to Concurrency: Rethinking Host I/O for High-Bandwidth Flash](https://arxiv.org/abs/2612.44770) — `arxiv:2612.44770` ｜ frontier 70.4 ｜ 2026-12-28
-- [VeroDepth: From Feature Fusion to Multi-Scale Belief Verification for Radar-Camera Depth Estimation](https://arxiv.org/abs/2612.45033) — `arxiv:2612.45033` ｜ frontier 66.5 ｜ 2026-12-28
-- [SpecDrive: Selective Distillation from Perception Specialists for End-to-End Driving](https://arxiv.org/abs/2612.40291) — `arxiv:2612.40291` ｜ frontier 66.3 ｜ 2026-12-24
-- [SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving](https://arxiv.org/abs/2612.29704) — `arxiv:2612.29704` ｜ frontier 61.6 ｜ 2026-12-17
-- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 60.6 ｜ 2026-12-17
-- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 59.6 ｜ 2026-12-09
-- [STaR: Learning Radar Semantic Occupancy with Spatially Grounded Temporal Aggregation](https://arxiv.org/abs/2612.27906) — `arxiv:2612.27906` ｜ frontier 55.4 ｜ 2026-12-17
-- [RoboGeo: Benchmarking Camera-Geometry Robustness in Multi-Camera BEV Perception](https://arxiv.org/abs/2612.38470) — `arxiv:2612.38470` ｜ frontier 54.7 ｜ 2026-12-23
-- [Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection](https://arxiv.org/abs/2612.41717) — `arxiv:2612.41717` ｜ frontier 54.6 ｜ 2026-12-25
-- [Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation](https://arxiv.org/abs/2612.31680) — `arxiv:2612.31680` ｜ frontier 54.6 ｜ 2026-12-18
-- [UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation](https://arxiv.org/abs/2612.20349) — `arxiv:2612.20349` ｜ frontier 54.6 ｜ 2026-12-13
-- [Exo-UMI: An In-the-Wild Robot Teaching System with Exoskeleton Tracking and the Action-Conditioned Tactile Expert](https://arxiv.org/abs/2612.38187) — `arxiv:2612.38187` ｜ frontier 54.2 ｜ 2026-12-23
-- [VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB](https://arxiv.org/abs/2612.40194) — `arxiv:2612.40194` ｜ frontier 53.9 ｜ 2026-12-24
-- [CooperTrace: Cooperative Multi-Modal End-to-End Motion Prediction via V2X Communication](https://arxiv.org/abs/2612.37560) — `arxiv:2612.37560` ｜ frontier 53.9 ｜ 2026-12-22
-- [Multimodal Unstructured Drive (MUDrive)](https://arxiv.org/abs/2612.37446) — `arxiv:2612.37446` ｜ frontier 53.8 ｜ 2026-12-22
-- [HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction](https://arxiv.org/abs/2612.40471) — `arxiv:2612.40471` ｜ frontier 53.2 ｜ 2026-12-28 ｜ ▲2
-- [Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS](https://arxiv.org/abs/2612.40160) — `arxiv:2612.40160` ｜ frontier 53.2 ｜ 2026-12-28 ｜ ▲2
-- [RaTrack2: Revisiting Moving Object Detection and Tracking with 4D Radar Point Cloud](https://arxiv.org/abs/2612.42403) — `arxiv:2612.42403` ｜ frontier 52.5 ｜ 2026-12-25
-- [StateVLA: Persistent 3D State Learning for Geometry-Grounded Vision-Language-Action Models](https://arxiv.org/abs/2612.34336) — `arxiv:2612.34336` ｜ frontier 51.9 ｜ 2026-12-21
-- [Driving-LRM: 4D Large Reconstruction Model for Driving Scenes](https://arxiv.org/abs/2612.35513) — `arxiv:2612.35513` ｜ frontier 51.8 ｜ 2026-12-21
-- [LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments](https://arxiv.org/abs/2612.34945) — `arxiv:2612.34945` ｜ frontier 51.4 ｜ 2026-12-21
-- [FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving](https://arxiv.org/abs/2612.27577) — `arxiv:2612.27577` ｜ frontier 51.2 ｜ 2026-12-16
+- [OmniNWM-fast: Real-Time Interactive 4D World Modeling for Autonomous Driving](https://arxiv.org/abs/2612.46525) — `arxiv:2612.46525` ｜ frontier 81.8 ｜ 2026-12-29
+- [Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception](https://arxiv.org/abs/2612.49116) — `arxiv:2612.49116` ｜ frontier 81.5 ｜ 2026-12-30
+- [SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving](https://arxiv.org/abs/2612.46121) — `arxiv:2612.46121` ｜ frontier 81.1 ｜ 2026-12-29
+- [PHAME: Polar Hierarchical Adaptive Multi-task Encoder for Joint 3D Detection and Occupancy Prediction](https://arxiv.org/abs/2612.50817) — `arxiv:2612.50817` ｜ frontier 79.7 ｜ 2026-12-31
+- [ESD: Beyond Data and Model Scaling for Embodied Self-Driving](https://arxiv.org/abs/2612.48132) — `arxiv:2612.48132` ｜ frontier 75.9 ｜ 2026-12-30
+- [Rethinking 4D Occupancy Forecasting as Structured Scene Evolution](https://arxiv.org/abs/2612.47956) — `arxiv:2612.47956` ｜ frontier 75.6 ｜ 2026-12-30
+- [GraphWorld: Motion-Attributed Relational Graphs for 4D Occupancy Forecasting](https://arxiv.org/abs/2612.48192) — `arxiv:2612.48192` ｜ frontier 66.6 ｜ 2026-12-30
+- [DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection](https://arxiv.org/abs/2612.43249) — `arxiv:2612.43249` ｜ frontier 66.4 ｜ 2026-12-27
+- [RVWNet: Range-View Wavelet Networks for LiDAR Semantic Segmentation](https://arxiv.org/abs/2612.47798) — `arxiv:2612.47798` ｜ frontier 65.9 ｜ 2026-12-30
+- [How Much Context Do 3D Object Detectors Need? An Oracle-Based Sensitivity Analysis](https://arxiv.org/abs/2612.45651) — `arxiv:2612.45651` ｜ frontier 62.0 ｜ 2026-12-28
+- [Mamba4RIO: Learned 4D Radar-Inertial Odometry with Selective State Space Models](https://arxiv.org/abs/2612.50892) — `arxiv:2612.50892` ｜ frontier 61.6 ｜ 2026-12-31
+- [AppiaDet: A Deployable Drivable Area Detection Network with Interpretable Geometric Feature Transformation and Infusion](https://arxiv.org/abs/2612.47790) — `arxiv:2612.47790` ｜ frontier 61.5 ｜ 2026-12-30
+- [GeoAct: Queryable Geometric Representations for Autonomous Driving](https://arxiv.org/abs/2612.44652) — `arxiv:2612.44652` ｜ frontier 61.1 ｜ 2026-12-28
+- [From Completions to Concurrency: Rethinking Host I/O for High-Bandwidth Flash](https://arxiv.org/abs/2612.44770) — `arxiv:2612.44770` ｜ frontier 60.7 ｜ 2026-12-28
+- [SpecDrive: Selective Distillation from Perception Specialists for End-to-End Driving](https://arxiv.org/abs/2612.40291) — `arxiv:2612.40291` ｜ frontier 59.1 ｜ 2026-12-24
+- [DriveWeave: Feed-Forward Dynamic Scene Geometry for Autonomous Driving](https://arxiv.org/abs/2612.48186) — `arxiv:2612.48186` ｜ frontier 57.9 ｜ 2026-12-30
+- [How Collision-Aware Multi-UAV Coordination Influences Operational Performance](https://arxiv.org/abs/2612.48270) — `arxiv:2612.48270` ｜ frontier 57.4 ｜ 2026-12-30
+- [ST-Planner: A Reliable and Efficient Spatiotemporal Local Planner for Unmanned Ground Vehicles in Dynamic Environments](https://arxiv.org/abs/2612.48026) — `arxiv:2612.48026` ｜ frontier 57.0 ｜ 2026-12-30
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) — `arxiv:2612.15210` ｜ frontier 57.0 ｜ 2026-12-09
+- [SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving](https://arxiv.org/abs/2612.29704) — `arxiv:2612.29704` ｜ frontier 56.9 ｜ 2026-12-17
+- [VeroDepth: From Feature Fusion to Multi-Scale Belief Verification for Radar-Camera Depth Estimation](https://arxiv.org/abs/2612.45033) — `arxiv:2612.45033` ｜ frontier 56.7 ｜ 2026-12-28
+- [End-to-End Driving via Decoupled Camera-LiDAR World Modeling](https://arxiv.org/abs/2612.28093) — `arxiv:2612.28093` ｜ frontier 56.1 ｜ 2026-12-17
+- [Radar2Cam: 4D-Radar-to-Camera Image Generation with Detector Consistency and Camera-Plane Radar Tokens](https://arxiv.org/abs/2612.50074) — `arxiv:2612.50074` ｜ frontier 56.0 ｜ 2026-12-31
+- [Anchor-TDF: Coupling Temporal-Difference Flows through Discrete Occupancy](https://arxiv.org/abs/2612.45045) — `arxiv:2612.45045` ｜ frontier 53.2 ｜ 2026-12-28
 
 <!-- aurora:end -->
